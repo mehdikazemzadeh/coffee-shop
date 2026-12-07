@@ -1,5 +1,3 @@
-export default function RootLayout({children}: LayoutProps<"/">) {
-    return (
-        {children}
-    );
+export default function RootLayout({ children }: LayoutProps<"/">) {
+    return <>{children}</>;
 }

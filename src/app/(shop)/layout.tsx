@@ -1,5 +1,11 @@
-export default function RootLayout({children}: LayoutProps<"/">) {
+import Header from "@/components/layouts/Header/Header";
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        {children}
+        <>
+            <Header />
+
+            {children}
+        </>
     );
 }

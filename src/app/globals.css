@@ -1,25 +1,32 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 body {
-  background: var(--color-background);
-  color: var(--foreground);
-  font-family: var(--font-iran-yekan), Tahoma, Arial, sans-serif;
+    background: var(--color-background);
+    color: var(--foreground);
+    font-family: var(--font-iran-yekan), Tahoma, Arial, sans-serif;
 }
 
-
 @utility container {
-  width: 100%;
-  margin-inline: auto;
-  padding-inline: 20px;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 20px;
 
-  @variant sm {
-    padding-inline: 24px;
-  }
+    @variant sm {
+        padding-inline: 24px;
+    }
 
-  @variant lg {
-    padding-inline: 28px;
-  }
+    @variant lg {
+        padding-inline: 28px;
+    }
+}
 
+@utility flex-center {
+    @apply flex items-center justify-center;
+}
+
+@utility flex-between {
+    @apply flex items-center justify-between;
 }

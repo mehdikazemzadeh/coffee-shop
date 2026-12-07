@@ -1,15 +1,13 @@
-import type {Metadata} from "next";
+import type { Metadata } from "next";
 import "./globals.css";
-import {iranYekanX, morabba} from "@/config/fonts";
-
+import { iranYekanX, morabba } from "@/config/fonts";
 
 export const metadata: Metadata = {
-
     metadataBase: new URL("http://localhost:3000/"),
 
-
     title: "Coffee Shop | دنیای قهوه",
-    description: "تجربه‌ای متفاوت از دنیای قهوه؛ خرید انواع قهوه، قهوه‌ساز و تجهیزات تخصصی دم‌آوری با Coffee Shop.",
+    description:
+        "تجربه‌ای متفاوت از دنیای قهوه؛ خرید انواع قهوه، قهوه‌ساز و تجهیزات تخصصی دم‌آوری با Coffee Shop.",
     applicationName: "Coffee Shop",
 
     keywords: [
@@ -43,14 +41,14 @@ export const metadata: Metadata = {
     },
 };
 
-export default function RootLayout({children}: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="fa"
             dir="rtl"
             className={`${iranYekanX.variable} ${morabba.variable}`}
         >
-        <body>{children}</body>
+            <body>{children}</body>
         </html>
     );
 }
