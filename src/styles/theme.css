@@ -1,0 +1,263 @@
+
+/* =========================================
+   BRAND COLORS — RAW PALETTE
+========================================= */
+
+:root {
+    --brand-copper-50: #FAF4F1;
+    --brand-copper-100: #F4E6DF;
+    --brand-copper-200: #EACBBE;
+    --brand-copper-300: #DDAA96;
+    --brand-copper-500: #C36E4F;
+    --brand-copper-700: #984B30;
+    --brand-copper-800: #8D4329;
+    --brand-copper-900: #713722;
+
+    /* ===========================
+       LIGHT — BACKGROUNDS
+    =========================== */
+
+    --bg-page: #F3F4F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-subtle: #FAFAFA;
+    --bg-surface-muted: #F4F4F5;
+    --bg-surface-hover: #F4F4F5;
+
+    /* ===========================
+       LIGHT — TEXT
+    =========================== */
+
+    --text-primary: #27272A;
+    --text-secondary: #3F3F46;
+    --text-muted: #71717A;
+    --text-disabled: #A1A1AA;
+    --text-inverse: #FFFFFF;
+
+    /* ===========================
+       LIGHT — BORDERS
+    =========================== */
+
+    --border-default: #E4E4E7;
+    --border-strong: #D4D4D8;
+    --border-subtle: #F4F4F5;
+
+    /* ===========================
+       BRAND ACTIONS
+    =========================== */
+
+    --action-primary-bg: var(--brand-copper-700);
+    --action-primary-hover: var(--brand-copper-800);
+    --action-primary-active: var(--brand-copper-900);
+    --action-primary-text: #FFFFFF;
+
+    --action-secondary-bg: #F4F4F5;
+    --action-secondary-hover: #E4E4E7;
+    --action-secondary-text: #27272A;
+
+    --action-outline-border: #D4D4D8;
+    --action-outline-hover-bg: var(--brand-copper-50);
+    --action-outline-hover-border: var(--brand-copper-200);
+
+    --action-ghost-hover: #F4F4F5;
+
+    /* ===========================
+       INPUT
+    =========================== */
+
+    --input-bg: #FFFFFF;
+    --input-border: #D4D4D8;
+    --input-border-hover: #A1A1AA;
+    --input-border-focus: var(--brand-copper-700);
+    --input-placeholder: #A1A1AA;
+
+    --focus-ring: rgba(152, 75, 48, 0.22);
+
+    /* ===========================
+       NAVIGATION
+    =========================== */
+
+    --navigation-text: #3F3F46;
+    --navigation-hover-bg: var(--brand-copper-50);
+    --navigation-hover-text: var(--brand-copper-700);
+    --navigation-active-bg: var(--brand-copper-100);
+    --navigation-active-text: var(--brand-copper-900);
+
+    /* ===========================
+       PRODUCT
+    =========================== */
+
+    --product-card-bg: #FFFFFF;
+    --product-card-border: #E4E4E7;
+    --product-card-hover-border: #D4D4D8;
+    --product-image-bg: #F4F4F5;
+
+    --product-price: #27272A;
+    --product-old-price: #A1A1AA;
+
+    --product-discount-bg: var(--brand-copper-100);
+    --product-discount-text: var(--brand-copper-700);
+
+    /* ===========================
+       SEMANTIC STATUS
+    =========================== */
+
+    --status-success-text: #15803D;
+    --status-success-bg: #F0FDF4;
+    --status-success-border: #BBF7D0;
+
+    --status-error-text: #B91C1C;
+    --status-error-bg: #FEF2F2;
+    --status-error-border: #FECACA;
+
+    --status-warning-text: #92400E;
+    --status-warning-bg: #FFFBEB;
+    --status-warning-border: #FDE68A;
+
+    --status-info-text: #1D4ED8;
+    --status-info-bg: #EFF6FF;
+    --status-info-border: #BFDBFE;
+
+    /* ===========================
+       FOOTER
+    =========================== */
+
+    --footer-bg: #27272A;
+    --footer-text: #FAFAFA;
+    --footer-muted: #A1A1AA;
+    --footer-border: rgba(255,255,255,.10);
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+.dark {
+    /* BACKGROUNDS */
+
+    --bg-page: #18181B;
+    --bg-surface: #3F3F46;
+    --bg-surface-subtle: #27272A;
+    --bg-surface-muted: #27272A;
+    --bg-surface-hover: #52525B;
+
+    /* TEXT */
+
+    --text-primary: #FAFAFA;
+    --text-secondary: #D4D4D8;
+    --text-muted: #A1A1AA;
+    --text-disabled: #71717A;
+    --text-inverse: #18181B;
+
+    /* BORDERS */
+
+    --border-default: rgba(255,255,255,.10);
+    --border-strong: rgba(255,255,255,.16);
+    --border-subtle: rgba(255,255,255,.06);
+
+    /* ACTIONS */
+
+    --action-primary-bg: var(--brand-copper-700);
+    --action-primary-hover: var(--brand-copper-800);
+    --action-primary-active: var(--brand-copper-900);
+    --action-primary-text: #FFFFFF;
+
+    --action-secondary-bg: #52525B;
+    --action-secondary-hover: #71717A;
+    --action-secondary-text: #FFFFFF;
+
+    --action-outline-border: rgba(255,255,255,.16);
+    --action-outline-hover-bg: rgba(195,110,79,.14);
+    --action-outline-hover-border: rgba(221,170,150,.32);
+
+    --action-ghost-hover: rgba(255,255,255,.08);
+
+    /* INPUT */
+
+    --input-bg: #27272A;
+    --input-border: rgba(255,255,255,.10);
+    --input-border-hover: rgba(255,255,255,.20);
+    --input-border-focus: #DDAA96;
+    --input-placeholder: #71717A;
+
+    --focus-ring: rgba(221,170,150,.28);
+
+    /* NAVIGATION */
+
+    --navigation-text: #D4D4D8;
+    --navigation-hover-bg: rgba(195,110,79,.14);
+    --navigation-hover-text: #EACBBE;
+    --navigation-active-bg: rgba(195,110,79,.20);
+    --navigation-active-text: #EACBBE;
+
+    /* PRODUCT */
+
+    --product-card-bg: #3F3F46;
+    --product-card-border: rgba(255,255,255,.10);
+    --product-card-hover-border: rgba(255,255,255,.20);
+    --product-image-bg: #27272A;
+
+    --product-price: #FAFAFA;
+    --product-old-price: #A1A1AA;
+
+    --product-discount-bg: rgba(195,110,79,.18);
+    --product-discount-text: #EACBBE;
+
+    /* STATUS */
+
+    --status-success-text: #86EFAC;
+    --status-success-bg: #14251D;
+    --status-success-border: rgba(74,222,128,.25);
+
+    --status-error-text: #FCA5A5;
+    --status-error-bg: #2A1718;
+    --status-error-border: rgba(248,113,113,.25);
+
+    --status-warning-text: #FCD34D;
+    --status-warning-bg: #2B2113;
+    --status-warning-border: rgba(251,191,36,.25);
+
+    --status-info-text: #93C5FD;
+    --status-info-bg: #172431;
+    --status-info-border: rgba(96,165,250,.25);
+
+    /* FOOTER */
+
+    --footer-bg: #18181B;
+    --footer-text: #FAFAFA;
+    --footer-muted: #A1A1AA;
+    --footer-border: rgba(255,255,255,.10);
+}
+
+/* =========================================
+   TAILWIND CSS 4 THEME BRIDGE
+========================================= */
+
+@theme inline {
+    --color-background: var(--bg-page);
+    --color-foreground: var(--text-primary);
+
+    --color-card: var(--bg-surface);
+    --color-card-foreground: var(--text-primary);
+
+    --color-primary: var(--action-primary-bg);
+    --color-primary-foreground: var(--action-primary-text);
+
+    --color-secondary: var(--action-secondary-bg);
+    --color-secondary-foreground: var(--action-secondary-text);
+
+    --color-muted: var(--bg-surface-muted);
+    --color-muted-foreground: var(--text-muted);
+
+    --color-border: var(--border-default);
+    --color-input: var(--input-border);
+    --color-ring: var(--input-border-focus);
+
+    --color-success: var(--status-success-text);
+    --color-warning: var(--status-warning-text);
+    --color-destructive: var(--status-error-text);
+
+
+    --font-iran-yekan: var(--font-iran-yekan);
+    --font-morabba: var(--font-morabba);
+}
+
