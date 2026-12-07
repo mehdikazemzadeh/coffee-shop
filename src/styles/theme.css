@@ -236,7 +236,7 @@
 }
 
 /* =========================================
-   TAILWIND CSS 4 THEME BRIDGE
+   TAILWIND CSS 4 — THEME
 ========================================= */
 
 /* =========================================
@@ -248,127 +248,127 @@
        BRAND COLORS
     ===================================== */
 
-    --color-brand-copper-50: #faf4f1;
-    --color-brand-copper-100: #f4e6df;
-    --color-brand-copper-200: #eacbbe;
-    --color-brand-copper-300: #ddaa96;
-    --color-brand-copper-500: #c36e4f;
-    --color-brand-copper-700: #984b30;
-    --color-brand-copper-800: #8d4329;
-    --color-brand-copper-900: #713722;
+    --color-brand-copper-50: var(--brand-copper-50);
+    --color-brand-copper-100: var(--brand-copper-100);
+    --color-brand-copper-200: var(--brand-copper-200);
+    --color-brand-copper-300: var(--brand-copper-300);
+    --color-brand-copper-500: var(--brand-copper-500);
+    --color-brand-copper-700: var(--brand-copper-700);
+    --color-brand-copper-800: var(--brand-copper-800);
+    --color-brand-copper-900: var(--brand-copper-900);
 
     /* =====================================
        BACKGROUNDS
     ===================================== */
 
-    --color-bg-page: #f3f4f6;
-    --color-bg-surface: #ffffff;
-    --color-bg-surface-subtle: #fafafa;
-    --color-bg-surface-muted: #f4f4f5;
-    --color-bg-surface-hover: #f4f4f5;
+    --color-bg-page: var(--bg-page);
+    --color-bg-surface: var(--bg-surface);
+    --color-bg-surface-subtle: var(--bg-surface-subtle);
+    --color-bg-surface-muted: var(--bg-surface-muted);
+    --color-bg-surface-hover: var(--bg-surface-hover);
 
     /* =====================================
        TEXT
     ===================================== */
 
-    --color-text-primary: #27272a;
-    --color-text-secondary: #3f3f46;
-    --color-text-muted: #71717a;
-    --color-text-disabled: #a1a1aa;
-    --color-text-inverse: #ffffff;
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-muted: var(--text-muted);
+    --color-text-disabled: var(--text-disabled);
+    --color-text-inverse: var(--text-inverse);
 
     /* =====================================
        BORDERS
     ===================================== */
 
-    --color-border-default: #e4e4e7;
-    --color-border-strong: #d4d4d8;
-    --color-border-subtle: #f4f4f5;
+    --color-border-default: var(--border-default);
+    --color-border-strong: var(--border-strong);
+    --color-border-subtle: var(--border-subtle);
 
     /* =====================================
        ACTIONS
     ===================================== */
 
-    --color-action-primary-bg: var(--color-brand-copper-700);
-    --color-action-primary-hover: var(--color-brand-copper-800);
-    --color-action-primary-active: var(--color-brand-copper-900);
-    --color-action-primary-text: #ffffff;
+    --color-action-primary-bg: var(--action-primary-bg);
+    --color-action-primary-hover: var(--action-primary-hover);
+    --color-action-primary-active: var(--action-primary-active);
+    --color-action-primary-text: var(--action-primary-text);
 
-    --color-action-secondary-bg: #f4f4f5;
-    --color-action-secondary-hover: #e4e4e7;
-    --color-action-secondary-text: #27272a;
+    --color-action-secondary-bg: var(--action-secondary-bg);
+    --color-action-secondary-hover: var(--action-secondary-hover);
+    --color-action-secondary-text: var(--action-secondary-text);
 
-    --color-action-outline-border: #d4d4d8;
-    --color-action-outline-hover-bg: var(--color-brand-copper-50);
-    --color-action-outline-hover-border: var(--color-brand-copper-200);
+    --color-action-outline-border: var(--action-outline-border);
+    --color-action-outline-hover-bg: var(--action-outline-hover-bg);
+    --color-action-outline-hover-border: var(--action-outline-hover-border);
 
-    --color-action-ghost-hover: #f4f4f5;
+    --color-action-ghost-hover: var(--action-ghost-hover);
 
     /* =====================================
        INPUT
     ===================================== */
 
-    --color-input-bg: #ffffff;
-    --color-input-border: #d4d4d8;
-    --color-input-border-hover: #a1a1aa;
-    --color-input-border-focus: var(--color-brand-copper-700);
-    --color-input-placeholder: #a1a1aa;
+    --color-input-bg: var(--input-bg);
+    --color-input-border: var(--input-border);
+    --color-input-border-hover: var(--input-border-hover);
+    --color-input-border-focus: var(--input-border-focus);
+    --color-input-placeholder: var(--input-placeholder);
 
-    --color-focus-ring: rgba(152, 75, 48, 0.22);
+    --color-focus-ring: var(--focus-ring);
 
     /* =====================================
        NAVIGATION
     ===================================== */
 
-    --color-navigation-text: #3f3f46;
-    --color-navigation-hover-bg: var(--color-brand-copper-50);
-    --color-navigation-hover-text: var(--color-brand-copper-700);
-    --color-navigation-active-bg: var(--color-brand-copper-100);
-    --color-navigation-active-text: var(--color-brand-copper-900);
+    --color-navigation-text: var(--navigation-text);
+    --color-navigation-hover-bg: var(--navigation-hover-bg);
+    --color-navigation-hover-text: var(--navigation-hover-text);
+    --color-navigation-active-bg: var(--navigation-active-bg);
+    --color-navigation-active-text: var(--navigation-active-text);
 
     /* =====================================
        PRODUCT
     ===================================== */
 
-    --color-product-card-bg: #ffffff;
-    --color-product-card-border: #e4e4e7;
-    --color-product-card-hover-border: #d4d4d8;
-    --color-product-image-bg: #f4f4f5;
+    --color-product-card-bg: var(--product-card-bg);
+    --color-product-card-border: var(--product-card-border);
+    --color-product-card-hover-border: var(--product-card-hover-border);
+    --color-product-image-bg: var(--product-image-bg);
 
-    --color-product-price: #27272a;
-    --color-product-old-price: #a1a1aa;
+    --color-product-price: var(--product-price);
+    --color-product-old-price: var(--product-old-price);
 
-    --color-product-discount-bg: var(--color-brand-copper-100);
-    --color-product-discount-text: var(--color-brand-copper-700);
+    --color-product-discount-bg: var(--product-discount-bg);
+    --color-product-discount-text: var(--product-discount-text);
 
     /* =====================================
        SEMANTIC STATUS
     ===================================== */
 
-    --color-status-success-text: #15803d;
-    --color-status-success-bg: #f0fdf4;
-    --color-status-success-border: #bbf7d0;
+    --color-status-success-text: var(--status-success-text);
+    --color-status-success-bg: var(--status-success-bg);
+    --color-status-success-border: var(--status-success-border);
 
-    --color-status-error-text: #b91c1c;
-    --color-status-error-bg: #fef2f2;
-    --color-status-error-border: #fecaca;
+    --color-status-error-text: var(--status-error-text);
+    --color-status-error-bg: var(--status-error-bg);
+    --color-status-error-border: var(--status-error-border);
 
-    --color-status-warning-text: #92400e;
-    --color-status-warning-bg: #fffbeb;
-    --color-status-warning-border: #fde68a;
+    --color-status-warning-text: var(--status-warning-text);
+    --color-status-warning-bg: var(--status-warning-bg);
+    --color-status-warning-border: var(--status-warning-border);
 
-    --color-status-info-text: #1d4ed8;
-    --color-status-info-bg: #eff6ff;
-    --color-status-info-border: #bfdbfe;
+    --color-status-info-text: var(--status-info-text);
+    --color-status-info-bg: var(--status-info-bg);
+    --color-status-info-border: var(--status-info-border);
 
     /* =====================================
        FOOTER
     ===================================== */
 
-    --color-footer-bg: #27272a;
-    --color-footer-text: #fafafa;
-    --color-footer-muted: #a1a1aa;
-    --color-footer-border: rgba(255, 255, 255, 0.1);
+    --color-footer-bg: var(--footer-bg);
+    --color-footer-text: var(--footer-text);
+    --color-footer-muted: var(--footer-muted);
+    --color-footer-border: var(--footer-border);
 
     /* =====================================
        TYPOGRAPHY
@@ -397,31 +397,26 @@
        TAILWIND SEMANTIC ALIASES
     ===================================== */
 
-    --color-background: var(--color-bg-page);
-    --color-foreground: var(--color-text-primary);
+    --color-background: var(--bg-page);
+    --color-foreground: var(--text-primary);
 
-    --color-card: var(--color-bg-surface);
-    --color-card-foreground: var(--color-text-primary);
+    --color-card: var(--bg-surface);
+    --color-card-foreground: var(--text-primary);
 
-    --color-primary: var(--color-action-primary-bg);
-    --color-primary-foreground: var(--color-action-primary-text);
+    --color-primary: var(--action-primary-bg);
+    --color-primary-foreground: var(--action-primary-text);
 
-    --color-secondary: var(--color-action-secondary-bg);
-    --color-secondary-foreground: var(--color-action-secondary-text);
+    --color-secondary: var(--action-secondary-bg);
+    --color-secondary-foreground: var(--action-secondary-text);
 
-    --color-muted: var(--color-bg-surface-muted);
-    --color-muted-foreground: var(--color-text-muted);
+    --color-muted: var(--bg-surface-muted);
+    --color-muted-foreground: var(--text-muted);
 
-    --color-border: var(--color-border-default);
-    --color-input: var(--color-input-border);
-    --color-ring: var(--color-input-border-focus);
+    --color-border: var(--border-default);
+    --color-input: var(--input-border);
+    --color-ring: var(--focus-ring);
 
-    --color-success: var(--color-status-success-text);
-    --color-warning: var(--color-status-warning-text);
-    --color-destructive: var(--color-status-error-text);
+    --color-success: var(--status-success-text);
+    --color-warning: var(--status-warning-text);
+    --color-destructive: var(--status-error-text);
 }
-
-/* =========================================
-   DARK THEME
-========================================= */
-

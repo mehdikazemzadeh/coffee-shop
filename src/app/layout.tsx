@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { iranYekanX, morabba } from "@/config/fonts";
+import ThemeProvider from "@/features/theme/ThemeProvider";
+import Script from "next/script";
 
 export const metadata: Metadata = {
     metadataBase: new URL("http://localhost:3000/"),
@@ -46,9 +48,33 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <html
             lang="fa"
             dir="rtl"
+            suppressHydrationWarning
             className={`${iranYekanX.variable} ${morabba.variable}`}
         >
-            <body>{children}</body>
+            <head>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                            (function () {
+                                const savedTheme = localStorage.getItem("theme");
+
+                                const theme = savedTheme ||
+                                    (window.matchMedia("(prefers-color-scheme: dark)").matches
+                                        ? "dark"
+                                        : "light");
+
+                                document.documentElement.classList.toggle(
+                                    "dark",
+                                    theme === "dark"
+                                );
+                            })();
+                        `,
+                    }}
+                />
+            </head>
+            <body>
+                <ThemeProvider>{children}</ThemeProvider>
+            </body>
         </html>
     );
 }
