@@ -1,7 +1,11 @@
 const Page = () => {
     return (
-        <div>
-            سلام خوبی یا
+        <div className="min-h-screen">
+
+            <div className="container h-20 bg-red-300">
+                hello
+            </div>
+
         </div>
     );
 };
