@@ -1,14 +1,22 @@
-import HeroSection from "@/components/sections/HeroSection";
+import HeroSection, { SectionTitleProps } from "@/components/sections/HeroSection";
 import { ReactNode } from "react";
 
 
-type SectionProps = {
+type SectionProps = SectionTitleProps & {
     children?: ReactNode;
     className?: string;
-    title: string;
-    desc?: string;
-} & ({ link: string; href: string } | { link?: never; href?: never });
-const Section = ({ children, className, title, link, href, desc }: SectionProps) => {
+    renderActions?: () => ReactNode;
+};
+const Section = ({
+    children,
+    className,
+    title,
+    link,
+    href,
+    desc,
+    actions,
+    renderActions,
+}: SectionProps) => {
     return (
         <section className={`text-foreground mt-8 lg:mt-20 ${className ?? ""}`}>
             <div className="container">
@@ -20,8 +28,11 @@ const Section = ({ children, className, title, link, href, desc }: SectionProps)
                         desc={desc}
                     />
                 )}
+                {renderActions?.()}
 
-                {!link && !href && <HeroSection title={title} desc={desc} />}
+                {!link && !href && (
+                    <HeroSection title={title} desc={desc} actions={actions} />
+                )}
 
                 {children}
             </div>

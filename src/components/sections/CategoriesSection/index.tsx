@@ -57,6 +57,7 @@ const Index = () => {
                         height={200}
                         src={item.src}
                         alt={item.label}
+                        loading="lazy"
                         className="h-25 w-25 sm:h-32 sm:w-32 md:h-40 md:w-40 xl:h-50 xl:w-50"
                     />
                     <span className="md:text-md text-center text-sm font-medium lg:text-md xl:text-lg">

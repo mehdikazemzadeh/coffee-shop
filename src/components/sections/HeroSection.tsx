@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ChevronLeftIcon } from "lucide-react";
+import { ReactNode } from "react";
 
-type SectionTitleProps = {
+export type SectionTitleProps = {
     title: string;
     desc?: string;
+    actions?: ReactNode
 } & (
     | {
           link: string;
@@ -15,7 +17,7 @@ type SectionTitleProps = {
       }
 );
 
-const HeroSection = ({ title, desc, link, href }: SectionTitleProps) => {
+const HeroSection = ({ title, desc, link, href, actions }: SectionTitleProps) => {
     return (
         <div className="text-foreground mb-5 flex items-end justify-between md:mb-12">
             <div className="space-y-0.5 md:space-y-1.5">
@@ -29,6 +31,9 @@ const HeroSection = ({ title, desc, link, href }: SectionTitleProps) => {
                     </span>
                 )}
             </div>
+
+            <div className="flex items-center gap-3">{actions}</div>
+
             {link && (
                 <Link
                     className="text-primary hover:bg-primary/10 flex items-center gap-x-1 rounded-lg p-3 text-xs transition-colors md:text-sm"
