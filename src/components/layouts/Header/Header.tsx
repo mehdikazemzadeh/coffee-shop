@@ -2,10 +2,11 @@ import Image from "next/image";
 import SearchInput from "@/components/layouts/Header/SearchInput";
 import HeaderActions from "@/components/layouts/Header/HeaderActions/HeaderActions";
 import Link from "next/link";
+import NavigationLinks from "@/components/layouts/Header/Navigation/NavigationLinks";
 
 const Header = () => {
     return (
-        <header className="border-border-strong text-text-primary h-25 w-full border-b">
+        <header className="text-text-primary h-30 w-full">
             <div className="container h-full">
                 <div className="flex-between h-full">
                     <div className="flex items-center gap-x-15">
@@ -32,6 +33,7 @@ const Header = () => {
                     <HeaderActions />
                 </div>
             </div>
+            <NavigationLinks />
         </header>
     );
 };
