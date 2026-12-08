@@ -1,5 +1,13 @@
+import Hero from "@/features/home/components/Hero";
+
 const Page = () => {
-    return <div></div>;
+    return (
+
+        <>
+            <Hero />
+        </>
+
+    );
 };
 
 export default Page;

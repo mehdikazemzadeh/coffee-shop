@@ -9,7 +9,7 @@ const HeaderActions = () => {
 
             <CartButton />
 
-            <span className="bg-border-strong h-10 w-px rounded-full"></span>
+            <span className="hidden md:block bg-border-strong h-10 w-px rounded-full"></span>
 
             <AuthLink />
         </div>

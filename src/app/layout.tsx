@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={`${iranYekanX.variable} ${morabba.variable}`}
         >
             <head>
-                <script
+                <Script
                     dangerouslySetInnerHTML={{
                         __html: `
                             (function () {

@@ -63,7 +63,7 @@ const MegaMenu = () => {
 
 
     return (
-        <div className="border-border-strong text-foreground invisible absolute top-full mt-2 flex items-stretch w-120  gap-x-4 rounded-xl border bg-white p-5 text-sm opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+        <div className="border-border-strong text-foreground invisible absolute top-full mt-2 flex items-stretch w-120  gap-x-4 rounded-xl border bg-bg-surface p-5 text-sm opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
             <div className="flex w-1/2 flex-col gap-y-2">
                 {categories.map((category) => (
                     <Link
@@ -84,7 +84,7 @@ const MegaMenu = () => {
                 {selectedCategory.subCategories.map((subCategory) => (
                     <Link
                         href={`/shop/${selectedCategory.slug}/${subCategory.slug}`}
-                        className="rounded-lg px-3 py-1 transition-colors inline-block hover:text-blue-500"
+                        className="rounded-lg px-3 py-1 transition-colors inline-block hover:text-orange-300"
                         key={subCategory.id}
                     >
                         {subCategory.label}

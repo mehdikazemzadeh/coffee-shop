@@ -14,7 +14,7 @@ const ToggleTheme = () => {
     const { theme, toggleTheme } = context;
 
     return (
-        <button onClick={toggleTheme} className="cursor-pointer outline-none">
+        <button onClick={toggleTheme} className="cursor-pointer outline-none hidden md:block">
             {theme === "dark" ? <Sun size="28" /> : <Moon size="28" />}
         </button>
     );

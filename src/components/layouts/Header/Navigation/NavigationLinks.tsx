@@ -21,8 +21,8 @@ const navigationLinks: NavigationLinksType[] = [
 
 const NavigationLinks = () => {
     return (
-        <nav className="border-border-strong w-full border-b pb-4">
-            <div className="container flex items-center gap-x-12">
+        <nav className="border-border-strong w-full border-b pb-4 hidden md:block">
+            <div className="container flex items-center  gap-x-12">
                 {navigationLinks.map((navigationLink) => {
                     const Icon = navigationLink.icon;
 

@@ -50,3 +50,35 @@ body {
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
 }
+
+
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
+
+/* عرض یا ارتفاع کلی اسکرول‌بار */
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 5px;
+}
+
+/* مسیر پس‌زمینه اسکرول‌بار */
+.custom-scroll::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 999px;
+    margin: 10px 0;
+
+}
+
+/* دستگیره قابل حرکت */
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-border-default);
+    border-radius: 999px;
+}
+
+/* حالت هاور روی دستگیره */
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-default);
+}
+
