@@ -14,7 +14,7 @@ const Header = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
     return (
-        <header className="text-text-primary border-b-border-strong h-30 w-full border-b md:border-none">
+        <header className="text-text-primary border-b-border-strong h-20 md:h-30 w-full border-b md:border-none">
             <div className="container h-full">
                 <div className="grid h-full grid-cols-[1fr_auto_1fr] items-center md:justify-between">
                     <div className="flex items-center justify-start gap-x-6">

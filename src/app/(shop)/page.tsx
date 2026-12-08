@@ -1,6 +1,6 @@
 import Hero from "@/features/home/components/Hero"
 import Section from "@/components/sections/Section";
-import ProductCard from "@/features/product/components/ProductCard";
+import ProductGrid from "@/features/product/components/ProductGrid/ProductGrid";
 
 const Page = () => {
     return (
@@ -8,9 +8,7 @@ const Page = () => {
             <Hero />
 
             <Section>
-                {Array.from({ length: 8 }).map((_, index) => (
-                    <ProductCard key={index} />
-                ))}
+                <ProductGrid/>
             </Section>
         </>
     );

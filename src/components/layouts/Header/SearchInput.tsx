@@ -6,7 +6,7 @@ const SearchInput = () => {
             <input
                 type="text"
                 placeholder="جستجو ..."
-                className="caret-input-border-focus placeholder:text-brand-copper-700 w-full outline-none"
+                className="caret-input-border-focus placeholder:text-brand-copper-700 w-full text-sm md:text-base outline-none"
             />
 
             <button

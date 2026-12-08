@@ -9,7 +9,7 @@ type SectionProps = {
 
 const Section = ({children, className}: SectionProps) => {
     return (
-        <section className={`mt-20 text-foreground ${className}`}>
+        <section className={`mt-8 lg:mt-20 text-foreground ${className}`}>
             <div className="container">
                 <HeroSection
                     title="جدیدترین محصولات"

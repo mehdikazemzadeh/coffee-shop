@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const Hero = () => {
     return (
-        <section className="mx-auto mt-10 w-full max-w-[1224px] px-4 sm:mt-14 lg:mt-20">
+        <section className="mx-auto mt-6 w-full max-w-[1224px] px-4 sm:mt-14 lg:mt-20">
             <Image
                 className="h-auto w-full rounded-xl"
                 width={1224}

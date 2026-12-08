@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Coffee, Gauge } from "lucide-react";
 
 
 type ProductCardProps = {}
 
 const ProductCard = ({}: ProductCardProps) => {
     return (
-        <div className="bg-bg-surface flex-center relative w-85 flex-col rounded-xl p-5">
+        <div className="bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col rounded-2xl p-3 md:p-5">
             <Link href="/">
                 <Image
                     width={260}
@@ -16,42 +17,43 @@ const ProductCard = ({}: ProductCardProps) => {
                 />
             </Link>
 
-            <div className="mt-5">
-                <h3 className="hover:text-primary font-medium transition-colors line-clamp-2">
+            <div className="mt-2 md:mt-5">
+                <h3 className="hover:text-primary line-clamp-2 font-medium transition-colors">
                     <Link href="/">
                         قهوه ترک بن مانو مقدار 250 گرم خط دوم اسم طولانی
                     </Link>
                 </h3>
 
-                <div className="border-b-border-default mt-4 mb-4 flex items-center justify-between gap-x-2 border-b pb-4">
-                    <div className="dark:bg-primary/20 flex w-full flex-col items-start gap-y-1 rounded-lg bg-orange-500/10 px-2 py-2">
-                        <span className="text-xs">درجه رست</span>
-                        <span className="text-sm font-medium">متوسط</span>
-                    </div>
-                    <div className="dark:bg-primary/20 flex w-full flex-col items-start gap-y-1 rounded-lg bg-orange-500/10 px-2 py-2">
-                        <span className="text-xs">طعم یادها</span>
-                        <span className="text-sm font-medium">شکلات,فندق</span>
-                    </div>
-                    <div className="dark:bg-primary/20 flex w-full flex-col items-start gap-y-1 rounded-lg bg-orange-500/10 px-2 py-2">
-                        <span className="text-xs">میزان تلخی</span>
-                        <span className="text-sm font-medium">3 از 10</span>
-                    </div>
+                <div className="border-b-border-default mt-2 mb-3 flex items-center justify-center gap-x-1 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
+                    <span className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
+                        <Coffee className="hidden xl:block lg:size-3.5 xl:size-4.5" />
+                        رست متوسط
+                    </span>
+                    <span className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
+                        <Gauge
+                            className="hidden xl:block lg:size-3.5 xl:size-4.5"
+                            size={18}
+                        />
+                        تلخی: ۳ از ۱۰
+                    </span>
                 </div>
 
-                <div className="flex-between">
-                    <div className="flex items-center gap-x-2">
-                        <span className="text-xl font-semibold text-teal-700 dark:text-teal-600">
+                <div className="flex-between xl:items-end">
+                    <div className="flex items-center gap-x-3 gap-y-1 xl:flex-col-reverse xl:gap-x-2">
+                        <span className="text-md shrink-0 font-semibold text-teal-700 lg:text-xl dark:text-teal-600">
                             175,000{" "}
-                            <span className="text-sm font-normal">تومان</span>
+                            <span className="text-xs font-normal md:text-sm">
+                                تومان
+                            </span>
                         </span>
 
                         {/*  Discount    */}
-                        {/*<span className="text-text-disabled text-sm line-through">*/}
-                        {/*    175,000{" "}*/}
-                        {/*    <span className="font-xs font-normal">تومان</span>*/}
-                        {/*</span>*/}
+                        <span className="text-text-disabled shrink-0 text-xs line-through md:text-sm">
+                            175,000{" "}
+                            <span className="font-xs font-normal">تومان</span>
+                        </span>
                     </div>
-                    <span className="bg-status-success-bg text-status-success-text rounded-full px-2.5 py-1.5 text-sm">
+                    <span className="bg-status-success-bg text-status-success-text hidden rounded-full px-2.5 py-1.5 text-sm xl:block">
                         موجود در انبار
                     </span>
                 </div>
@@ -59,7 +61,7 @@ const ProductCard = ({}: ProductCardProps) => {
                 {/*<span className="text-status-error-text text-center mx-auto">فعلا موجود نیست</span>*/}
             </div>
 
-            {/*<span className="bg-status-success-text/10 text-status-success-text absolute top-6 right-6 rounded-full px-4 py-1 text-sm">*/}
+            {/*<span className="bg-status-success-text/10 text-status-success-text absolute top-6 left-6 rounded-full px-4 py-1 text-sm">*/}
             {/*    12% تخفیف*/}
             {/*</span>*/}
         </div>

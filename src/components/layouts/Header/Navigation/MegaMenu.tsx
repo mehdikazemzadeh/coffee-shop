@@ -63,7 +63,7 @@ const MegaMenu = () => {
 
 
     return (
-        <div className="border-border-strong text-foreground invisible absolute top-full mt-2 flex items-stretch w-120  gap-x-4 rounded-xl border bg-bg-surface p-5 text-sm opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+        <div className="border-border-strong text-foreground invisible absolute top-full mt-2 flex items-stretch w-120  gap-x-4 rounded-2xl border bg-bg-surface p-5 text-sm opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
             <div className="flex w-1/2 flex-col gap-y-2">
                 {categories.map((category) => (
                     <Link
