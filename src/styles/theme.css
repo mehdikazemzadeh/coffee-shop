@@ -139,6 +139,9 @@
     --bg-surface-muted: #27272a;
     --bg-surface-hover: #52525b;
 
+
+    --brand-copper-700: #dd7959;
+
     /* TEXT */
 
     --text-primary: #fafafa;
@@ -234,10 +237,6 @@
     /*  SHADOW  */
     --shadow-normal: 1px 1px 10px rgba(0, 0, 0, 0.05);
 }
-
-/* =========================================
-   TAILWIND CSS 4 — THEME
-========================================= */
 
 /* =========================================
    TAILWIND CSS 4 — THEME

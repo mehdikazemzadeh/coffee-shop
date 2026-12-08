@@ -1,15 +1,8 @@
-import Link from "next/link";
 import { ChevronDown, LucideIcon } from "lucide-react";
-import MegaMenu from "@/components/layouts/Header/Navigation/MegaMenu";
+import { NavigationLinksType } from "@/components/layouts/Header/Navigation/types";
+import NavigationItem from "@/components/layouts/Header/Navigation/NavigationItem";
 
 
-type NavigationLinksType = {
-    id: number;
-    label: string;
-    icon?: LucideIcon;
-    type?: "link" | "mega-menu";
-    href: string;
-};
 
 const navigationLinks: NavigationLinksType[] = [
     { id: 1, label: "خانه", href: "/" },
@@ -20,41 +13,17 @@ const navigationLinks: NavigationLinksType[] = [
 ];
 
 const NavigationLinks = () => {
+
+
     return (
-        <nav className="border-border-strong w-full border-b pb-4 hidden md:block">
-            <div className="container flex items-center  gap-x-12">
-                {navigationLinks.map((navigationLink) => {
-                    const Icon = navigationLink.icon;
-
-                    return (
-                        <div
-                            key={navigationLink.id}
-                            className={`relative ${
-                                navigationLink.type === "mega-menu"
-                                    ? "group"
-                                    : ""
-                            }`}
-                        >
-                            <Link
-                                href={navigationLink.href}
-                                className="hover:text-primary flex items-center gap-x-2 transition-colors"
-                            >
-                                {navigationLink.label}
-
-                                {Icon && (
-                                    <Icon
-                                        className="transition-transform duration-300 group-hover:rotate-180"
-                                        size={22}
-                                    />
-                                )}
-                            </Link>
-
-                            {navigationLink.type === "mega-menu" && (
-                                <MegaMenu />
-                            )}
-                        </div>
-                    );
-                })}
+        <nav className="border-border-strong hidden w-full border-b pb-4 md:block">
+            <div className="container flex items-center gap-x-12">
+                {navigationLinks.map((item) => (
+                    <NavigationItem
+                        key={item.id}
+                        item={item}
+                    />
+                ))}
             </div>
         </nav>
     );

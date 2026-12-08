@@ -16,8 +16,7 @@ const CartDropdown = () => {
                     <ChevronLeftIcon size={20} />
                 </Link>
             </div>
-            <div
-                className="border-b-border-default mb-5 max-h-80 custom-scroll divide-y divide-border-subtle overflow-y-auto border-b pb-5 pl-2">
+            <div className="border-b-border-default mb-5 max-h-80 custom-scroll divide-y divide-border-subtle overflow-y-auto border-b pb-5 pl-2">
                 <div className="flex items-start gap-x-2.5 py-4">
                     <Image
                         width={120}
@@ -27,7 +26,7 @@ const CartDropdown = () => {
                     />
 
                     <div className="flex flex-col gap-y-6">
-                        <h3 className="line-clamp-2 font-medium">
+                        <h3 className="line-clamp-2 font-medium text-sm">
                             قهوه اسپرسو بن مانو مدل پریسکا 250 گرمی
                         </h3>
 
@@ -54,7 +53,7 @@ const CartDropdown = () => {
                     />
 
                     <div className="flex flex-col gap-y-6">
-                        <h3 className="line-clamp-2 font-medium">
+                        <h3 className="line-clamp-2 font-medium text-sm">
                             قهوه اسپرسو بن مانو مدل پریسکا 250 گرمی
                         </h3>
 
@@ -81,7 +80,7 @@ const CartDropdown = () => {
                     />
 
                     <div className="flex flex-col gap-y-6">
-                        <h3 className="line-clamp-2 font-medium">
+                        <h3 className="line-clamp-2 font-medium text-sm">
                             قهوه اسپرسو بن مانو مدل پریسکا 250 گرمی
                         </h3>
 

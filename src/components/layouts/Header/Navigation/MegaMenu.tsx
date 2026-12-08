@@ -84,7 +84,7 @@ const MegaMenu = () => {
                 {selectedCategory.subCategories.map((subCategory) => (
                     <Link
                         href={`/shop/${selectedCategory.slug}/${subCategory.slug}`}
-                        className="rounded-lg px-3 py-1 transition-colors inline-block hover:text-orange-300"
+                        className="rounded-lg px-3 py-1 transition-colors inline-block hover:text-orange-400"
                         key={subCategory.id}
                     >
                         {subCategory.label}
