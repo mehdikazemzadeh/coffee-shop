@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const CartDropdown = () => {
     return (
-        <div className="opacity-0 invisible duration-200 group-hover:opacity-100 group-hover:visible transition-all bg-bg-surface border-border-strong absolute top-full left-0 mt-3 w-100 rounded-2xl border py-5 pr-5 pl-3">
+        <div className="bg-bg-surface border-border-strong invisible absolute top-full left-0 mt-3 w-100 rounded-2xl border py-5 pr-5 pl-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
             <div className="flex-between mb-5 text-xs font-medium">
                 <span className="text-text-disabled">1 مورد</span>
 
@@ -16,8 +16,8 @@ const CartDropdown = () => {
                     <ChevronLeftIcon size={20} />
                 </Link>
             </div>
-            <div className="border-b-border-default mb-5 max-h-80 custom-scroll divide-y divide-border-subtle overflow-y-auto border-b pb-5 pl-2">
-                <div className="flex items-start gap-x-2.5 py-4">
+            <div className="border-b-border-default custom-scroll divide-border-subtle mb-5 max-h-80 divide-y overflow-y-auto border-b pb-3 pl-2">
+                <div className="flex items-start gap-x-2.5 py-2">
                     <Image
                         width={120}
                         height={120}
@@ -26,61 +26,7 @@ const CartDropdown = () => {
                     />
 
                     <div className="flex flex-col gap-y-6">
-                        <h3 className="line-clamp-2 font-medium text-sm">
-                            قهوه اسپرسو بن مانو مدل پریسکا 250 گرمی
-                        </h3>
-
-                        <div className="flex flex-col gap-y-1">
-                            <span className="text-status-success-text text-xs font-medium">
-                                14.500 تومان تخفیف
-                            </span>
-
-                            <span className="text-xl font-semibold">
-                                175,000{" "}
-                                <span className="text-xs font-normal">
-                                    تومانءءء
-                                </span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex items-start gap-x-2.5 py-4">
-                    <Image
-                        width={120}
-                        height={120}
-                        src="/images/products/p1.png"
-                        alt="Product Image"
-                    />
-
-                    <div className="flex flex-col gap-y-6">
-                        <h3 className="line-clamp-2 font-medium text-sm">
-                            قهوه اسپرسو بن مانو مدل پریسکا 250 گرمی
-                        </h3>
-
-                        <div className="flex flex-col gap-y-1">
-                            <span className="text-status-success-text text-xs font-medium">
-                                14.500 تومان تخفیف
-                            </span>
-
-                            <span className="text-xl font-semibold">
-                                175,000{" "}
-                                <span className="text-xs font-normal">
-                                    تومانءءء
-                                </span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex items-start gap-x-2.5 py-4">
-                    <Image
-                        width={120}
-                        height={120}
-                        src="/images/products/p1.png"
-                        alt="Product Image"
-                    />
-
-                    <div className="flex flex-col gap-y-6">
-                        <h3 className="line-clamp-2 font-medium text-sm">
+                        <h3 className="line-clamp-2 text-sm font-medium">
                             قهوه اسپرسو بن مانو مدل پریسکا 250 گرمی
                         </h3>
 

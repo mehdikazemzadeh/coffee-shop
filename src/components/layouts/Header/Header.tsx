@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import SearchInput from "@/components/layouts/Header/SearchInput";
@@ -10,11 +10,10 @@ import { useState } from "react";
 import MobileMenu from "@/components/layouts/Header/MobileMenu/MobileMenu";
 
 const Header = () => {
-
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
     return (
-        <header className="text-text-primary border-b-border-strong h-20 md:h-30 w-full border-b md:border-none">
+        <header className="text-text-primary border-b-border-strong h-20 w-full border-b md:h-30 md:border-none">
             <div className="container h-full">
                 <div className="grid h-full grid-cols-[1fr_auto_1fr] items-center md:justify-between">
                     <div className="flex items-center justify-start gap-x-6">
@@ -37,8 +36,8 @@ const Header = () => {
                             <Image
                                 className="hidden lg:block"
                                 src="/svgs/logo-type.svg"
-                                width={120}
-                                height={120}
+                                width={138}
+                                height={55}
                                 alt="Coffee Logo"
                                 priority
                             />
@@ -61,7 +60,10 @@ const Header = () => {
                     </div>
                 </div>
             </div>
-            <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
+            <MobileMenu
+                isOpen={isMobileMenuOpen}
+                onClose={() => setIsMobileMenuOpen(false)}
+            />
             <NavigationLinks />
         </header>
     );

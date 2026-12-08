@@ -3,25 +3,26 @@
 import Image from "next/image";
 import { Moon, Sun, X } from "lucide-react";
 import MobileMenuLinks from "./MobileMenuLinks";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import ThemeContext from "@/features/theme/ThemeContext";
+import { useTheme } from "next-themes";
 
 type Props = {
     onClose: () => void;
-    isOpen:  boolean;
+    isOpen: boolean;
 };
 
 const MobileMenu = ({ onClose, isOpen }: Props) => {
-    const context = useContext(ThemeContext);
+    // داخل کامپوننت MobileMenu:
+    const [mounted, setMounted] = useState(false);
+    const { resolvedTheme, setTheme } = useTheme();
 
-    if (!context) {
-        throw new Error("ToggleTheme must be used within ThemeProvider");
-    }
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
-    const { theme, toggleTheme } = context;
-
-
-
+    const isDark = resolvedTheme === "dark";
+    const toggleTheme = () => setTheme(isDark ? "light" : "dark");
 
 
 
@@ -38,7 +39,7 @@ const MobileMenu = ({ onClose, isOpen }: Props) => {
 
             {/* Menu */}
             <div
-                className={`bg-bg-surface text-foreground absolute z-50 top-0 h-full w-70 p-4 transition-all md:hidden ${isOpen ? "right-0" : "-right-70"}`}
+                className={`bg-bg-surface text-foreground absolute top-0 z-50 h-full w-70 p-4 transition-all md:hidden ${isOpen ? "right-0" : "-right-70"}`}
             >
                 <div className="border-border-subtle mb-5 flex items-center justify-between border-b pb-5">
                     <div className="flex items-center gap-x-3">
@@ -53,7 +54,7 @@ const MobileMenu = ({ onClose, isOpen }: Props) => {
                         <Image
                             src="/svgs/logo-type.svg"
                             width={90}
-                            height={40}
+                            height={36}
                             alt="Coffee"
                             priority
                         />
@@ -70,18 +71,25 @@ const MobileMenu = ({ onClose, isOpen }: Props) => {
 
                 <MobileMenuLinks onNavigate={onClose} />
 
-                <button onClick={toggleTheme} className="cursor-pointer flex items-center gap-x-2">
+                <button
+                    onClick={toggleTheme}
+                    className="flex cursor-pointer items-center gap-x-2"
+                >
+                    {!mounted ? (
+                        <span className="inline-block h-6 w-6" />
+                    ) : isDark ? (
+                        <Sun size={24} />
+                    ) : (
+                        <Moon size={24} />
+                    )}
 
-
-                    {
-                        theme === "dark" ? <Sun size={22}/> : <Moon size={22}/>
-                    }
-                    {
-                        theme === "dark" ? "تم روشن" : "تم تیره"
-                    }
-
-
-
+                    {!mounted ? (
+                        <span className="inline-block h-6 w-6" />
+                    ) : isDark ? (
+                        "تم روشن"
+                    ) : (
+                        "تم تیره"
+                    )}
                 </button>
             </div>
         </>

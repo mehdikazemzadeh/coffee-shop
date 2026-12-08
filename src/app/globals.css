@@ -31,10 +31,10 @@ body {
     @apply flex items-center justify-between;
 }
 
-
-
 @keyframes bouncing-dot {
-    0%, 60%, 100% {
+    0%,
+    60%,
+    100% {
         transform: scale(0.65);
         opacity: 0.35;
     }
@@ -55,13 +55,11 @@ body {
     a {
         @apply outline-none;
     }
-
 }
 
 /* =========================================
    CUSTOM SCROLLBAR
 ========================================= */
-
 
 /* عرض یا ارتفاع کلی اسکرول‌بار */
 .custom-scroll::-webkit-scrollbar {
@@ -74,7 +72,6 @@ body {
     background: transparent;
     border-radius: 999px;
     margin: 10px 0;
-
 }
 
 /* دستگیره قابل حرکت */
@@ -87,4 +84,3 @@ body {
 .custom-scroll::-webkit-scrollbar-thumb:hover {
     background: var(--color-border-default);
 }
-

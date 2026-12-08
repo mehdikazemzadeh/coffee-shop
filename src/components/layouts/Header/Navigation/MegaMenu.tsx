@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -58,12 +58,10 @@ export const categories: Category[] = [
 ];
 
 const MegaMenu = () => {
-
     const [selectedCategory, setSelectedCategory] = useState(categories[0]);
 
-
     return (
-        <div className="border-border-strong text-foreground invisible absolute top-full mt-2 flex items-stretch w-120  gap-x-4 rounded-2xl border bg-bg-surface p-5 text-sm opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+        <div className="border-border-strong text-foreground bg-bg-surface invisible absolute top-full mt-2 flex w-120 items-stretch gap-x-4 rounded-2xl border p-5 text-sm opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
             <div className="flex w-1/2 flex-col gap-y-2">
                 {categories.map((category) => (
                     <Link
@@ -80,11 +78,11 @@ const MegaMenu = () => {
                     </Link>
                 ))}
             </div>
-            <div className="bg-border-subtle flex items-start w-1/2 flex-col gap-y-2 rounded-xl p-2">
+            <div className="bg-border-subtle flex w-1/2 flex-col items-start gap-y-2 rounded-xl p-2">
                 {selectedCategory.subCategories.map((subCategory) => (
                     <Link
                         href={`/shop/${selectedCategory.slug}/${subCategory.slug}`}
-                        className="rounded-lg px-3 py-1 transition-colors inline-block hover:text-orange-400"
+                        className="inline-block rounded-lg px-3 py-1 transition-colors hover:text-orange-400"
                         key={subCategory.id}
                     >
                         {subCategory.label}

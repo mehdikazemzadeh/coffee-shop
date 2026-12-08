@@ -10,7 +10,7 @@ const NavigationItem = ({ item }: { item: NavigationLinksType }) => {
     const isActive = useActiveLink(item.href);
 
     return (
-        <div className={`relative group`}>
+        <div className={`group relative`}>
             <Link
                 href={item.href}
                 className={`group-hover:text-primary flex items-center gap-x-2 transition-colors ${
@@ -27,7 +27,6 @@ const NavigationItem = ({ item }: { item: NavigationLinksType }) => {
                 )}
             </Link>
             {item.type === "mega-menu" && <MegaMenu />}
-
         </div>
     );
 };

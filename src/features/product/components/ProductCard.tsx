@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Coffee, Gauge } from "lucide-react";
 
-
-type ProductCardProps = {}
+type ProductCardProps = {};
 
 const ProductCard = ({}: ProductCardProps) => {
     return (
@@ -26,12 +25,12 @@ const ProductCard = ({}: ProductCardProps) => {
 
                 <div className="border-b-border-default mt-2 mb-3 flex items-center justify-center gap-x-1 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
                     <span className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
-                        <Coffee className="hidden xl:block lg:size-3.5 xl:size-4.5" />
+                        <Coffee className="hidden lg:size-3.5 xl:block xl:size-4.5" />
                         رست متوسط
                     </span>
                     <span className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
                         <Gauge
-                            className="hidden xl:block lg:size-3.5 xl:size-4.5"
+                            className="hidden lg:size-3.5 xl:block xl:size-4.5"
                             size={18}
                         />
                         تلخی: ۳ از ۱۰

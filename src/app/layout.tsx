@@ -51,29 +51,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             suppressHydrationWarning
             className={`${iranYekanX.variable} ${morabba.variable}`}
         >
-            <head>
-                <Script
-                    dangerouslySetInnerHTML={{
-                        __html: `
-                            (function () {
-                                const savedTheme = localStorage.getItem("theme");
-
-                                const theme = savedTheme ||
-                                    (window.matchMedia("(prefers-color-scheme: dark)").matches
-                                        ? "dark"
-                                        : "light");
-
-                                document.documentElement.classList.toggle(
-                                    "dark",
-                                    theme === "dark"
-                                );
-                            })();
-                        `,
-                    }}
-                />
-            </head>
             <body>
-                <ThemeProvider>{children}</ThemeProvider>
+                <Script id="theme-init" strategy="beforeInteractive">
+                    {`
+                        try {
+                            var saved = localStorage.getItem("theme");
+                            var isDark = saved
+                                ? saved === "dark"
+                                : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                            document.documentElement.classList.toggle("dark", isDark);
+                        } catch (e) {}
+                    `}
+                </Script>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    {children}
+                </ThemeProvider>
             </body>
         </html>
     );

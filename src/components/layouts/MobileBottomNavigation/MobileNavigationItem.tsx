@@ -26,8 +26,8 @@ const MobileNavigationItem = ({ label, href, icon }: Props) => {
         <Link
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex flex-col items-center gap-y-1.5 text-xs transition-colors py-1.5 rounded-full w-full ${
-                isActive ? "text-primary bg-primary/10 " : "text-text-secondary"
+            className={`flex w-full flex-col items-center gap-y-1.5 rounded-full py-1.5 text-xs transition-colors ${
+                isActive ? "text-primary bg-primary/10" : "text-text-secondary"
             }`}
         >
             <Icon size={23} />

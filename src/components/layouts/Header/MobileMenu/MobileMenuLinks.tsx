@@ -1,4 +1,4 @@
-import {  Newspaper, Info, Phone, LucideIcon } from "lucide-react";
+import { Newspaper, Info, Phone, LucideIcon } from "lucide-react";
 import Link from "next/link";
 import MobileShopAccordion from "./MobileShopAccordion";
 
@@ -21,7 +21,7 @@ type Props = {
 
 const MobileMenuLinks = ({ onNavigate }: Props) => {
     return (
-        <nav className="mt-2 flex flex-col gap-y-2 pb-5 mb-5 border-b border-b-border-subtle">
+        <nav className="border-b-border-subtle mt-2 mb-5 flex flex-col gap-y-2 border-b pb-5">
             <MobileShopAccordion onNavigate={onNavigate} />
 
             {mobileMenuLinks.map((link) => {

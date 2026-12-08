@@ -5,18 +5,23 @@ import { ReactNode } from "react";
 type SectionProps = {
     children?: ReactNode;
     className?: string;
-}
-
-const Section = ({children, className}: SectionProps) => {
+    title: string;
+    desc?: string;
+} & ({ link: string; href: string } | { link?: never; href?: never });
+const Section = ({ children, className, title, link, href, desc }: SectionProps) => {
     return (
-        <section className={`mt-8 lg:mt-20 text-foreground ${className}`}>
+        <section className={`text-foreground mt-8 lg:mt-20 ${className ?? ""}`}>
             <div className="container">
-                <HeroSection
-                    title="جدیدترین محصولات"
-                    link="مشاهده همه محصولات"
-                    href="/shop"
-                    desc="پیشنهاد قهوه خور ها ..."
-                />
+                {link && href && (
+                    <HeroSection
+                        title={title}
+                        link={link}
+                        href={href}
+                        desc={desc}
+                    />
+                )}
+
+                {!link && !href && <HeroSection title={title} desc={desc} />}
 
                 {children}
             </div>
