@@ -25,7 +25,12 @@ const Page = () => {
 
             <ProductCarouselSection />
 
-            <Section title="مطالب خواندنی" link="مشاهده همه مطالب" href="/blog">
+            <Section
+                title="مطالب خواندنی"
+                desc="خواندنی‌هایی درباره دنیای قهوه"
+                link="مشاهده همه مطالب"
+                href="/blog"
+            >
                 <BlogCardSection />
             </Section>
         </>

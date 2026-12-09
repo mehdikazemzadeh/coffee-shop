@@ -13,19 +13,19 @@ const CarouselButton = ({ swiper }: Props) => {
             <button
                 type="button"
                 onClick={() => swiper?.slidePrev()}
-                className="flex-center bg-bg-surface size-12 cursor-pointer rounded-full transition-colors hover:bg-gray-300 hover:text-[#27272a] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex-center bg-bg-surface size-9 cursor-pointer rounded-full transition-colors hover:bg-gray-300 hover:text-[#27272a] disabled:cursor-not-allowed disabled:opacity-40 md:size-12"
                 aria-label="محصول قبلی"
             >
-                <ChevronRight size={24} />
+                <ChevronRight className="size-5 md:size-6" />
             </button>
 
             <button
                 type="button"
                 onClick={() => swiper?.slideNext()}
-                className="flex-center bg-bg-surface size-12 cursor-pointer rounded-full transition-colors hover:bg-gray-300 hover:text-[#27272a] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex-center bg-bg-surface size-9 cursor-pointer rounded-full transition-colors hover:bg-gray-300 hover:text-[#27272a] disabled:cursor-not-allowed disabled:opacity-40 md:size-12"
                 aria-label="محصول بعدی"
             >
-                <ChevronLeft size={24} />
+                <ChevronLeft className="size-5 md:size-6" />
             </button>
         </div>
     );

@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const CartDropdown = () => {
     return (
-        <div className="bg-bg-surface border-border-strong invisible absolute top-full left-0 mt-3 w-100 rounded-2xl border py-5 pr-5 pl-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+        <div className="bg-bg-surface z-40 border-border-strong invisible absolute top-full left-0 mt-3 w-100 rounded-2xl border py-5 pr-5 pl-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
             <div className="flex-between mb-5 text-xs font-medium">
                 <span className="text-text-disabled">1 مورد</span>
 

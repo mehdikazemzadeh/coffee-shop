@@ -17,20 +17,20 @@ const ProductCard = ({}: ProductCardProps) => {
             </Link>
 
             <div className="mt-2 md:mt-5">
-                <h3 className="hover:text-primary line-clamp-2 font-medium transition-colors">
-                    <Link href="/">
+                <h3 className="hover:text-primary text-sm font-medium transition-colors md:text-base">
+                    <Link className="line-clamp-2" href="/">
                         قهوه ترک بن مانو مقدار 250 گرم خط دوم اسم طولانی
                     </Link>
                 </h3>
 
-                <div className="border-b-border-default mt-2 mb-3 flex items-center justify-center gap-x-1 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
+                <div className="border-b-border-default flex-row mt-2 mb-3 flex  items-center justify-center gap-x-1 gap-y-2 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
                     <span className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
-                        <Coffee className="hidden lg:size-3.5 xl:block xl:size-4.5" />
+                        <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5" />
                         رست متوسط
                     </span>
                     <span className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
                         <Gauge
-                            className="hidden lg:size-3.5 xl:block xl:size-4.5"
+                            className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5"
                             size={18}
                         />
                         تلخی: ۳ از ۱۰

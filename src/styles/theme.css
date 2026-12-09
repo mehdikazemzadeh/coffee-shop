@@ -245,7 +245,6 @@
     /* =====================================
        BRAND COLORS
     ===================================== */
-
     --color-brand-copper-50: var(--brand-copper-50);
     --color-brand-copper-100: var(--brand-copper-100);
     --color-brand-copper-200: var(--brand-copper-200);
@@ -258,7 +257,6 @@
     /* =====================================
        BACKGROUNDS
     ===================================== */
-
     --color-bg-page: var(--bg-page);
     --color-bg-surface: var(--bg-surface);
     --color-bg-surface-subtle: var(--bg-surface-subtle);
@@ -268,7 +266,6 @@
     /* =====================================
        TEXT
     ===================================== */
-
     --color-text-primary: var(--text-primary);
     --color-text-secondary: var(--text-secondary);
     --color-text-muted: var(--text-muted);
@@ -278,7 +275,6 @@
     /* =====================================
        BORDERS
     ===================================== */
-
     --color-border-default: var(--border-default);
     --color-border-strong: var(--border-strong);
     --color-border-subtle: var(--border-subtle);
@@ -286,7 +282,6 @@
     /* =====================================
        ACTIONS
     ===================================== */
-
     --color-action-primary-bg: var(--action-primary-bg);
     --color-action-primary-hover: var(--action-primary-hover);
     --color-action-primary-active: var(--action-primary-active);
@@ -305,7 +300,6 @@
     /* =====================================
        INPUT
     ===================================== */
-
     --color-input-bg: var(--input-bg);
     --color-input-border: var(--input-border);
     --color-input-border-hover: var(--input-border-hover);
@@ -317,7 +311,6 @@
     /* =====================================
        NAVIGATION
     ===================================== */
-
     --color-navigation-text: var(--navigation-text);
     --color-navigation-hover-bg: var(--navigation-hover-bg);
     --color-navigation-hover-text: var(--navigation-hover-text);
@@ -327,7 +320,6 @@
     /* =====================================
        PRODUCT
     ===================================== */
-
     --color-product-card-bg: var(--product-card-bg);
     --color-product-card-border: var(--product-card-border);
     --color-product-card-hover-border: var(--product-card-hover-border);
@@ -342,7 +334,6 @@
     /* =====================================
        SEMANTIC STATUS
     ===================================== */
-
     --color-status-success-text: var(--status-success-text);
     --color-status-success-bg: var(--status-success-bg);
     --color-status-success-border: var(--status-success-border);
@@ -362,7 +353,6 @@
     /* =====================================
        FOOTER
     ===================================== */
-
     --color-footer-bg: var(--footer-bg);
     --color-footer-text: var(--footer-text);
     --color-footer-muted: var(--footer-muted);
@@ -371,14 +361,13 @@
     /* =====================================
        TYPOGRAPHY
     ===================================== */
-
     --font-body: var(--font-iran-yekan);
     --font-display: var(--font-morabba);
 
     /* =====================================
        BREAKPOINTS
     ===================================== */
-
+    --breakpoint-xs: 26rem;
     --breakpoint-sm: 40rem;
     --breakpoint-md: 48rem;
     --breakpoint-lg: 64rem;
@@ -388,13 +377,11 @@
     /* =====================================
        SHADOWS
     ===================================== */
-
     --shadow-normal: 0px 10px 10px rgba(0, 0, 0, 0.05);
 
     /* =====================================
        TAILWIND SEMANTIC ALIASES
     ===================================== */
-
     --color-background: var(--bg-page);
     --color-foreground: var(--text-primary);
 

@@ -9,7 +9,7 @@ const mobileNavigationLinks = [
 
 const MobileBottomNavigation = () => {
     return (
-        <nav className="bg-bg-surface shadow-normal fixed right-0 bottom-4 left-0 z-40 mx-auto flex h-17 w-[90%] max-w-[480px] items-center justify-evenly rounded-full px-1.5 py-4 md:hidden">
+        <nav className="bg-bg-surface shadow-normal fixed right-0 bottom-2 left-0 z-40 mx-auto flex h-17 w-[90%] max-w-[480px] items-center justify-evenly rounded-full px-1.5 py-4 md:hidden">
             {mobileNavigationLinks.map((link) => (
                 <MobileNavigationItem key={link.id} {...link} />
             ))}

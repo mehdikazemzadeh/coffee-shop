@@ -42,11 +42,11 @@ const HeroSection = ({
 
             {link && (
                 <Link
-                    className="text-primary hover:bg-primary/10 flex items-center gap-x-1 rounded-lg p-3 text-xs transition-colors md:text-sm"
+                    className="text-primary lg:hover:bg-primary/10 flex items-center gap-x-1 rounded-lg lg:p-3 text-xs transition-colors md:text-sm"
                     href={href}
                 >
                     {link}
-                    <ChevronLeftIcon className="size-4 md:size-5" size={20} />
+                    <ChevronLeftIcon className="size-2.5 xs:size-4 md:size-5" size={20} />
                 </Link>
             )}
         </div>
