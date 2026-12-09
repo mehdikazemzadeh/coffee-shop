@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { Moon, Sun, X } from "lucide-react";
 import MobileMenuLinks from "./MobileMenuLinks";
-import { useContext, useEffect, useState } from "react";
-import ThemeContext from "@/features/theme/ThemeContext";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
 type Props = {
@@ -23,8 +22,6 @@ const MobileMenu = ({ onClose, isOpen }: Props) => {
 
     const isDark = resolvedTheme === "dark";
     const toggleTheme = () => setTheme(isDark ? "light" : "dark");
-
-
 
     return (
         <>

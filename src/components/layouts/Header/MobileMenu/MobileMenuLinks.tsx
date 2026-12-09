@@ -1,4 +1,4 @@
-import { Newspaper, Info, Phone, LucideIcon } from "lucide-react";
+import { Info, LucideIcon, Newspaper, Phone } from "lucide-react";
 import Link from "next/link";
 import MobileShopAccordion from "./MobileShopAccordion";
 

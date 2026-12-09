@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 export type SectionTitleProps = {
     title: string;
     desc?: string;
-    actions?: ReactNode
+    actions?: ReactNode;
 } & (
     | {
           link: string;
@@ -17,7 +17,13 @@ export type SectionTitleProps = {
       }
 );
 
-const HeroSection = ({ title, desc, link, href, actions }: SectionTitleProps) => {
+const HeroSection = ({
+    title,
+    desc,
+    link,
+    href,
+    actions,
+}: SectionTitleProps) => {
     return (
         <div className="text-foreground mb-5 flex items-end justify-between md:mb-12">
             <div className="space-y-0.5 md:space-y-1.5">
@@ -32,7 +38,7 @@ const HeroSection = ({ title, desc, link, href, actions }: SectionTitleProps) =>
                 )}
             </div>
 
-            <div className="flex items-center gap-3">{actions}</div>
+            {actions}
 
             {link && (
                 <Link

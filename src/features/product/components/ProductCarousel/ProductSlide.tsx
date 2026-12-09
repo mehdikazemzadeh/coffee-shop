@@ -14,14 +14,12 @@ type ProductSlideProps = {
 const ProductSlide = ({ onSwiper }: ProductSlideProps) => {
     return (
         <Swiper
-            onSwiper={onSwiper}
-            spaceBetween={16}
-            slidesPerView={4}
+                onSwiper={onSwiper}
             loop
             breakpoints={{
                 0: {
-                    slidesPerView: 1.5,
-                    spaceBetween: 12,
+                    slidesPerView: 2,
+                    spaceBetween: 14,
                 },
                 640: {
                     slidesPerView: 2,
@@ -33,7 +31,15 @@ const ProductSlide = ({ onSwiper }: ProductSlideProps) => {
                 },
                 1024: {
                     slidesPerView: 4,
+                    spaceBetween: 12,
+                },
+                1152: {
+                    slidesPerView: 4,
                     spaceBetween: 16,
+                },
+                1280: {
+                    slidesPerView: 4,
+                    spaceBetween: 20,
                 },
             }}
             dir="rtl"

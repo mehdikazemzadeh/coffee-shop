@@ -1,6 +1,7 @@
-import HeroSection, { SectionTitleProps } from "@/components/sections/HeroSection";
+import HeroSection, {
+    SectionTitleProps,
+} from "@/components/sections/HeroSection";
 import { ReactNode } from "react";
-
 
 type SectionProps = SectionTitleProps & {
     children?: ReactNode;

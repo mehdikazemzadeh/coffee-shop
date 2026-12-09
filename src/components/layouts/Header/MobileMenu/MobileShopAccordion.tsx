@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Store, ChevronDown } from "lucide-react";
+import { ChevronDown, Store } from "lucide-react";
 import Link from "next/link";
 
 type SubCategory = {

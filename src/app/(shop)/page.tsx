@@ -2,10 +2,8 @@ import Hero from "@/features/home/components/Hero";
 import Section from "@/components/sections/Section";
 import ProductGrid from "@/features/product/components/ProductGrid/ProductGrid";
 import CategoriesSection from "@/components/sections/CategoriesSection";
-import ProductSlide from "@/features/product/components/ProductCarousel/ProductSlide";
-import CarouselButton from "@/features/product/components/ProductCarousel/CarouselButton";
 import ProductCarouselSection from "@/features/product/components/ProductCarousel/ProductCarouselSection";
-
+import BlogCardSection from "@/features/blog/components/BlogSection/BlogCardSection";
 
 const Page = () => {
     return (
@@ -25,7 +23,11 @@ const Page = () => {
                 <CategoriesSection />
             </Section>
 
-            <ProductCarouselSection/>
+            <ProductCarouselSection />
+
+            <Section title="مطالب خواندنی" link="مشاهده همه مطالب" href="/blog">
+                <BlogCardSection />
+            </Section>
         </>
     );
 };

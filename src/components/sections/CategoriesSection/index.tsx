@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
-
 type categoriesItemsType = {
     id: number;
     src: string;
     label: string;
     href: string;
-
-}
+};
 
 const categoriesItems: categoriesItemsType[] = [
     {
@@ -45,11 +43,11 @@ const categoriesItems: categoriesItemsType[] = [
 
 const Index = () => {
     return (
-        <div className="grid grid-cols-3 gap-y-6  md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-3 gap-y-6 md:grid-cols-3 lg:grid-cols-5">
             {categoriesItems.map((item, index) => (
                 <Link
                     key={item.id}
-                    className={`text-foreground flex flex-col items-center gap-2 `}
+                    className={`text-foreground flex flex-col items-center gap-2`}
                     href={item.href}
                 >
                     <Image
@@ -60,7 +58,7 @@ const Index = () => {
                         loading="lazy"
                         className="h-25 w-25 sm:h-32 sm:w-32 md:h-40 md:w-40 xl:h-50 xl:w-50"
                     />
-                    <span className="md:text-md text-center text-sm font-medium lg:text-md xl:text-lg">
+                    <span className="md:text-md lg:text-md text-center text-sm font-medium xl:text-lg">
                         {item.label}
                     </span>
                 </Link>

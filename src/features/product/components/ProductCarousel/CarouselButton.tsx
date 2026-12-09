@@ -31,5 +31,4 @@ const CarouselButton = ({ swiper }: Props) => {
     );
 };
 
-
 export default CarouselButton;
