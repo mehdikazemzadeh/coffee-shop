@@ -3,9 +3,10 @@ import { ChevronLeftIcon } from "lucide-react";
 import { ReactNode } from "react";
 
 export type SectionTitleProps = {
-    title: string;
+    title?: string;
     desc?: string;
     actions?: ReactNode;
+    className?: string;
 } & (
     | {
           link: string;
@@ -23,9 +24,10 @@ const HeroSection = ({
     link,
     href,
     actions,
+    className,
 }: SectionTitleProps) => {
     return (
-        <div className="text-foreground mb-5 flex items-end justify-between md:mb-12">
+        <div className={`text-foreground mb-5 flex items-end justify-between md:mb-12 ${className ? className : ""}`}>
             <div className="space-y-0.5 md:space-y-1.5">
                 <h2 className="font-display text-2xl font-medium lg:text-4xl">
                     {title}

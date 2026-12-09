@@ -4,6 +4,7 @@ import ProductGrid from "@/features/product/components/ProductGrid/ProductGrid";
 import CategoriesSection from "@/components/sections/CategoriesSection";
 import ProductCarouselSection from "@/features/product/components/ProductCarousel/ProductCarouselSection";
 import BlogCardSection from "@/features/blog/components/BlogSection/BlogCardSection";
+import StoreBenefits from "@/features/home/components/StoreBenefits/StoreBenefits";
 
 const Page = () => {
     return (
@@ -32,6 +33,12 @@ const Page = () => {
                 href="/blog"
             >
                 <BlogCardSection />
+            </Section>
+
+            <Section>
+
+                <StoreBenefits/>
+
             </Section>
         </>
     );

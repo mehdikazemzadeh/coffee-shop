@@ -6,7 +6,7 @@ type ProductCardProps = {};
 
 const ProductCard = ({}: ProductCardProps) => {
     return (
-        <div className="bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col rounded-2xl p-3 md:p-5">
+        <div className="bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col rounded-2xl p-3 md:p-5 overflow-hidden">
             <Link href="/">
                 <Image
                     width={260}
