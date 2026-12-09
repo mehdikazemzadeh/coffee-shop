@@ -5,6 +5,7 @@ import CategoriesSection from "@/components/sections/CategoriesSection";
 import ProductCarouselSection from "@/features/product/components/ProductCarousel/ProductCarouselSection";
 import BlogCardSection from "@/features/blog/components/BlogSection/BlogCardSection";
 import StoreBenefits from "@/features/home/components/StoreBenefits/StoreBenefits";
+import SeoSection from "@/features/home/components/SeoSection/SeoSection";
 
 const Page = () => {
     return (
@@ -38,6 +39,12 @@ const Page = () => {
             <Section>
 
                 <StoreBenefits/>
+
+            </Section>
+
+            <Section>
+
+                <SeoSection/>
 
             </Section>
         </>
