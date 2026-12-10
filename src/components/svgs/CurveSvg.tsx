@@ -1,6 +1,6 @@
 import { SvgIconProps } from "@/components/svgs/svgs.types";
 
-const CurveSvg = ({className}: SvgIconProps) => {
+const CurveSvg = ({ className }: SvgIconProps) => {
     return (
         <svg
             width="100"

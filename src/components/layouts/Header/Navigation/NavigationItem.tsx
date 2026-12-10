@@ -14,7 +14,7 @@ const NavigationItem = ({ item }: { item: NavigationLinksType }) => {
             <Link
                 href={item.href}
                 className={`group-hover:text-primary flex items-center gap-x-2 transition-colors ${
-                    isActive ? "text-orange-200 font-medium" : ""
+                    isActive ? "font-medium text-primary" : ""
                 }`}
             >
                 {item.label}

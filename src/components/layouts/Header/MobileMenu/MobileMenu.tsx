@@ -36,7 +36,7 @@ const MobileMenu = ({ onClose, isOpen }: Props) => {
 
             {/* Menu */}
             <div
-                className={`bg-bg-surface text-foreground absolute top-0 z-50 h-full w-70 p-4 transition-all md:hidden ${isOpen ? "right-0" : "-right-70"}`}
+                className={`bg-bg-surface text-foreground fixed overflow-y-auto custom-scroll overscroll-contain top-0 z-50 h-dvh w-70 p-4 transition-transform md:hidden ${isOpen ? "translate-x-0" : "translate-x-full"}`}
             >
                 <div className="border-border-subtle mb-5 flex items-center justify-between border-b pb-5">
                     <div className="flex items-center gap-x-3">

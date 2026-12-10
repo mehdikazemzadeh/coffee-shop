@@ -69,9 +69,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     enableSystem
                     disableTransitionOnChange
                 >
-
-
-
                     {children}
                 </ThemeProvider>
             </body>

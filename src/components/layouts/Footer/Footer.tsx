@@ -1,7 +1,7 @@
 import Logo from "@/components/svgs/logos/Logo";
 import LogoType from "@/components/svgs/logos/LogoType";
 import Link from "next/link";
-import {ChevronUp, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronUp, Mail, MapPin, Phone } from "lucide-react";
 import FooterSocialLink from "@/components/layouts/Footer/components/FooterSocialLink";
 import Instagram from "@/components/svgs/socials/Instagram";
 import Telegram from "@/components/svgs/socials/Telegram";
@@ -63,15 +63,15 @@ export const socialLinks: SocialLinkType[] = [
 
 const Footer = () => {
     return (
-        <div className="relative mt-36 bg-[#3F3F46] px-6 pt-8 pb-8 text-gray-300 sm:px-9 md:px-5 lg:px-10 lg:pt-15.5">
+        <div className="relative mt-25 md:mt-40 bg-[#3F3F46] px-6 pt-8 pb-8 text-gray-300 sm:px-9 md:px-5 lg:px-10 lg:pt-15.5">
             <CurveSvg className="text-background absolute inset-x-0 top-0 mx-auto hidden rotate-180 md:block" />
 
-            <div className=" md:flex-center text-foreground absolute inset-x-0 top-0 mx-auto hidden size-7.5 -translate-y-4 rounded-full border-3 border-orange-300">
+            <div className="md:flex-center text-foreground absolute inset-x-0 top-0 mx-auto hidden size-7.5 -translate-y-4 rounded-full border-3 border-orange-300">
                 <ChevronUp size={20} />
             </div>
 
-            <div className="mx-auto  sm:w-[80%]">
-                <div className="flex flex-col flex-wrap justify-between md:flex-row sm:items-center lg:gap-x-5">
+            <div className="mx-auto sm:w-[80%]">
+                <div className="flex flex-col flex-wrap justify-between sm:items-center md:flex-row lg:gap-x-5">
                     <div className="space-y-6 md:space-y-4.5">
                         <div className="flex items-center gap-x-5">
                             <Logo className="size-13" />
@@ -88,7 +88,7 @@ const Footer = () => {
                         </p>
                     </div>
 
-                    <div className="mt-10 flex items-center gap-x-15 md:mt-0 lg:mt-6 md:gap-x-10 lg:gap-x-20">
+                    <div className="mt-10 flex items-center gap-x-15 md:mt-0 md:gap-x-10 lg:mt-6 lg:gap-x-20">
                         <div className="flex flex-col gap-y-6">
                             <h3 className="font-semibold text-white md:text-xl">
                                 دسترسی سریع
@@ -130,7 +130,7 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className="mt-10 flex flex-col gap-y-6 lg:mt-8 2xl:flex-row 2xl:justify-between 2xl:w-full min-[1681px]:!flex-col min-[1681px]:!w-auto">
+                    <div className="mt-10 flex flex-col gap-y-6 min-[1681px]:!w-auto min-[1681px]:!flex-col lg:mt-8 2xl:w-full 2xl:flex-row 2xl:justify-between">
                         <div className="flex flex-col gap-y-6 font-medium">
                             <h3 className="font-semibold text-white md:text-xl">
                                 ارتباط با ما

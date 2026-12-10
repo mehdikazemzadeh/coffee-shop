@@ -19,7 +19,7 @@ const Section = ({
     renderActions,
 }: SectionProps) => {
     return (
-        <section className={`text-foreground mt-8 lg:mt-20 ${className ?? ""}`}>
+        <section className={`text-foreground mt-8 lg:mt-28 ${className ?? ""}`}>
             <div className="container">
                 {link && href && (
                     <HeroSection

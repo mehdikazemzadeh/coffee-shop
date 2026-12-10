@@ -12,8 +12,7 @@ const Page = () => {
     return (
         <>
             <Hero />
-            <main className="relative isolate mt-48">
-
+            <main className="relative isolate sm:mt-20 lg:mt-48">
                 <MainBgSvg />
 
                 <div className="relative z-10">

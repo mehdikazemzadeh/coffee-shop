@@ -43,10 +43,10 @@
     /* ===========================
        BRAND ACTIONS
     =========================== */
-    --action-primary-bg: #FB923C;       /* Orange 400 */
-    --action-primary-hover: #F97316;    /* Orange 500 */
-    --action-primary-active: #EA580C;   /* Orange 600 */
-    --action-primary-text: #18181B;
+    --action-primary-bg: #fb923c; /* Orange 400 */
+    --action-primary-hover: #f97316; /* Orange 500 */
+    --action-primary-active: #ea580c; /* Orange 600 */
+    --action-primary-text: #18181b;
 
     --action-secondary-bg: #f4f4f5;
     --action-secondary-hover: #e4e4e7;
@@ -158,10 +158,10 @@
 
     /* ACTIONS */
 
-    --action-primary-bg: #FB923C;
-    --action-primary-hover: #F97316;
-    --action-primary-active: #EA580C;
-    --action-primary-text: #18181B;
+    --action-primary-bg: #fb923c;
+    --action-primary-hover: #f97316;
+    --action-primary-active: #ea580c;
+    --action-primary-text: #18181b;
 
     --action-secondary-bg: #52525b;
     --action-secondary-hover: #71717a;
@@ -378,7 +378,7 @@
     /* =====================================
        SHADOWS
     ===================================== */
-    --shadow-normal: 0px 10px 10px rgba(0, 0, 0, 0.05);
+    --shadow-normal: 0px 1px 10px rgba(0, 0, 0, 0.05);
 
     /* =====================================
        TAILWIND SEMANTIC ALIASES

@@ -18,8 +18,7 @@ const navigationLinks: NavigationLinksType[] = [
 
 const NavigationLinks = () => {
     return (
-        <nav className="hidden w-full md:block">
-
+        <nav className="hidden md:block md:w-full">
             <div className="flex items-center gap-x-5 lg:gap-x-8">
                 {navigationLinks.map((item) => (
                     <NavigationItem key={item.id} item={item} />
