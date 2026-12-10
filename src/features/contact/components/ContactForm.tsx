@@ -60,8 +60,7 @@ const ContactForm = () => {
 
 
     return (
-        <form action={formAction}
-              className="shadow-normal bg-ui-surface min-w-0 w-full rounded-2xl border border-border-default p-4 sm:p-6 lg:p-8">
+        <form action={formAction} className="shadow-normal bg-ui-surface min-w-0 w-full rounded-2xl border border-border-default p-4 sm:p-6 lg:p-8">
             <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2 md:gap-y-6">
                 <Input
                     label="نام و نام خانوادگی"

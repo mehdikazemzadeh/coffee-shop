@@ -11,7 +11,7 @@ const ContactUs = () => {
                 titleClass="text-2xl! sm:text-3xl! lg:text-4xl!"
             />
 
-            <div className="shadow-normal bg-ui-surface mt-8 grid grid-cols-1 gap-6 rounded-2xl border border-border-default p-4 sm:mt-10 sm:gap-8 sm:p-6 lg:mt-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,1fr)] lg:gap-10 lg:p-8">
+            <div className="shadow-normal bg-bg-surface mt-8 grid grid-cols-1 gap-6 rounded-2xl  p-4 sm:mt-10 sm:gap-8 sm:p-6 lg:mt-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,1fr)] lg:gap-10 lg:p-8">
 
                 <ContactForm />
 

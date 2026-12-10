@@ -10,7 +10,7 @@ const Button = () => {
                 <ShoppingCart className="cursor-pointer" size="28" />
             </Link>
 
-            <span className="border-bg-page bg-primary absolute -top-0.5 -right-1.5 size-2 rounded-full"></span>
+            {/*<span className="border-bg-page bg-primary absolute -top-0.5 -right-1.5 size-2 rounded-full"></span>*/}
 
             <Dropdown />
         </div>

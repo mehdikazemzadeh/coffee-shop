@@ -13,6 +13,7 @@ const ProductCard = ({}: ProductCardProps) => {
                     height={260}
                     src="/images/products/p1.png"
                     alt="Product Card"
+                    className="rounded-xl"
                 />
             </Link>
 
