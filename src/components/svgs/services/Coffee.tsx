@@ -1,6 +1,5 @@
 import { SvgIconProps } from "@/components/svgs/svgs.types";
 
-
 const Coffee = ({ className }: SvgIconProps) => {
     return (
         <svg

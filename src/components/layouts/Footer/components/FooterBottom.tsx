@@ -2,10 +2,13 @@ import { CircleLetterC, Heart } from "lucide-react";
 
 const FooterBottom = () => {
     return (
-        <div className="mt-8 flex flex-col flex-wrap justify-between gap-4 rounded-lg bg-white/10 p-4 text-xs font-medium text-white sm:mt-15 sm:text-sm md:flex-row md:items-center">
+        <div
+            className="mt-8 w-full  flex flex-col flex-wrap justify-between gap-4 rounded-lg bg-white/10 p-4 text-xs font-medium text-white sm:mt-15 sm:text-sm md:flex-row md:items-center">
             <span className="flex items-center gap-x-2.5">
                 <CircleLetterC size={18} />
-                کلیه حقوق مادی و معنوی وب‌سایت متعلق به برند Coffee است.
+                <span>
+                 کلیه حقوق مادی و معنوی وب‌سایت متعلق به برند <span className="text-orange-300">Coffee</span> است.
+                </span>
             </span>
 
             <span

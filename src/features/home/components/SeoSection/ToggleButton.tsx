@@ -1,14 +1,11 @@
-"use client"
+"use client";
 
 import { Minus, Plus } from "lucide-react";
-
 
 type ToggleButtonProps = {
     expanded: boolean;
     onToggle: () => void;
 };
-
-
 
 const ToggleButton = ({ expanded, onToggle }: ToggleButtonProps) => {
     return (

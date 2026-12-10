@@ -43,11 +43,10 @@
     /* ===========================
        BRAND ACTIONS
     =========================== */
-
-    --action-primary-bg: var(--brand-copper-700);
-    --action-primary-hover: var(--brand-copper-800);
-    --action-primary-active: var(--brand-copper-900);
-    --action-primary-text: #ffffff;
+    --action-primary-bg: #FB923C;       /* Orange 400 */
+    --action-primary-hover: #F97316;    /* Orange 500 */
+    --action-primary-active: #EA580C;   /* Orange 600 */
+    --action-primary-text: #18181B;
 
     --action-secondary-bg: #f4f4f5;
     --action-secondary-hover: #e4e4e7;
@@ -157,10 +156,12 @@
 
     /* ACTIONS */
 
-    --action-primary-bg: var(--brand-copper-700);
-    --action-primary-hover: var(--brand-copper-800);
-    --action-primary-active: var(--brand-copper-900);
-    --action-primary-text: #ffffff;
+    /* ACTIONS */
+
+    --action-primary-bg: #FB923C;
+    --action-primary-hover: #F97316;
+    --action-primary-active: #EA580C;
+    --action-primary-text: #18181B;
 
     --action-secondary-bg: #52525b;
     --action-secondary-hover: #71717a;

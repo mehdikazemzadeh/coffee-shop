@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 type FooterSocialLinkProps = {
     href: string;
     children: ReactNode;

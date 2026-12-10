@@ -14,14 +14,14 @@ const NavigationItem = ({ item }: { item: NavigationLinksType }) => {
             <Link
                 href={item.href}
                 className={`group-hover:text-primary flex items-center gap-x-2 transition-colors ${
-                    isActive ? "text-primary font-medium" : ""
+                    isActive ? "text-orange-200 font-medium" : ""
                 }`}
             >
                 {item.label}
 
                 {Icon && (
                     <Icon
-                        size={22}
+                        size={20}
                         className="transition-transform duration-300 group-hover:rotate-180"
                     />
                 )}

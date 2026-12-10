@@ -1,6 +1,6 @@
 import { SvgIconProps } from "@/components/svgs/svgs.types";
 
-const Instagram = ({className}: SvgIconProps) => {
+const Instagram = ({ className }: SvgIconProps) => {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"

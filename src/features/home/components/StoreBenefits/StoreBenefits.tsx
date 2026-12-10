@@ -38,37 +38,32 @@ const storeBenefitsItems: StoreBenefitsType[] = [
     },
 ];
 
-
 const StoreBenefits = () => {
     return (
-        <div className="relative flex items-center justify-evenly lg:justify-between flex-wrap gap-11">
+        <div className="relative flex flex-wrap items-center justify-evenly gap-11 lg:justify-between">
             {storeBenefitsItems.map((storeBenefit: StoreBenefitsType) => {
-
                 const Icon = storeBenefit.icon;
                 return (
                     <div
                         key={storeBenefit.id}
-                        className="flex flex-col md:flex-row items-center gap-4"
+                        className="flex flex-col items-center gap-4 md:flex-row"
                     >
-                            <Icon/>
+                        <Icon />
 
-
-                        
-                        
                         <div className="space-y-4">
-                            <h4 className="text-sm md:text-base text-center md:text-right lg:text-lg font-semibold">
+                            <h4 className="text-center text-sm font-semibold md:text-right md:text-base lg:text-lg">
                                 {storeBenefit.title}
                             </h4>
-                            <span className="text-xs md:text-sm text-center">
+                            <span className="text-center text-xs md:text-sm">
                                 {storeBenefit.description}
                             </span>
                         </div>
                     </div>
                 );
             })}
-            
-            <span className="block sm:hidden md:block lg:hidden absolute h-px bg-border-strong rounded-full w-full"></span>
-            <span className="block sm:hidden md:block lg:hidden mx-auto md:right-0 md:left-0 absolute w-px bg-border-strong rounded-full h-full"></span>
+
+            <span className="bg-border-strong absolute block h-px w-full rounded-full sm:hidden md:block lg:hidden"></span>
+            <span className="bg-border-strong absolute mx-auto block h-full w-px rounded-full sm:hidden md:right-0 md:left-0 md:block lg:hidden"></span>
         </div>
     );
 };

@@ -30,7 +30,7 @@ const MobileMenu = ({ onClose, isOpen }: Props) => {
             {isOpen && (
                 <div
                     onClick={onClose}
-                    className="absolute inset-0 z-50 bg-black/40"
+                    className="fixed inset-0 z-50 bg-black/40 md:hidden"
                 />
             )}
 

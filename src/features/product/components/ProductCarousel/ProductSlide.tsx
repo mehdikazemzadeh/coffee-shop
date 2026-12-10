@@ -14,7 +14,7 @@ type ProductSlideProps = {
 const ProductSlide = ({ onSwiper }: ProductSlideProps) => {
     return (
         <Swiper
-                onSwiper={onSwiper}
+            onSwiper={onSwiper}
             loop
             breakpoints={{
                 0: {

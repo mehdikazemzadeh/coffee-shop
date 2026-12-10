@@ -1,6 +1,6 @@
 import { SvgIconProps } from "@/components/svgs/svgs.types";
 
-const Pitcher = ({className} : SvgIconProps) => {
+const Pitcher = ({ className }: SvgIconProps) => {
     return (
         <svg
             width="76"

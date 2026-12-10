@@ -6,7 +6,7 @@ type ProductCardProps = {};
 
 const ProductCard = ({}: ProductCardProps) => {
     return (
-        <div className="bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col rounded-2xl p-3 md:p-5 overflow-hidden">
+        <div className="bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col overflow-hidden rounded-2xl p-3 md:p-5">
             <Link href="/">
                 <Image
                     width={260}
@@ -23,7 +23,7 @@ const ProductCard = ({}: ProductCardProps) => {
                     </Link>
                 </h3>
 
-                <div className="border-b-border-default flex-row mt-2 mb-3 flex  items-center justify-center gap-x-1 gap-y-2 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
+                <div className="border-b-border-default mt-2 mb-3 flex flex-row items-center justify-center gap-x-1 gap-y-2 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
                     <span className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
                         <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5" />
                         رست متوسط

@@ -1,8 +1,7 @@
 import { SvgIconProps } from "@/components/svgs/svgs.types";
 
-const LogoType = ({className} : SvgIconProps) => {
+const LogoType = ({ className }: SvgIconProps) => {
     return (
-
         <svg
             width="138"
             height="55"
