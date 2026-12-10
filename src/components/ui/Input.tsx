@@ -27,7 +27,7 @@ const Input = ({
     const hasError = Boolean(error);
 
     const wrapperClassName = `
-        min-w-0 w-full space-y-3
+        min-w-0 w-full space-y-3 custom-scrollbar
         ${fullWidth ? "col-span-full" : ""}
     `;
 
@@ -84,6 +84,7 @@ const Input = ({
                     aria-describedby={
                         hasError ? `${uniqueID}-error` : undefined
                     }
+                    autoComplete="off"
                     className={`${inputClassName} h-12`}
                 />
             )}

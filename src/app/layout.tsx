@@ -4,6 +4,7 @@ import { iranYekanX, morabba } from "@/config/fonts";
 import ThemeProvider from "@/features/theme/ThemeProvider";
 import Script from "next/script";
 import NetworkStatus from "@/components/layouts/NetworkStatus";
+import Toaster from "@/components/ui/toaster/Toaster";
 
 export const metadata: Metadata = {
     metadataBase: new URL("http://localhost:3000/"),
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     enableSystem
                     disableTransitionOnChange
                 >
+                    <Toaster/>
                     {children}
 
                     <NetworkStatus/>

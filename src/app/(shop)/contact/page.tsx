@@ -1,6 +1,6 @@
 import { Coffee, Mail, Phone, Clock3 } from "lucide-react";
 import HeroSection from "@/components/sections/HeroSection";
-import ContactForm from "@/features/contactUs/ContactForm";
+import ContactForm from "@/features/contact/components/ContactForm";
 
 const ContactUs = () => {
     return (
