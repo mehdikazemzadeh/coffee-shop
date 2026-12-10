@@ -5,7 +5,7 @@ const Forbidden = () => {
     return (
         <main
             dir="rtl"
-            className="relative isolate flex min-h-[65svh] items-center justify-center overflow-hidden px-4 py-16"
+            className="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-16"
         >
             {/* Background Decorations */}
             <div className="pointer-events-none absolute -right-32 -top-32 -z-10 size-80 rounded-full border border-brand-copper-700/10" />
@@ -44,6 +44,7 @@ const Forbidden = () => {
                 {/* Action */}
                 <Link
                     href="/"
+                    replace
                     className="mt-9 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-action-primary-hover hover:shadow-md active:scale-[0.98]"
                 >
                     <ArrowRight size={18} />

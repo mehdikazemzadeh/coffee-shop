@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronLeftIcon, ShoppingBasket } from "lucide-react";
 import Image from "next/image";
 
-const CartDropdown = () => {
+const Dropdown = () => {
     return (
         <div className="bg-bg-surface border-border-strong text-foreground invisible absolute top-full left-0 z-40 mt-3 w-100 rounded-2xl border py-5 pr-5 pl-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
             <div className="hidden">
@@ -87,4 +87,4 @@ const CartDropdown = () => {
     );
 };
 
-export default CartDropdown;
+export default Dropdown;

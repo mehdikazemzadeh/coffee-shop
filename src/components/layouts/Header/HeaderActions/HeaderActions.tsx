@@ -1,8 +1,8 @@
 import ToggleTheme from "@/components/layouts/Header/HeaderActions/ToggleTheme";
-import CartButton from "@/components/layouts/Header/HeaderActions/CartButton";
 import AuthLink from "@/components/layouts/Header/HeaderActions/AuthLink";
 import SearchButton from "@/components/layouts/Header/SearchButton";
 import { HeaderProps } from "@/components/layouts/Header/Header";
+import CartButton from "@/components/layouts/Header/HeaderActions/CartButton";
 
 const HeaderActions = ({ main }: HeaderProps) => {
     return (
