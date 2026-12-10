@@ -45,14 +45,17 @@ const Header = ({ main }: HeaderProps) => {
                             >
                                 <Menu size={28} />
                             </button>
-                            <Image
-                                className="shrink-0 md:hidden"
-                                src="/svgs/logo-type.svg"
-                                width={100}
-                                height={40}
-                                alt="Coffee Logo"
-                                priority
-                            />
+                            <Link href="/">
+
+                                <Image
+                                    className="shrink-0 md:hidden"
+                                    src="/svgs/logo-type.svg"
+                                    width={100}
+                                    height={40}
+                                    alt="Coffee Logo"
+                                    priority
+                                />
+                            </Link>
 
                             <SearchButton />
                         </div>

@@ -11,8 +11,8 @@ type MobileMenuLink = {
 
 const mobileMenuLinks: MobileMenuLink[] = [
     { id: 1, label: "بلاگ", icon: Newspaper, href: "/blog" },
-    { id: 2, label: "درباره ما", icon: Info, href: "/about-us" },
-    { id: 3, label: "تماس با ما", icon: Phone, href: "/contact-us" },
+    { id: 2, label: "درباره ما", icon: Info, href: "/about" },
+    { id: 3, label: "تماس با ما", icon: Phone, href: "/contact" },
 ];
 
 type Props = {

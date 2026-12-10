@@ -28,14 +28,14 @@ const Button = ({
                     onClick,
                 }: ButtonProps) => {
     const baseStyles =
-        "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+        "inline-flex items-center justify-center cursor-pointer gap-2 rounded-lg text-sm font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
     const variants = {
         primary:
             "bg-primary text-white hover:bg-primary/90 active:bg-primary/80",
 
         secondary:
-            "bg-zinc-700 text-white hover:bg-zinc-800 active:bg-zinc-900",
+            "bg-zinc-800 text-white hover:bg-zinc-700",
 
         outline:
             "border border-border-default bg-transparent text-foreground hover:bg-bg-surface active:bg-bg-surface/70",

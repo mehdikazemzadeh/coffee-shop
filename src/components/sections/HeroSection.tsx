@@ -7,36 +7,40 @@ export type SectionTitleProps = {
     desc?: string;
     actions?: ReactNode;
     className?: string;
+    titleClass?: string;
+    descClass?: string;
 } & (
     | {
-          link: string;
-          href: string;
-      }
+    link: string;
+    href: string;
+}
     | {
-          link?: never;
-          href?: never;
-      }
-);
+    link?: never;
+    href?: never;
+}
+    );
 
 const HeroSection = ({
-    title,
-    desc,
-    link,
-    href,
-    actions,
-    className,
-}: SectionTitleProps) => {
+                         title,
+                         desc,
+                         link,
+                         href,
+                         actions,
+                         className,
+                         titleClass,
+                        descClass,
+                     }: SectionTitleProps) => {
     return (
         <div
             className={`text-foreground mb-5 flex items-end justify-between md:mb-12 ${className ? className : ""}`}
         >
             <div className="space-y-0.5 md:space-y-1.5">
-                <h2 className="font-display text-2xl font-medium md:text-3xl lg:text-5xl">
+                <h2 className={`font-display text-2xl font-medium md:text-3xl lg:text-5xl ${titleClass ? titleClass : ""}`}>
                     {title}
                 </h2>
 
                 {desc && (
-                    <span className="font-display text-md font-light sm:text-lg md:text-xl lg:text-2xl">
+                    <span className={`font-display text-md font-light sm:text-lg md:text-xl lg:text-2xl ${descClass ? descClass : ""}`}>
                         {desc}
                     </span>
                 )}
