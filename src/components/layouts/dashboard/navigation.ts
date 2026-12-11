@@ -81,6 +81,52 @@ export const adminNavigation = [
     },
 ];
 
+export const accountNavigation = [
+    {
+        id: 1,
+        title: "پروفایل من",
+        href: "/account",
+        icon: "user-round",
+    },
+    {
+        id: 2,
+        title: "سفارش‌های من",
+        href: "/account/orders",
+        icon: "shopping-bag",
+    },
+    {
+        id: 3,
+        title: "علاقه‌مندی‌ها",
+        href: "/account/wishlist",
+        icon: "heart",
+    },
+    {
+        id: 4,
+        title: "آدرس‌های من",
+        href: "/account/addresses",
+        icon: "map-pin",
+    },
+    {
+        id: 5,
+        title: "نظرات من",
+        href: "/account/reviews",
+        icon: "message-square",
+    },
+    {
+        id: 6,
+        title: "اطلاعات حساب",
+        href: "/account/settings",
+        icon: "settings",
+    },
+    {
+        id: 7,
+        title: "بازگشت به فروشگاه",
+        href: "/",
+        icon: "house",
+    },
+];
+
+
 export const sellerNavigation = [
     {
         title: "داشبورد",

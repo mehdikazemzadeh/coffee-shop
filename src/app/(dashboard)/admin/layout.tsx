@@ -5,8 +5,6 @@ import { adminNavigation } from "@/components/layouts/dashboard/navigation";
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <>
-
-
             <DashboardSidebar basePath="/admin" navigation={adminNavigation} />
             <main className="w-full">
                 <DashboardHeader />
@@ -17,8 +15,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </section>
 
             </main>
-
-
         </>
     );
 }

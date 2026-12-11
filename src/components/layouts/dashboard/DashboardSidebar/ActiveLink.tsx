@@ -20,7 +20,7 @@ import {
     Star,
     Newspaper,
     Settings,
-    House,
+    House, UserRound, Heart, MapPin, MessageSquare,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -37,6 +37,12 @@ const icons = {
     newspaper: Newspaper,
     settings: Settings,
     house: House,
+
+    // Account
+    "user-round": UserRound,
+    heart: Heart,
+    "map-pin": MapPin,
+    "message-square": MessageSquare,
 };
 
 const ActiveLink = ({link, basePath}: ActiveLinkProps) => {
