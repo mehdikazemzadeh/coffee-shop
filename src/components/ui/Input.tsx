@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useId, useState } from "react";
@@ -6,8 +5,9 @@ import { Eye, EyeOff } from "lucide-react";
 
 type InputType = {
     label?: string;
-    value: string | number;
     name: string;
+    value?: string | number;
+    defaultValue?: string | number;
     placeHolder?: string;
     type?: React.HTMLInputTypeAttribute;
     onChange?: (value: string) => void;
@@ -20,6 +20,7 @@ type InputType = {
 const Input = ({
                    label,
                    value,
+                   defaultValue,
                    name,
                    placeHolder,
                    type = "text",
@@ -28,15 +29,14 @@ const Input = ({
                    textarea = false,
                    error,
                    icon,
-               }: InputType) => {
+}: InputType) => {
     const uniqueID = useId();
     const [showPassword, setShowPassword] = useState(false);
 
     const hasError = Boolean(error);
     const isPassword = type === "password" && !textarea;
 
-    const inputType =
-        isPassword && showPassword ? "text" : type;
+    const inputType = isPassword && showPassword ? "text" : type;
 
     const wrapperClassName = `
         min-w-0 w-full space-y-3
@@ -51,27 +51,28 @@ const Input = ({
         outline-none transition-colors
         disabled:cursor-not-allowed disabled:opacity-50
         ${
-        hasError
-            ? "border-red-500/70 focus:border-red-500 :"
-            : "border-border-strong focus:border-primary "
-    }
+            hasError
+                ? "border-red-500/70 focus:border-red-500"
+                : "border-border-strong focus:border-primary "
+        }
     `;
 
-    const placeholder =
-        placeHolder ?? "لطفاً این فیلد را تکمیل بفرمایید.";
+    const placeholder = placeHolder ?? "لطفاً این فیلد را تکمیل بفرمایید.";
 
+    const inputProps = value !== undefined ? { value }: defaultValue !== undefined? { defaultValue }: {};
     return (
         <div className={wrapperClassName}>
-            <label
-                className="block text-xs font-medium text-foreground/80"
-                htmlFor={uniqueID}
-            >
-                {label}
-            </label>
-
+            {label && (
+                <label
+                    className="text-foreground/80 block text-xs font-medium"
+                    htmlFor={uniqueID}
+                >
+                    {label}
+                </label>
+            )}
             {textarea ? (
                 <textarea
-                    value={value}
+                    {...inputProps}
                     onChange={(e) => onChange?.(e.target.value)}
                     name={name}
                     placeholder={placeholder}
@@ -81,21 +82,21 @@ const Input = ({
                     aria-describedby={
                         hasError ? `${uniqueID}-error` : undefined
                     }
-                    className={`${inputClassName} resize-none p-4 sm:p-5 custom-scroll`}
+                    className={`${inputClassName} custom-scroll resize-none p-4 sm:p-5`}
                 />
             ) : (
                 <div className="relative">
                     {icon && (
                         <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40"
+                            className="text-foreground/40 pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
                         >
                             {icon}
                         </span>
                     )}
 
                     <input
-                        value={value}
+                        {...inputProps}
                         onChange={(e) => onChange?.(e.target.value)}
                         name={name}
                         placeholder={placeholder}
@@ -107,12 +108,7 @@ const Input = ({
                             hasError ? `${uniqueID}-error` : undefined
                         }
                         autoComplete="off"
-                        className={`
-                            ${inputClassName}
-                            h-12
-                            ${icon || isPassword ? "pl-11" : "pl-4.5"}
-                            pr-4.5
-                        `}
+                        className={` ${inputClassName} h-12 ${icon || isPassword ? "pl-11" : "pl-4.5"} pr-4.5`}
                     />
 
                     {isPassword && (
@@ -125,14 +121,7 @@ const Input = ({
                                     : "نمایش رمز عبور"
                             }
                             aria-pressed={showPassword}
-                            className="
-                                absolute left-3 top-1/2
-                                -translate-y-1/2
-                                rounded-md text-foreground/40
-                                transition-colors
-                                hover:text-primary
-                                focus-visible:outline-none
-                            "
+                            className="text-foreground/40 hover:text-primary absolute top-1/2 left-3 -translate-y-1/2 rounded-md transition-colors focus-visible:outline-none"
                         >
                             {showPassword ? (
                                 <EyeOff size={18} />

@@ -71,10 +71,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     enableSystem
                     disableTransitionOnChange
                 >
-                    <Toaster/>
+                    <Toaster />
                     {children}
 
-                    <NetworkStatus/>
+                    <NetworkStatus />
                 </ThemeProvider>
             </body>
         </html>

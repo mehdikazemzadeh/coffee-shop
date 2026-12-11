@@ -11,24 +11,23 @@ const ContactUs = () => {
                 titleClass="text-2xl! sm:text-3xl! lg:text-4xl!"
             />
 
-            <div className="shadow-normal bg-bg-surface mt-8 grid grid-cols-1 gap-6 rounded-2xl  p-4 sm:mt-10 sm:gap-8 sm:p-6 lg:mt-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,1fr)] lg:gap-10 lg:p-8">
-
+            <div className="shadow-normal bg-bg-surface mt-8 grid grid-cols-1 gap-6 rounded-2xl p-4 sm:mt-10 sm:gap-8 sm:p-6 lg:mt-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,1fr)] lg:gap-10 lg:p-8">
                 <ContactForm />
 
-                <aside className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-primary/10 bg-primary/[0.04] p-5 dark:border-primary/20 dark:bg-primary/[0.08] sm:p-8">
+                <aside className="border-primary/10 bg-primary/[0.04] dark:border-primary/20 dark:bg-primary/[0.08] relative flex flex-col justify-between overflow-hidden rounded-xl border p-5 sm:p-8">
                     <div className="relative z-10">
-                        <div className="mb-6 flex size-12 items-center justify-center rounded-2xl border border-primary/10 bg-primary/10 text-primary sm:mb-7 sm:size-14">
+                        <div className="border-primary/10 bg-primary/10 text-primary mb-6 flex size-12 items-center justify-center rounded-2xl border sm:mb-7 sm:size-14">
                             <Coffee size={26} />
                         </div>
 
-                        <h3 className="text-lg font-semibold text-foreground sm:text-xl">
+                        <h3 className="text-foreground text-lg font-semibold sm:text-xl">
                             یک فنجان فاصله تا گفت‌وگو!
                         </h3>
 
-                        <p className="mt-3 text-xs leading-7 text-muted-foreground sm:mt-4 sm:text-sm sm:leading-8">
-                            ما به ارتباط با مشتریان‌مان اهمیت می‌دهیم.
-                            نظرات، پیشنهادها و سؤالات شما به ما کمک می‌کند
-                            تا خدمات بهتری ارائه دهیم.
+                        <p className="text-muted-foreground mt-3 text-xs leading-7 sm:mt-4 sm:text-sm sm:leading-8">
+                            ما به ارتباط با مشتریان‌مان اهمیت می‌دهیم. نظرات،
+                            پیشنهادها و سؤالات شما به ما کمک می‌کند تا خدمات
+                            بهتری ارائه دهیم.
                         </p>
                     </div>
 
@@ -50,16 +49,19 @@ const ContactUs = () => {
                                 description: "در اولین فرصت",
                             },
                         ].map(({ icon: Icon, title, description }) => (
-                            <div key={title} className="flex items-center gap-3 sm:gap-4">
-                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border-default bg-ui-surface text-primary shadow-sm sm:size-11">
+                            <div
+                                key={title}
+                                className="flex items-center gap-3 sm:gap-4"
+                            >
+                                <div className="border-border-default bg-ui-surface text-primary flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-sm sm:size-11">
                                     <Icon size={18} />
                                 </div>
 
                                 <div>
-                                    <p className="text-xs text-muted-foreground">
+                                    <p className="text-muted-foreground text-xs">
                                         {title}
                                     </p>
-                                    <p className="mt-1 text-xs font-medium text-foreground sm:text-sm">
+                                    <p className="text-foreground mt-1 text-xs font-medium sm:text-sm">
                                         {description}
                                     </p>
                                 </div>
@@ -67,8 +69,8 @@ const ContactUs = () => {
                         ))}
                     </div>
 
-                    <div className="pointer-events-none absolute -bottom-20 -left-20 size-64 rounded-full border-[35px] border-primary/[0.06] dark:border-primary/[0.1]" />
-                    <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-primary/[0.06] dark:bg-primary/[0.1]" />
+                    <div className="border-primary/[0.06] dark:border-primary/[0.1] pointer-events-none absolute -bottom-20 -left-20 size-64 rounded-full border-[35px]" />
+                    <div className="bg-primary/[0.06] dark:bg-primary/[0.1] pointer-events-none absolute -top-12 -right-12 size-40 rounded-full" />
                 </aside>
             </div>
         </section>

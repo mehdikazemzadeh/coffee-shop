@@ -85,7 +85,7 @@ const Toaster = () => {
                 loading: (
                     <LoaderCircle
                         size={30}
-                        className="animate-spin rounded-full bg-primary/10 p-1.5 text-primary"
+                        className="bg-primary/10 text-primary animate-spin rounded-full p-1.5"
                     />
                 ),
             }}

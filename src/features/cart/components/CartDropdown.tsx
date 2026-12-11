@@ -32,29 +32,31 @@ const Dropdown = () => {
                             </h3>
 
                             <div className="flex flex-col gap-y-1">
-                            <span className="text-status-success-text text-xs font-medium">
-                                14.500 تومان تخفیف
-                            </span>
+                                <span className="text-status-success-text text-xs font-medium">
+                                    14.500 تومان تخفیف
+                                </span>
 
                                 <span className="text-xl font-semibold">
-                                175,000{" "}
+                                    175,000{" "}
                                     <span className="text-xs font-normal">
-                                    تومانءءء
+                                        تومانءءء
+                                    </span>
                                 </span>
-                            </span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="flex justify-between">
                     <div className="flex flex-col gap-y-1">
-                    <span className="text-text-disabled text-xs font-medium">
-                        مبلغ قابل پرداخت
-                    </span>
+                        <span className="text-text-disabled text-xs font-medium">
+                            مبلغ قابل پرداخت
+                        </span>
                         <span className="text-xl font-semibold">
-                        175,000{" "}
-                            <span className="text-xs font-normal">تومانءءء</span>
-                    </span>
+                            175,000{" "}
+                            <span className="text-xs font-normal">
+                                تومانءءء
+                            </span>
+                        </span>
                     </div>
 
                     <Link
@@ -66,22 +68,19 @@ const Dropdown = () => {
                 </div>
             </div>
 
-            <div className="flex-center flex-col text-foreground gap-y-3 py-10">
-
+            <div className="flex-center text-foreground flex-col gap-y-3 py-10">
                 <ShoppingBasket className="text-gray-400" size={40} />
 
-                <span className="font-medium text-sm">هنوز محصولی به سبد خرید اضافه نشده</span>
+                <span className="text-sm font-medium">
+                    هنوز محصولی به سبد خرید اضافه نشده
+                </span>
 
-
-                <Link href="/shop" className="w-60 rounded-lg text-sm py-3.5 mt-4 text-white bg-emerald-600  transition-colors hover:bg-emerald-700 text-center" >
-
-
+                <Link
+                    href="/shop"
+                    className="mt-4 w-60 rounded-lg bg-emerald-600 py-3.5 text-center text-sm text-white transition-colors hover:bg-emerald-700"
+                >
                     مشاهده صفحه فروشگاه
-
                 </Link>
-
-
-
             </div>
         </div>
     );

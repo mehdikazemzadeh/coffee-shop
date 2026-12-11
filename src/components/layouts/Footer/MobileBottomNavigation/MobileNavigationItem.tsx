@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Heart, House, ShoppingBag, UserRound } from "lucide-react";
+import { Heart, House, LogIn, ShoppingBag, UserRound } from "lucide-react";
 
 const icons = {
     home: House,
     heart: Heart,
     "shopping-bag": ShoppingBag,
     user: UserRound,
+    "log-in": LogIn,
 };
 
 type Props = {
@@ -32,7 +33,7 @@ const MobileNavigationItem = ({ label, href, icon, isActive }: Props) => {
             {isActive && (
                 <motion.span
                     layoutId="mobile-nav-indicator"
-                    className="absolute inset-0 -z-10 rounded-full bg-primary/10"
+                    className="bg-primary/10 absolute inset-0 -z-10 rounded-full"
                     transition={{
                         type: "spring",
                         stiffness: 350,

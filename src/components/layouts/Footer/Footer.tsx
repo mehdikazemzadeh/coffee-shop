@@ -21,8 +21,8 @@ export type FooterLinkType = {
 export const footerQuickLinks: FooterLinkType[] = [
     { id: 1, label: "فروشگاه", href: "/shop" },
     { id: 2, label: "وبلاگ", href: "/blog" },
-    { id: 3, label: "درباره ما", href: "/about-us" },
-    { id: 4, label: "تماس با ما", href: "/contact-us" },
+    { id: 3, label: "درباره ما", href: "/about" },
+    { id: 4, label: "تماس با ما", href: "/contact" },
 ];
 
 export const footerCoffeeLinks: FooterLinkType[] = [
@@ -63,7 +63,7 @@ export const socialLinks: SocialLinkType[] = [
 
 const Footer = () => {
     return (
-        <div className="relative mt-25 md:mt-40 bg-[#3F3F46] px-6 pt-8 pb-8 text-gray-300 sm:px-9 md:px-5 lg:px-10 lg:pt-15.5">
+        <div className="relative mt-25 bg-[#3F3F46] px-6 pt-8 pb-8 text-gray-300 sm:px-9 md:mt-40 md:px-5 lg:px-10 lg:pt-15.5">
             <CurveSvg className="text-background absolute inset-x-0 top-0 mx-auto hidden rotate-180 md:block" />
 
             <div className="md:flex-center text-foreground absolute inset-x-0 top-0 mx-auto hidden size-7.5 -translate-y-4 rounded-full border-3 border-orange-300">

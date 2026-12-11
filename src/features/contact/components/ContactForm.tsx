@@ -2,11 +2,10 @@
 
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { submitContactUs } from "@/features/contact/actions/contact";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
 import { toast } from "sonner";
-
 
 const initialState = {
     success: false,
@@ -21,30 +20,34 @@ const initialState = {
     },
 };
 
-
 const ContactForm = () => {
-
-    const [state, formAction, isPending] = useActionState(submitContactUs, initialState);
+    const [state, formAction, isPending] = useActionState(
+        submitContactUs,
+        initialState,
+    );
 
     const [values, setValues] = useState(initialState.values);
-
+    const handledStateRef = useRef(state);
     useEffect(() => {
         if (!state.values) return;
-        
-            setValues({
-                name: state.values.name ?? "",
-                phone: state.values.phone ?? "",
-                email: state.values.email ?? "",
-                subject: state.values.subject ?? "",
-                content: state.values.content ?? "",
-            });
 
+        setValues({
+            name: state.values.name ?? "",
+            phone: state.values.phone ?? "",
+            email: state.values.email ?? "",
+            subject: state.values.subject ?? "",
+            content: state.values.content ?? "",
+        });
     }, [state.values]);
 
     useEffect(() => {
+        if (handledStateRef.current === state) return;
+
+        handledStateRef.current = state;
+
         if (!state.message) return;
 
-        if(state.success){
+        if (state.success) {
             toast.success(state.message);
         } else {
             toast.error(state.message);
@@ -52,15 +55,17 @@ const ContactForm = () => {
     }, [state]);
 
     const handleChange = (name: keyof typeof values, value: string) => {
-        setValues(prev => ({
+        setValues((prev) => ({
             ...prev,
             [name]: value,
         }));
     };
 
-
     return (
-        <form action={formAction} className="shadow-normal bg-ui-surface min-w-0 w-full rounded-2xl border border-border-default p-4 sm:p-6 lg:p-8">
+        <form
+            action={formAction}
+            className="shadow-normal bg-ui-surface border-border-default w-full min-w-0 rounded-2xl border p-4 sm:p-6 lg:p-8"
+        >
             <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2 md:gap-y-6">
                 <Input
                     label="نام و نام خانوادگی"

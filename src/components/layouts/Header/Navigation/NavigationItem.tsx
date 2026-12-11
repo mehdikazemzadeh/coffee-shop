@@ -1,31 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import MegaMenu from "./MegaMenu";
 import useActiveLink from "@/hooks/useActiveLink";
 import { NavigationLinksType } from "@/components/layouts/Header/Navigation/types";
 
 const NavigationItem = ({ item }: { item: NavigationLinksType }) => {
-    const Icon = item.icon;
     const isActive = useActiveLink(item.href);
 
     return (
-        <div className={`group relative`}>
+        <div className="group relative">
             <Link
                 href={item.href}
                 className={`group-hover:text-primary flex items-center gap-x-2 transition-colors ${
-                    isActive ? "font-medium text-primary" : ""
+                    isActive ? "text-primary font-medium" : ""
                 }`}
             >
                 {item.label}
 
-                {Icon && (
-                    <Icon
+                {item.type === "mega-menu" && (
+                    <ChevronDown
                         size={20}
                         className="transition-transform duration-300 group-hover:rotate-180"
                     />
                 )}
             </Link>
+
             {item.type === "mega-menu" && <MegaMenu />}
         </div>
     );

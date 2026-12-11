@@ -1,11 +1,10 @@
-import {  ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import Dropdown from "@/features/cart/components/CartDropdown";
 
 const Button = () => {
     return (
         <div className="group relative hidden md:flex">
-
             <Link href="/cart">
                 <ShoppingCart className="cursor-pointer" size="28" />
             </Link>

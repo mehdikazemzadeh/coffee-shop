@@ -13,7 +13,7 @@ const NetworkStatus = () => {
 
         const handleOnline = () => {
             setStatus((current) =>
-                current === "offline" ? "reconnected" : current
+                current === "offline" ? "reconnected" : current,
             );
         };
 
@@ -49,9 +49,9 @@ const NetworkStatus = () => {
             dir="rtl"
             role={isReconnected ? "status" : "alert"}
             aria-live={isReconnected ? "polite" : "assertive"}
-            className={`fixed bottom-5 left-1/2 z-[100] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 transition-all items-center gap-3 rounded-2xl border bg-bg-surface p-4 shadow-normal ${
+            className={`bg-bg-surface shadow-normal fixed bottom-5 left-1/2 z-[100] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border p-4 transition-all ${
                 status === "online"
-                    ? "translate-y-full pointer-events-none opacity-0"
+                    ? "pointer-events-none translate-y-full opacity-0"
                     : "translate-y-0 opacity-100"
             } ${
                 isReconnected
@@ -76,13 +76,13 @@ const NetworkStatus = () => {
 
             {/* Content */}
             <div className="min-w-0 flex-1">
-                <p className="font-body text-sm font-bold text-text-primary">
+                <p className="font-body text-text-primary text-sm font-bold">
                     {isReconnected
                         ? "اتصال اینترنت برقرار شد!"
                         : "اتصال اینترنت قطع شده است"}
                 </p>
 
-                <p className="mt-1 font-body text-xs leading-6 text-text-secondary">
+                <p className="font-body text-text-secondary mt-1 text-xs leading-6">
                     {isReconnected
                         ? "اکنون می‌توانید به استفاده از سایت ادامه دهید."
                         : "لطفاً اتصال اینترنت یا شبکه خود را بررسی کنید."}

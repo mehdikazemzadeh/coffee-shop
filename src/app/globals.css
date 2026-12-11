@@ -61,7 +61,7 @@ body {
 
         /* Headings */
         h2 {
-            @apply mb-4 text-xl font-semibold leading-8 text-foreground;
+            @apply text-foreground mb-4 text-xl leading-8 font-semibold;
         }
 
         h2:not(:first-of-type) {
@@ -69,7 +69,7 @@ body {
         }
 
         h3 {
-            @apply mt-7 mb-2 text-lg font-bold leading-8 text-foreground;
+            @apply text-foreground mt-7 mb-2 text-lg leading-8 font-bold;
         }
 
         /* Paragraphs */
@@ -94,12 +94,12 @@ body {
         li::before {
             content: "";
 
-            @apply absolute top-3 right-0 size-1.5 rounded-full bg-primary;
+            @apply bg-primary absolute top-3 right-0 size-1.5 rounded-full;
         }
 
         /* Strong Text */
         strong {
-            @apply font-semibold text-foreground;
+            @apply text-foreground font-semibold;
         }
 
         /* Last Element */
@@ -136,5 +136,3 @@ body {
 .custom-scroll::-webkit-scrollbar-thumb:hover {
     background: var(--color-border-default);
 }
-
-

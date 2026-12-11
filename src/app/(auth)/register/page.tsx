@@ -1,10 +1,7 @@
-import RegisterForm from "@/features/register/components/RegisterForm";
+import RegisterForm from "@/features/auth/register/components/RegisterForm";
 
 const Page = () => {
-    return (
-
-        <RegisterForm/>
-    );
+    return <RegisterForm />;
 };
 
 export default Page;

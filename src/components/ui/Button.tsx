@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -17,16 +16,16 @@ type ButtonProps = {
 };
 
 const Button = ({
-                    children,
-                    variant = "primary",
-                    size = "md",
-                    type = "button",
-                    fullWidth = false,
-                    disabled = false,
-                    loading = false,
-                    className = "",
-                    onClick,
-                }: ButtonProps) => {
+    children,
+    variant = "primary",
+    size = "md",
+    type = "button",
+    fullWidth = false,
+    disabled = false,
+    loading = false,
+    className = "",
+    onClick,
+}: ButtonProps) => {
     const baseStyles =
         "inline-flex items-center active:scale-98 justify-center cursor-pointer gap-2 rounded-lg text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
@@ -34,17 +33,14 @@ const Button = ({
         primary:
             "bg-primary text-white hover:bg-primary/90 active:bg-primary/80",
 
-        secondary:
-            "bg-zinc-800 text-white hover:bg-zinc-900",
+        secondary: "bg-zinc-800 text-white hover:bg-zinc-900",
 
         outline:
             "border border-border-default bg-transparent text-foreground hover:bg-bg-surface active:bg-bg-surface/70",
 
-        ghost:
-            "bg-transparent text-foreground hover:bg-bg-surface active:bg-bg-surface/70",
+        ghost: "bg-transparent text-foreground hover:bg-bg-surface active:bg-bg-surface/70",
 
-        danger:
-            "bg-red-500 text-white hover:bg-red-600 active:bg-red-700",
+        danger: "bg-red-500 text-white hover:bg-red-600 active:bg-red-700",
     };
 
     const sizes = {
@@ -58,13 +54,7 @@ const Button = ({
             type={type}
             disabled={disabled || loading}
             onClick={onClick}
-            className={`
-                ${baseStyles}
-                ${variants[variant]}
-                ${sizes[size]}
-                ${fullWidth ? "w-full" : ""}
-                ${className}
-            `}
+            className={` ${baseStyles} ${variants[variant]} ${sizes[size]} ${fullWidth ? "w-full" : ""} ${className} `}
         >
             {loading && <Loader2 size={16} className="animate-spin" />}
             {children}

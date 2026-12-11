@@ -1,6 +1,8 @@
-import MobileBottomNavigation from "@/components/layouts/Footer/MobileBottomNavigation/MobileBottomNavigation";
 import Footer from "@/components/layouts/Footer/Footer";
 import Header from "@/components/layouts/Header/Header";
+import MobileBottomNavigationWrapper
+    from "@/components/layouts/Footer/MobileBottomNavigation/MobileBottomNavigationWrapper";
+import { Suspense } from "react";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
@@ -8,12 +10,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Header />
 
             <main className="w-full flex-1 pt-8 md:pt-12 xl:pt-15">
-                <div className="container">
-                    {children}
-                </div>
+                <div className="container">{children}</div>
             </main>
 
-            <MobileBottomNavigation />
+
+            <Suspense fallback={null}>
+                <MobileBottomNavigationWrapper />
+            </Suspense>
+
             <Footer />
         </div>
     );

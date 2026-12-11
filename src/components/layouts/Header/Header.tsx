@@ -1,25 +1,20 @@
-"use client";
-
 import Image from "next/image";
 import SearchButton from "@/components/layouts/Header/SearchButton";
 import HeaderActions from "@/components/layouts/Header/HeaderActions/HeaderActions";
 import Link from "next/link";
 import NavigationLinks from "@/components/layouts/Header/Navigation/NavigationLinks";
-import { Menu } from "lucide-react";
-import { useState } from "react";
-import MobileMenu from "@/components/layouts/Header/MobileMenu/MobileMenu";
+import MobileMenuWrapper from "@/components/layouts/Header/MobileMenu/MobileMenuWrapper";
 
 export type HeaderProps = {
     main?: boolean;
 };
 
 const Header = ({ main }: HeaderProps) => {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
     return (
         <>
             <header
-                className={`${main ? "right-0 left-0 z-50 md:backdrop-blur-lg text-gray-100 md:fixed md:mt-8 md:w-[80%] md:rounded-3xl md:bg-black/50 md:border-none" : "text-foreground"} border-b-border-strong border-b w-full relative mx-auto flex h-20 items-center justify-between px-6 sm:px-9 md:h-24 md:px-5  lg:px-10`}
+                className={`${main ? "right-0 left-0 z-50 text-gray-100 md:fixed md:mt-8 md:w-[80%] md:rounded-3xl md:border-none md:bg-black/50 md:backdrop-blur-lg" : "text-foreground"} border-b-border-strong relative mx-auto flex h-20 w-full items-center justify-between border-b px-6 sm:px-9 md:h-24 md:px-5 lg:px-10`}
             >
                 <div className={`mx-auto w-full ${main ? "" : "md:w-[80%]"}`}>
                     <div className="md:flex-between flex items-center">
@@ -39,14 +34,8 @@ const Header = ({ main }: HeaderProps) => {
                         </div>
 
                         <div className="flex-between text-foreground w-full md:hidden md:w-auto">
-                            <button
-                                onClick={() => setIsMobileMenuOpen(true)}
-                                className="text-foreground block cursor-pointer md:hidden"
-                            >
-                                <Menu size={28} />
-                            </button>
+                            <MobileMenuWrapper/>
                             <Link href="/">
-
                                 <Image
                                     className="shrink-0 md:hidden"
                                     src="/svgs/logo-type.svg"
@@ -61,15 +50,11 @@ const Header = ({ main }: HeaderProps) => {
                         </div>
 
                         <div className="hidden items-center justify-end gap-x-4 md:flex">
-                            <HeaderActions main={main}/>
+                            <HeaderActions main={main} />
                         </div>
                     </div>
                 </div>
             </header>
-            <MobileMenu
-                isOpen={isMobileMenuOpen}
-                onClose={() => setIsMobileMenuOpen(false)}
-            />
         </>
     );
 };
