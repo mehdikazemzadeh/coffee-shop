@@ -1,3 +1,16 @@
+import { createPageMetadata } from "@/features/seo/metadata";
+import { Metadata } from "next";
+
+
+export const metadata: Metadata = createPageMetadata({
+    title: "درباره گلدن کافی",
+    description:
+        "با داستان گلدن کافی، ارزش‌ها و علاقه ما به دنیای قهوه بیشتر آشنا شوید.",
+    image: "/images/og/about.jpg",
+    url: "/about",
+});
+
+
 const Page = () => {
     return (
         <div className="bg-bg-surface text-foreground shadow-normal rounded-2xl p-4 sm:p-7">

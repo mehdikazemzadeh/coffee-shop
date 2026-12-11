@@ -8,7 +8,7 @@ export const requireUser = async () => {
         redirect("/login");
     }
     return session;
-}
+};
 export const requireGuest = async () => {
     const session = await getCurrentSession();
 
@@ -18,13 +18,13 @@ export const requireGuest = async () => {
 };
 
 export const requireAdmin = async () => {
-    const session = await requireUser()
+    const session = await requireUser();
 
-    if (session.user.role !== 'admin') {
+    if (session.user.role !== "admin") {
         redirect("/forbidden");
     }
     return session;
-}
+};
 
 export const requireSeller = async () => {
     const session = await requireUser();
@@ -35,4 +35,3 @@ export const requireSeller = async () => {
 
     return session;
 };
-

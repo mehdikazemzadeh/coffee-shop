@@ -18,17 +18,17 @@ type InputType = {
 };
 
 const Input = ({
-                   label,
-                   value,
-                   defaultValue,
-                   name,
-                   placeHolder,
-                   type = "text",
-                   onChange,
-                   fullWidth = false,
-                   textarea = false,
-                   error,
-                   icon,
+    label,
+    value,
+    defaultValue,
+    name,
+    placeHolder,
+    type = "text",
+    onChange,
+    fullWidth = false,
+    textarea = false,
+    error,
+    icon,
 }: InputType) => {
     const uniqueID = useId();
     const [showPassword, setShowPassword] = useState(false);
@@ -50,6 +50,7 @@ const Input = ({
         placeholder:text-xs placeholder:text-foreground/40
         outline-none transition-colors
         disabled:cursor-not-allowed disabled:opacity-50
+        placeholder:select-none
         ${
             hasError
                 ? "border-red-500/70 focus:border-red-500"
@@ -59,12 +60,17 @@ const Input = ({
 
     const placeholder = placeHolder ?? "لطفاً این فیلد را تکمیل بفرمایید.";
 
-    const inputProps = value !== undefined ? { value }: defaultValue !== undefined? { defaultValue }: {};
+    const inputProps =
+        value !== undefined
+            ? { value }
+            : defaultValue !== undefined
+              ? { defaultValue }
+              : {};
     return (
         <div className={wrapperClassName}>
             {label && (
                 <label
-                    className="text-foreground/80 block text-xs font-medium"
+                    className="text-foreground/80 block text-xs font-medium select-none"
                     htmlFor={uniqueID}
                 >
                     {label}
@@ -82,7 +88,7 @@ const Input = ({
                     aria-describedby={
                         hasError ? `${uniqueID}-error` : undefined
                     }
-                    className={`${inputClassName} custom-scroll resize-none p-4 sm:p-5`}
+                    className={`${inputClassName} custom-scroll resize-none p-4 sm:p-5 placeholder:select-none`}
                 />
             ) : (
                 <div className="relative">

@@ -5,6 +5,14 @@ const nextConfig: NextConfig = {
     experimental: {
         agentFeedback: false,
     },
+    images: {
+      remotePatterns: [
+          {
+              protocol: "https",
+              hostname: "lh3.googleusercontent.com",
+          },
+      ]
+    },
     cacheComponents: true,
     partialPrefetching: true,
     reactCompiler: true,

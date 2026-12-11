@@ -1,4 +1,15 @@
+import type { Metadata } from 'next';
 import { ShoppingBasket } from "lucide-react";
+
+
+export const metadata: Metadata =  {
+    title: "سبد خرید",
+    description: "سبد خرید شما در گلدن کافی",
+    robots: {
+        index: false,
+        follow: false,
+    }
+}
 
 const Page = () => {
     return (

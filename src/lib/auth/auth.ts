@@ -10,14 +10,18 @@ await connectToDb();
 
 const db = mongoose.connection.db;
 
-
 if (!db) {
-    throw new Error("MongoDB connection is not defined in environment variables");
+    throw new Error(
+        "MongoDB connection is not defined in environment variables",
+    );
 }
 
 const mongoClient = mongoose.connection.getClient();
 
-const database = process.env.MONGODB_REPLICA_SET === "true" ? mongodbAdapter(db, { client: mongoClient }) : mongodbAdapter(db);
+const database =
+    process.env.MONGODB_REPLICA_SET === "true"
+        ? mongodbAdapter(db, { client: mongoClient })
+        : mongodbAdapter(db);
 
 const BETTER_AUTH_URL = process.env.BETTER_AUTH_URL;
 
@@ -37,14 +41,11 @@ if (!GOOGLE_CLIENT_ID) {
     throw new Error("CLIENT_ID is not defined");
 }
 
-
 export const auth = betterAuth({
-
     appName: process.env.APP_NAME,
 
     baseUrl: process.env.BETTER_AUTH_URL,
     secret: BETTER_AUTH_SECRET,
-
 
     trustedOrigins: [BETTER_AUTH_URL],
 
@@ -68,7 +69,6 @@ export const auth = betterAuth({
     },
 
     plugins: [
-
         adminPlugin({
             ac,
             roles: {
@@ -77,23 +77,18 @@ export const auth = betterAuth({
                 admin,
             },
             defaultRole: "user",
-            adminRoles: ["admin"]
-        })
-
+            adminRoles: ["admin"],
+        }),
     ],
 
-
     socialProviders: {
-
         google: {
             clientId: GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-        }
+        },
     },
 
     account: {
         encryptOAuthTokens: true,
     },
-
-
 });

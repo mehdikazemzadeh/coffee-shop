@@ -19,10 +19,8 @@ type RegisterErrors = {
     password?: string;
 };
 
-
 const RegisterForm = () => {
     const [errors, setErrors] = useState<RegisterErrors>({});
-
 
     const router = useRouter();
 
@@ -40,13 +38,10 @@ const RegisterForm = () => {
             password: String(formData.get("password") || ""),
         };
 
-
         const validation = registerSchema.safeParse(formValues);
 
         if (!validation.success) {
-
             const fieldErrors = validation.error.flatten().fieldErrors;
-
 
             setErrors({
                 name: fieldErrors.name?.[0],
@@ -56,16 +51,13 @@ const RegisterForm = () => {
             });
 
             return;
-
         }
 
-
-        setErrors({})
+        setErrors({});
 
         setIsLoading(true);
 
         try {
-
             const { name, phone, email, password } = validation.data;
 
             const { error } = await authClient.signUp.email({
@@ -88,10 +80,7 @@ const RegisterForm = () => {
         } finally {
             setIsLoading(false);
         }
-
-
     };
-
 
     return (
         <div className="flex flex-col items-center gap-y-4">
@@ -149,13 +138,11 @@ const RegisterForm = () => {
                 <div className="mt-6 sm:mt-8">
                     <Button
                         disabled={isLoading}
-                        variant="secondary"
                         type="submit"
                         size="lg"
                         fullWidth
                     >
                         {isLoading ? <BouncingDots /> : "تایید و عضویت"}
-
                     </Button>
                 </div>
             </form>

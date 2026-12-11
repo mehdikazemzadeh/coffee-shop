@@ -4,14 +4,12 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth/auth-client";
 import { toast } from "sonner";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
-
+import Button from "@/components/ui/Button";
 
 const GoogleButton = () => {
-
     const [loading, setLoading] = useState(false);
 
     const handleSocialLogin = async () => {
-
         try {
             setLoading(true);
 
@@ -23,8 +21,6 @@ const GoogleButton = () => {
             if (error) {
                 toast.error(error.message || "ورود ناموفق بود");
             }
-
-
         } catch (err) {
             toast.error("خطایی در فرایند ورود رخ داد");
         } finally {
@@ -32,13 +28,14 @@ const GoogleButton = () => {
         }
     };
 
-
     return (
-        <button
+        <Button
             onClick={handleSocialLogin}
             type="button"
             disabled={loading}
-            className="flex-center bg-primary h-12 w-full cursor-pointer gap-x-2.5 rounded-lg text-sm text-white transition-colors active:scale-98">
+            variant="secondary"
+            className="h-12 bg-primary  w-full "
+        >
             <svg
                 className="size-4"
                 xmlns="http://www.w3.org/2000/svg"
@@ -52,12 +49,8 @@ const GoogleButton = () => {
                 ></path>
             </svg>
 
-            <span>
-                {loading
-                    ? <BouncingDots/>
-                    : "ادامه با حساب گوگل"}
-            </span>
-        </button>
+            <span>{loading ? <BouncingDots /> : "ادامه با حساب گوگل"}</span>
+        </Button>
     );
 };
 

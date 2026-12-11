@@ -5,7 +5,6 @@ import { connection } from "next/server";
 import { requireGuest } from "@/lib/auth/auth-guard";
 import { AuthLoading } from "@/features/auth/components/AuthLoading";
 
-
 async function GuestGuard({ children }: { children: React.ReactNode }) {
     await connection();
     await requireGuest();
@@ -13,9 +12,13 @@ async function GuestGuard({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
 }
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export default function AuthLayout({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
     return (
-        <Suspense fallback={<AuthLoading/>}>
+        <Suspense fallback={<AuthLoading />}>
             <GuestGuard>
                 <div className="flex-center text-foreground min-h-screen flex-col">
                     <Link href="/">
@@ -28,12 +31,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
                     <p className="font-regular text-sm select-none">
                         با عضویت در سایت،{" "}
-                        <span className="text-primary underline">قوانین</span> و شرایط
-                        Coffee را پذیرفته اید.
+                        <span className="text-primary underline">قوانین</span> و
+                        شرایط Coffee را پذیرفته اید.
                     </p>
                 </div>
             </GuestGuard>
         </Suspense>
     );
 }
-

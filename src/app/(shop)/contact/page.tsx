@@ -1,6 +1,16 @@
 import { Coffee, Mail, Phone, Clock3 } from "lucide-react";
 import HeroSection from "@/components/sections/HeroSection";
 import ContactForm from "@/features/contact/components/ContactForm";
+import { createPageMetadata } from "@/features/seo/metadata";
+import { Metadata } from "next";
+
+export const metadata: Metadata = createPageMetadata({
+    title: "تماس با گلدن کافی",
+    description:
+        "برای دریافت راهنمایی، مشاوره خرید و ارتباط با تیم پشتیبانی گلدن کافی با ما در تماس باشید.",
+    image: "/images/og/contact.jpg",
+    url: "/contact",
+});
 
 const ContactUs = () => {
     return (

@@ -6,13 +6,23 @@ import Script from "next/script";
 import NetworkStatus from "@/components/layouts/NetworkStatus";
 import Toaster from "@/components/ui/toaster/Toaster";
 
-export const metadata: Metadata = {
-    metadataBase: new URL("http://localhost:3000/"),
 
-    title: "Coffee Shop | دنیای قهوه",
+const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+
+export const metadata: Metadata = {
+    metadataBase: new URL(siteUrl),
+
+
+    title: {
+        default: "Golden Coffee | دنیای قهوه",
+        template: "%s | Golden Coffee",
+    },
+
     description:
-        "تجربه‌ای متفاوت از دنیای قهوه؛ خرید انواع قهوه، قهوه‌ساز و تجهیزات تخصصی دم‌آوری با Coffee Shop.",
-    applicationName: "Coffee Shop",
+        "تجربه‌ای متفاوت از دنیای قهوه؛ خرید انواع قهوه، قهوه‌ساز و تجهیزات تخصصی دم‌آوری با Golden Coffee.",
+    applicationName: "Golden Coffee",
 
     keywords: [
         "خرید قهوه",
@@ -30,8 +40,8 @@ export const metadata: Metadata = {
         type: "website",
         locale: "fa_IR",
         url: "/",
-        siteName: "Coffee Shop",
-        title: "Coffee Shop | دنیای قهوه",
+        siteName: "Golden Coffee",
+        title: "Golden Coffee | دنیای قهوه",
         description:
             "خرید قهوه، قهوه‌ساز و تجهیزات تخصصی قهوه با تجربه‌ای متفاوت.",
         images: [
@@ -39,9 +49,11 @@ export const metadata: Metadata = {
                 url: "/logos/app-logo.png",
                 width: 1200,
                 height: 630,
-                alt: "Coffee Shop",
+                alt: "Golden Coffee",
             },
         ],
+
+
     },
 };
 
