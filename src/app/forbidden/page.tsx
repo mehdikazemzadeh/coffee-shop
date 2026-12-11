@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, LockKeyhole } from "lucide-react";
 
-const Forbidden = () => {
+const Page = () => {
     return (
         <main
             dir="rtl"
@@ -43,7 +43,7 @@ const Forbidden = () => {
 
                 {/* Action */}
                 <Link
-                    href="/"
+                    href="/public"
                     replace
                     className="bg-primary text-primary-foreground hover:bg-action-primary-hover mt-9 inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold shadow-sm transition-all hover:shadow-md active:scale-[0.98]"
                 >
@@ -60,4 +60,4 @@ const Forbidden = () => {
     );
 };
 
-export default Forbidden;
+export default Page;

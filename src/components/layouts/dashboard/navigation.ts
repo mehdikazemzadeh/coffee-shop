@@ -1,17 +1,3 @@
-import {
-    LayoutDashboard,
-    ShoppingBag,
-    Tags,
-    ShoppingCart,
-    Users,
-    Store,
-    TicketPercent,
-    Star,
-    Newspaper,
-    Settings,
-    House, ShoppingBasket,
-} from "lucide-react";
-
 export const adminNavigation = [
     {
         id: 1,
@@ -120,22 +106,53 @@ export const accountNavigation = [
     },
     {
         id: 7,
-        title: "بازگشت به فروشگاه",
+        title: "مشاهده فروشگاه",
         href: "/",
         icon: "house",
     },
 ];
 
-
 export const sellerNavigation = [
     {
+        id: 1,
         title: "داشبورد",
         href: "/seller",
-        icon: LayoutDashboard,
+        icon: "layout-dashboard",
     },
     {
+        id: 2,
         title: "محصولات من",
         href: "/seller/products",
-        icon: ShoppingBasket,
+        icon: "shopping-bag",
+    },
+    {
+        id: 3,
+        title: "سفارش‌ها",
+        href: "/seller/orders",
+        icon: "shopping-cart",
+    },
+    {
+        id: 4,
+        title: "درآمد و تسویه‌حساب",
+        href: "/seller/earnings",
+        icon: "wallet",
+    },
+    {
+        id: 5,
+        title: "فروشگاه من",
+        href: "/seller/store",
+        icon: "store",
+    },
+    {
+        id: 6,
+        title: "تنظیمات",
+        href: "/seller/settings",
+        icon: "settings",
+    },
+    {
+        id: 7,
+        title: "مشاهده فروشگاه",
+        href: "/",
+        icon: "house",
     },
 ];

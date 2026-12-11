@@ -12,7 +12,7 @@ export const requireUser = async () => {
 export const requireGuest = async () => {
     const session = await getCurrentSession();
 
-    if (session) {
+    if (!session) {
         redirect("/");
     }
 };

@@ -3,7 +3,6 @@ import { Bell, SearchIcon } from "lucide-react";
 import ToggleTheme from "@/components/layouts/main/Header/HeaderActions/ToggleTheme";
 import CartButton from "@/components/layouts/main/Header/HeaderActions/CartButton";
 import CurrentDate from "@/components/layouts/dashboard/components/CurrentDate";
-import { Suspense } from "react";
 
 const DashboardHeader = () => {
     return (
@@ -27,7 +26,7 @@ const DashboardHeader = () => {
 
 
 
-                    <CurrentDate className="text-foreground/80 tracking-wide" />
+                    <CurrentDate className="text-foreground/80 tracking-wide text-sm" />
 
 
 

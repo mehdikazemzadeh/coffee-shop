@@ -20,7 +20,7 @@ import {
     Star,
     Newspaper,
     Settings,
-    House, UserRound, Heart, MapPin, MessageSquare,
+    House, UserRound, Heart, MapPin, MessageSquare, Wallet,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -43,6 +43,9 @@ const icons = {
     heart: Heart,
     "map-pin": MapPin,
     "message-square": MessageSquare,
+
+    // Seller
+    wallet: Wallet,
 };
 
 const ActiveLink = ({link, basePath}: ActiveLinkProps) => {
@@ -58,7 +61,7 @@ const ActiveLink = ({link, basePath}: ActiveLinkProps) => {
         <Link
             key={link.id}
             href={link.href}
-            className={`relative flex items-center gap-x-2.5 hover:text-primary transition-colors ${isActive && "text-primary"}`}
+            className={`relative flex items-center gap-x-2.5 hover:text-primary transition-colors  ${isActive && "text-primary"}`}
         >
             {
 

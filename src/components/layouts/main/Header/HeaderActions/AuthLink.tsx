@@ -119,7 +119,7 @@ const AuthLink = async () => {
                                     width={44}
                                     height={44}
                                     className="rounded-full"
-                                    src="/logos/avatar-mp.jpg"
+                                    src={session.user.image ? session.user.image : "/logos/avatar-mp.jpg"}
                                     alt="User Avatar"
                                 />
                             </div>
