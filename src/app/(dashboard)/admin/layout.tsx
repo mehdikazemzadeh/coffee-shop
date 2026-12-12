@@ -12,7 +12,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className="w-full">
                 <DashboardHeader />
 
-                <section className="bg-bg-surface md:border border-border-strong shadow-normal h-200 w-full rounded-2xl lg:mt-8 p-8">
+                <section className="bg-bg-surface md:border border-border-strong shadow-normal w-full rounded-2xl lg:mt-8 p-8">
                     <Suspense fallback={<DashboardSkeleton />}>
                         <DashboardGuardAdmin>{children}</DashboardGuardAdmin>
                     </Suspense>

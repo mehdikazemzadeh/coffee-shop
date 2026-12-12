@@ -24,7 +24,7 @@ import {
     Heart,
     MapPin,
     MessageSquare,
-    Wallet,
+    Wallet, MessagesSquare,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -40,6 +40,7 @@ const icons = {
     newspaper: Newspaper,
     settings: Settings,
     house: House,
+    "messages-square": MessagesSquare,
 
     // Account
     "user-round": UserRound,

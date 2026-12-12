@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import React, { ReactNode } from "react";
+import DashboardHeaderSectionButton
+    from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSectionButton";
 
 export type SectionTitleProps = {
     title?: string;
@@ -9,7 +11,7 @@ export type SectionTitleProps = {
     className?: string;
     titleClass?: string;
     descClass?: string;
-    button?: ReactNode;
+    buttonTitle?: string;
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
 } & (
     | {
@@ -31,7 +33,7 @@ const DashboardHeaderSection = ({
                                     className,
                                     titleClass,
                                     descClass,
-                                    button,
+                                    buttonTitle,
                                     onClick,
                                 }: SectionTitleProps) => {
     return (
@@ -58,21 +60,10 @@ const DashboardHeaderSection = ({
 
 
             {
-                button && (
+                buttonTitle && (
 
 
-                    <button
-                        onClick={onClick}
-                        className="text-primary cursor-pointer lg:hover:bg-primary/10 flex items-center gap-x-1 rounded-lg text-xs transition-colors md:text-sm lg:py-3.5 lg:px-5"
-                        type="button">
-
-                        <Plus
-                            className="xs:size-4 size-2.5 md:size-5"
-                            size={20}
-                        />
-
-                        {button}
-                    </button>
+                    <DashboardHeaderSectionButton onClick={onClick} buttonTitle={buttonTitle} />
 
                 )
             }
