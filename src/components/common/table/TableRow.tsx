@@ -4,7 +4,7 @@ type TableRowProps = React.ComponentProps<"tr">;
 
 const TableRow = ({ className = "", children, ...props }: TableRowProps) => (
     <tr
-        className={`border-b border-border-default last:border-b-0 w-full transition-colors odd:bg-bg-surface even:bg-black/5 dark:even:bg-black/15 hover:bg-black/10 ${className}`}
+        className={`border-border-default odd:bg-bg-surface w-full border-b transition-colors last:border-b-0 even:bg-black/5 hover:bg-black/10 dark:even:bg-black/15 ${className}`}
         {...props}
     >
         {children}

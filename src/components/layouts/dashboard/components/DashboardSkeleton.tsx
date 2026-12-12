@@ -46,16 +46,15 @@ const DashboardSkeleton = () => {
                     </div>
 
                     <div className="flex h-64 items-end gap-3">
-                        {[
-                            45, 70, 55, 85, 60, 95,
-                            50, 75, 65, 90, 55, 80,
-                        ].map((height, index) => (
-                            <Skeleton
-                                key={index}
-                                className="flex-1 rounded-t-lg rounded-b-none"
-                                style={{ height: `${height}%` }}
-                            />
-                        ))}
+                        {[45, 70, 55, 85, 60, 95, 50, 75, 65, 90, 55, 80].map(
+                            (height, index) => (
+                                <Skeleton
+                                    key={index}
+                                    className="flex-1 rounded-t-lg rounded-b-none"
+                                    style={{ height: `${height}%` }}
+                                />
+                            ),
+                        )}
                     </div>
                 </div>
 

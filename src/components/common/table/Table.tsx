@@ -2,18 +2,14 @@ import React from "react";
 
 type TableProps = React.ComponentProps<"table">;
 
-
 const Table = ({ children = "", className, ...props }: TableProps) => {
     return (
-        <table className={`border-collapse w-full text-sm table-auto ${className}`}
-        {...props}
+        <table
+            className={`w-full table-auto border-collapse text-sm ${className}`}
+            {...props}
         >
-
             {children}
-
         </table>
-
-
     );
 };
 

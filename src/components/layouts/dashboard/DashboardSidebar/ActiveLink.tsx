@@ -24,7 +24,8 @@ import {
     Heart,
     MapPin,
     MessageSquare,
-    Wallet, MessagesSquare,
+    Wallet,
+    MessagesSquare,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 

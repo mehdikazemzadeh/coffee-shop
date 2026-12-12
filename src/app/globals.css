@@ -51,9 +51,8 @@ body {
     animation-iteration-count: infinite;
 }
 @layer base {
-
     button {
-        @apply disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+        @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     button,
@@ -115,7 +114,6 @@ body {
     /* =========================================
        DIALOG ANIMATION
     ========================================= */
-
 
     @keyframes dialog-overlay-in {
         from {

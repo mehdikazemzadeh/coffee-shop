@@ -1,16 +1,14 @@
-"use client"
+"use client";
 
 import DashboardHeaderAction from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderAction";
 import { PencilIcon, TrashIcon } from "lucide-react";
 
 const CategoryActions = () => {
     return (
-        <div className="flex items-center  gap-x-2">
-
-
+        <div className="flex items-center gap-x-2">
             <DashboardHeaderAction
                 buttonIcon={PencilIcon}
-                buttonClassName="px-5! py-2.5! bg-primary text-white hover:bg-primary/85 text-white "
+                buttonClassName=" bg-primary text-white hover:bg-primary/85 text-white "
                 buttonTitle="ویرایش"
                 dialogTitle="ویرایش دسته‌بندی"
             >
@@ -18,13 +16,12 @@ const CategoryActions = () => {
             </DashboardHeaderAction>
             <DashboardHeaderAction
                 buttonIcon={TrashIcon}
-                buttonClassName="px-5! py-2.5! bg-red-500 text-white hover:bg-red-500/85"
+                buttonClassName="bg-red-500 text-white hover:bg-red-500/85"
                 buttonTitle="حذف"
                 dialogTitle="حذف دسته‌بندی"
             >
                 <span></span>
             </DashboardHeaderAction>
-
         </div>
     );
 };

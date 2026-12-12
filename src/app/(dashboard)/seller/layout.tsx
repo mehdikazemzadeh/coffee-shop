@@ -8,11 +8,14 @@ import DashboardGuardSeller from "@/components/layouts/dashboard/components/Dash
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <>
-            <DashboardSidebar basePath="/seller" navigation={sellerNavigation} />
+            <DashboardSidebar
+                basePath="/seller"
+                navigation={sellerNavigation}
+            />
             <main className="w-full">
                 <DashboardHeader />
 
-                <section className="bg-bg-surface shadow-normal border border-border-strong h-200 w-full rounded-2xl lg:mt-8 p-8">
+                <section className="bg-bg-surface shadow-normal border-border-strong h-200 w-full rounded-2xl border p-8 lg:mt-8">
                     <Suspense fallback={<DashboardSkeleton />}>
                         <DashboardGuardSeller>{children}</DashboardGuardSeller>
                     </Suspense>

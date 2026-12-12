@@ -6,25 +6,35 @@ import Table from "@/components/common/table/Table";
 import TableHeader from "@/components/common/table/TableHeader";
 import TableRow from "@/components/common/table/TableRow";
 import TableHead from "@/components/common/table/TableHead";
-import TableBody from "@/components/common/table/TableBody";
-import TableCell from "@/components/common/table/TableCell";
-import CategoryActions from "@/features/dashboard/admin/categories/components/CategoryActions";
+import { Suspense } from "react";
+import CategoryTableSkeleton from "@/features/dashboard/admin/categories/components/CategoryTableSkeleton";
+import CategoryTable from "@/features/dashboard/admin/categories/components/CategoryTable";
 
 const Page = () => {
+
+
+
+
     return (
         <div className="space-y-8">
+            <DashboardHeaderAction
+                showHeaderSection
+                buttonTitle="ایجاد دسته بندی"
+                desc="دسته‌بندی‌های فروشگاه را ایجاد، ویرایش و سازمان‌دهی کنید."
+                title="مدیریت دسته بندی ها"
+                dialogTitle="ایجاد دسته بندی جدید"
+            >
+                <CreateCategoryForm />
+            </DashboardHeaderAction>
 
-           <DashboardHeaderAction showHeaderSection buttonTitle="ایجاد دسته بندی" desc="دسته‌بندی‌های فروشگاه را ایجاد، ویرایش و سازمان‌دهی کنید." title="مدیریت دسته بندی ها" dialogTitle="ایجاد دسته بندی جدید">
+            <Input
+                className="h-13!"
+                icon={<SearchIcon />}
+                placeHolder="جستجو در دسته بندی ها ..."
+                name="search"
+            />
 
-               <CreateCategoryForm/>
-
-           </DashboardHeaderAction>
-
-            <Input className="h-13!" icon={<SearchIcon />} placeHolder="جستجو در دسته بندی ها ..." name="search" />
-
-
-
-            <div className="border border-border-strong rounded-xl overflow-hidden">
+            <div className="border-border-strong overflow-hidden rounded-xl border">
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -36,25 +46,15 @@ const Page = () => {
                         </TableRow>
                     </TableHeader>
 
-                    <TableBody>
-                        <TableRow>
-                            <TableCell>قهوه</TableCell>
-                            <TableCell>coffee</TableCell>
-                            <TableCell>22</TableCell>
-                            <TableCell>فعال</TableCell>
-                            <TableCell>
-                                <CategoryActions/>
-                            </TableCell>
-                        </TableRow>
+                    <Suspense fallback={<CategoryTableSkeleton/>}>
 
-                    </TableBody>
+                        <CategoryTable/>
+
+                    </Suspense>
 
 
                 </Table>
             </div>
-
-
-
         </div>
     );
 };

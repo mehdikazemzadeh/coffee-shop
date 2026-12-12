@@ -1,11 +1,7 @@
-
 import { z } from "zod";
 
 export const categorySchema = z.object({
-    title: z
-        .string()
-        .trim()
-        .min(3, "عنوان باید حداقل ۳ کاراکتر داشته باشد"),
+    title: z.string().trim().min(3, "عنوان باید حداقل ۳ کاراکتر داشته باشد"),
 
     slug: z
         .string()
@@ -13,13 +9,10 @@ export const categorySchema = z.object({
         .min(2, "اسلاگ باید حداقل ۲ کاراکتر داشته باشد")
         .regex(
             /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-            "اسلاگ باید انگلیسی و شامل حروف کوچک، اعداد و خط تیره باشد"
+            "اسلاگ باید انگلیسی و شامل حروف کوچک، اعداد و خط تیره باشد",
         ),
 
-    parent: z
-        .string()
-        .nullable()
-        .default(null),
+    parent: z.string().nullable().default(null),
 
     sortOrder: z
         .number()
@@ -32,13 +25,11 @@ export const categorySchema = z.object({
         .trim()
         .refine(
             (value) => value === "" || value.length >= 12,
-            "توضیحات باید حداقل ۱۲ کاراکتر داشته باشد"
+            "توضیحات باید حداقل ۱۲ کاراکتر داشته باشد",
         )
         .default(""),
 
-    isActive: z
-        .boolean()
-        .default(true),
+    isActive: z.boolean().default(true),
 });
 
 export type CategoryFormValues = z.infer<typeof categorySchema>;

@@ -4,13 +4,9 @@ import ToggleTheme from "@/components/layouts/main/Header/HeaderActions/ToggleTh
 import CartButton from "@/components/layouts/main/Header/HeaderActions/CartButton";
 import CurrentDate from "@/components/layouts/dashboard/components/CurrentDate";
 
-
-
-
 const DashboardHeader = () => {
     return (
-        <header
-            className="bg-bg-surface shadow-normal text-foreground md:border border-border-strong lg:dark:darker-gradient flex h-22 w-full shrink-0 items-center justify-between px-5 sm:px-7 lg:rounded-2xl">
+        <header className="bg-bg-surface shadow-normal text-foreground border-border-strong lg:dark:darker-gradient flex h-22 w-full shrink-0 items-center justify-between px-5 sm:px-7 md:border lg:rounded-2xl">
             <div className="w-85">
                 <Input
                     icon={<SearchIcon />}

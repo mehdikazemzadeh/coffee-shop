@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -22,22 +21,20 @@ type SelectBoxProps = {
 };
 
 const SelectBox = ({
-                       label,
-                       name,
-                       value = "",
-                       placeholder = "انتخاب کنید...",
-                       options,
-                       onChange,
-                       error,
-                       disabled = false,
-                       className = "",
-                   }: SelectBoxProps) => {
+    label,
+    name,
+    value = "",
+    placeholder = "انتخاب کنید...",
+    options,
+    onChange,
+    error,
+    disabled = false,
+    className = "",
+}: SelectBoxProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    const selectedOption = options.find(
-        (option) => option.value === value
-    );
+    const selectedOption = options.find((option) => option.value === value);
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -82,13 +79,11 @@ const SelectBox = ({
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
                 onClick={() => setIsOpen((prev) => !prev)}
-                className={`flex h-12 w-full items-center justify-between gap-3 rounded-lg border px-3 text-sm transition-colors outline-none
-                    ${error
-                    ? "border-red-500"
-                    : "border-border-default focus:border-primary"
-                }
-                    bg-bg-surface text-foreground
-                    disabled:cursor-not-allowed disabled:opacity-50`}
+                className={`flex h-12 w-full items-center justify-between gap-3 rounded-lg border px-3 text-sm transition-colors outline-none ${
+                    error
+                        ? "border-red-500"
+                        : "border-border-default focus:border-primary"
+                } bg-bg-surface text-foreground disabled:cursor-not-allowed disabled:opacity-50`}
             >
                 <span className={!selectedOption ? "text-foreground/50" : ""}>
                     {selectedOption?.label ?? placeholder}
@@ -105,7 +100,7 @@ const SelectBox = ({
             {isOpen && (
                 <div
                     role="listbox"
-                    className="absolute right-0 top-full z-50 mt-2 custom-scroll max-h-60 w-full overflow-y-auto rounded-lg border border-border-default bg-bg-surface p-1 shadow-normal"
+                    className="custom-scroll border-border-default bg-bg-surface shadow-normal absolute top-full right-0 z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-lg border p-1"
                 >
                     {options.map((option) => (
                         <button
@@ -114,7 +109,7 @@ const SelectBox = ({
                             role="option"
                             aria-selected={value === option.value}
                             onClick={() => handleSelect(option.value)}
-                            className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-right text-sm transition-colors hover:bg-border-subtle"
+                            className="hover:bg-border-subtle flex w-full items-center justify-between rounded-md px-3 py-2.5 text-right text-sm transition-colors"
                         >
                             {option.label}
 
@@ -126,11 +121,7 @@ const SelectBox = ({
                 </div>
             )}
 
-            {error && (
-                <p className="mt-1.5 text-xs text-red-500">
-                    {error}
-                </p>
-            )}
+            {error && <p className="mt-1.5 text-xs text-red-500">{error}</p>}
         </div>
     );
 };

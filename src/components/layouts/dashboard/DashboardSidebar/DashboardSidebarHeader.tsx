@@ -1,8 +1,6 @@
 import Image from "next/image";
 import { getCurrentSession } from "@/lib/auth/auth-session";
 
-
-
 const DashboardSidebarHeader = async () => {
     const session = await getCurrentSession();
 

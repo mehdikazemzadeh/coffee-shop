@@ -117,67 +117,59 @@ const AuthLink = async () => {
         .map((word) => word[0])
         .join(" ");
 
-
     return (
         <>
             {session ? (
                 <div className="group relative">
-                    <button
-                        className="flex-center group-hover:text-primary cursor-pointer transition-colors duration-200">
+                    <button className="flex-center group-hover:text-primary cursor-pointer transition-colors duration-200">
                         <UserRound size={28} />
                     </button>
 
-                    <div
-                        className="bg-bg-surface select-none border-border-strong text-foreground invisible absolute top-full left-0 z-50 mt-3 w-62 rounded-2xl border p-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                    <div className="bg-bg-surface border-border-strong text-foreground invisible absolute top-full left-0 z-50 mt-3 w-62 rounded-2xl border p-5 opacity-0 transition-all duration-200 select-none group-hover:visible group-hover:opacity-100">
                         <div className="border-border-default mb-3 flex items-center gap-x-4 border-b pb-3">
                             <div className="">
-
-
-                                {
-                                    session?.user?.image ? (
-                                        <Image
-                                            width={44}
-                                            height={44}
-                                            className="rounded-full"
-                                            src={
-                                                session.user.image
-                                                    ? session.user.image
-                                                    : "/logos/avatar-mp.jpg"
-                                            }
-                                            alt="User Avatar"
-                                        />
-                                    ) : session.user.name ? (
-                                        <span className="flex-center rounded-full size-11  bg-orange-300 ">{
-                                            initials || ""
-                                        }</span>
-                                    ) : (
-                                        <Image
-                                            width={44}
-                                            height={44}
-                                            className="rounded-full"
-                                            src="/logos/avatar-mp.jpg"
-                                            alt="User Avatar"
-                                        />
-                                    )
-                                }
-
-
+                                {session?.user?.image ? (
+                                    <Image
+                                        width={44}
+                                        height={44}
+                                        className="rounded-full"
+                                        src={
+                                            session.user.image
+                                                ? session.user.image
+                                                : "/logos/avatar-mp.jpg"
+                                        }
+                                        alt="User Avatar"
+                                    />
+                                ) : session.user.name ? (
+                                    <span className="flex-center size-11 rounded-full bg-orange-300">
+                                        {initials || ""}
+                                    </span>
+                                ) : (
+                                    <Image
+                                        width={44}
+                                        height={44}
+                                        className="rounded-full"
+                                        src="/logos/avatar-mp.jpg"
+                                        alt="User Avatar"
+                                    />
+                                )}
                             </div>
                             <div className="space-y-2.5">
-                                    <span className="line-clamp-1 text-xs">
-                                {session.user.name}
-                            </span>
+                                <span className="line-clamp-1 text-xs">
+                                    {session.user.name}
+                                </span>
 
                                 {session.user.phone ? (
                                     <span className="line-clamp-1 text-xs">
                                         {session.user.phone}
                                     </span>
-                                ) : session.user.email && (
-                                    <span className="line-clamp-1 text-xs">
-                                        {session.user.email}
-                                    </span>
-                                )
-                                }
+                                ) : (
+                                    session.user.email && (
+                                        <span className="line-clamp-1 text-xs">
+                                            {session.user.email}
+                                        </span>
+                                    )
+                                )}
                             </div>
                         </div>
                         <div className="border-border-default mb-3 border-b pb-3">
@@ -203,10 +195,9 @@ const AuthLink = async () => {
                 >
                     <LogIn className="lg:inline" size="26" />
 
-                    <span
-                        className="shrink-0 text-sm leading-7 font-medium md:hidden md:text-base lg:block lg:text-sm xl:text-base">
-                ورود | ثبت نام
-                </span>
+                    <span className="shrink-0 text-sm leading-7 font-medium md:hidden md:text-base lg:block lg:text-sm xl:text-base">
+                        ورود | ثبت نام
+                    </span>
                 </Link>
             )}
         </>

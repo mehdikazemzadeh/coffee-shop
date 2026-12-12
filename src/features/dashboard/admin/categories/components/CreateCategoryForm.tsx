@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
@@ -6,7 +6,6 @@ import SelectBox from "@/components/ui/SelectBox";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createCategory } from "@/features/dashboard/admin/categories/actions/category";
 import { toast } from "sonner";
-
 
 const initialState = {
     success: false,
@@ -18,13 +17,15 @@ const initialState = {
         parent: "",
         sortOrder: 0,
         description: "",
-        isActive: false,
+        isActive: true,
     },
 };
 
 const CreateCategoryForm = () => {
-
-    const [state, formAction, isPending] = useActionState(createCategory, initialState);
+    const [state, formAction, isPending] = useActionState(
+        createCategory,
+        initialState,
+    );
 
     const [values, setValues] = useState(initialState.values);
     const handledStateRef = useRef(state);
@@ -41,8 +42,6 @@ const CreateCategoryForm = () => {
         });
     }, [state.values]);
 
-
-
     useEffect(() => {
         if (handledStateRef.current === state) return;
 
@@ -56,7 +55,10 @@ const CreateCategoryForm = () => {
             toast.error(state.message);
         }
     }, [state]);
-    const handleChange = (name: keyof typeof values, value: string | number | boolean) => {
+    const handleChange = (
+        name: keyof typeof values,
+        value: string | number | boolean,
+    ) => {
         setValues((prev) => ({
             ...prev,
             [name]: value,
@@ -65,12 +67,8 @@ const CreateCategoryForm = () => {
 
     return (
         <form action={formAction} className="w-full rounded-xl">
-
             <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 md:gap-y-6">
-
-
-                <div className="grid grid-cols-1 gap-x-3 gap-y-6 sm:grid-cols-2 ">
-
+                <div className="grid grid-cols-1 gap-x-3 gap-y-6 sm:grid-cols-2">
                     <Input
                         label="نام دسته‌بندی"
                         name="title"
@@ -97,8 +95,6 @@ const CreateCategoryForm = () => {
                         value={values.parent}
                         onChange={(value) => handleChange("parent", value)}
                         options={[
-
-
                             { label: "قهوه", value: "coffee" },
                             { label: "تجهیزات قهوه", value: "equipment" },
                             { label: "لوازم جانبی", value: "accessories" },
@@ -113,7 +109,6 @@ const CreateCategoryForm = () => {
                         error={state.errors?.sortOrder?.[0]}
                         placeHolder="مثال: 1"
                     />
-
                 </div>
 
                 <Input
@@ -132,20 +127,20 @@ const CreateCategoryForm = () => {
                         type="checkbox"
                         name="isActive"
                         checked={values?.isActive ?? true}
-                        onChange={(e) => handleChange("isActive", e.target.checked)}
-                        className="size-4 accent-primary"
+                        onChange={(e) =>
+                            handleChange("isActive", e.target.checked)
+                        }
+                        className="accent-primary size-4"
                     />
                     <span className="text-sm">فعال بودن دسته‌بندی</span>
                 </label>
-
             </div>
 
-            <div className="mt-6" >
+            <div className="mt-6">
                 <Button type="submit" size="lg" fullWidth>
                     ایجاد دسته بندی
                 </Button>
             </div>
-
         </form>
     );
 };

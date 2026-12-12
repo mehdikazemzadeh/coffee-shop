@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { LucideIcon, Plus } from "lucide-react";
 import React, { ReactNode } from "react";
-import DashboardHeaderSectionButton
-    from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSectionButton";
+import DashboardHeaderSectionButton from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSectionButton";
 
 export type SectionTitleProps = {
     title?: string;
@@ -15,27 +14,27 @@ export type SectionTitleProps = {
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
 } & (
     | {
-    link: string;
-    href: string;
-}
+          link: string;
+          href: string;
+      }
     | {
-    link?: never;
-    href?: never;
-}
-    );
+          link?: never;
+          href?: never;
+      }
+);
 
 const DashboardHeaderSection = ({
-                                    title,
-                                    desc,
-                                    link,
-                                    href,
-                                    actions,
-                                    className,
-                                    titleClass,
-                                    descClass,
-                                    buttonTitle,
-                                    onClick,
-                                }: SectionTitleProps) => {
+    title,
+    desc,
+    link,
+    href,
+    actions,
+    className,
+    titleClass,
+    descClass,
+    buttonTitle,
+    onClick,
+}: SectionTitleProps) => {
     return (
         <div
             className={`text-foreground mb-5 flex items-center justify-between md:mb-8 ${className ? className : ""}`}
@@ -58,25 +57,18 @@ const DashboardHeaderSection = ({
 
             {actions}
 
-
-            {
-                buttonTitle && (
-
-
-                    <DashboardHeaderSectionButton onClick={onClick}
-                                                  buttonTitle={buttonTitle} />
-
-                )
-            }
+            {buttonTitle && (
+                <DashboardHeaderSectionButton
+                    onClick={onClick}
+                    buttonTitle={buttonTitle}
+                />
+            )}
             {link && (
                 <Link
-                    className="text-primary lg:hover:bg-primary/10 flex items-center gap-x-1 rounded-lg text-xs transition-colors md:text-sm lg:py-3.5 lg:px-5"
+                    className="text-primary lg:hover:bg-primary/10 flex items-center gap-x-1 rounded-lg text-xs transition-colors md:text-sm lg:px-5 lg:py-3.5"
                     href={href}
                 >
-                    <Plus
-                        className="xs:size-4 size-2.5 md:size-5"
-                        size={20}
-                    />
+                    <Plus className="xs:size-4 size-2.5 md:size-5" size={20} />
                     {link}
                 </Link>
             )}
