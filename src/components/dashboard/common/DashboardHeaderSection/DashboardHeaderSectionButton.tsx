@@ -1,12 +1,18 @@
 import React from "react";
-import { Plus } from "lucide-react";
+import { LucideIcon, Plus } from "lucide-react";
 
 type DashboardHeaderSectionButtonProps = {
     buttonTitle?: string;
+    buttonClassName?: string;
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-const DashboardHeaderSectionButton = ({buttonTitle, onClick}: DashboardHeaderSectionButtonProps) => {
+const DashboardHeaderSectionButton = ({
+                                          buttonTitle,
+                                          onClick,
+                                          buttonClassName = "",
+                                      }: DashboardHeaderSectionButtonProps) => {
+
 
     return (
 
@@ -15,17 +21,14 @@ const DashboardHeaderSectionButton = ({buttonTitle, onClick}: DashboardHeaderSec
             <button
                 type="button"
                 onClick={onClick}
-                className="text-primary cursor-pointer lg:hover:bg-primary/10 flex items-center gap-x-1 rounded-lg text-xs transition-colors md:text-sm lg:py-3.5 lg:px-5"
+                className={`text-primary cursor-pointer lg:hover:bg-primary/10 flex items-center gap-x-2 rounded-xl text-xs transition-colors md:text-sm lg:py-3.5 lg:px-5 ${buttonClassName}`}
             >
-                <Plus
-                    className="xs:size-4 size-2.5 md:size-5"
-                    size={20}
-                />
+
+                <Plus className="xs:size-4 size-2.5 md:size-5" size={20} />
+
 
                 {buttonTitle}
             </button>
-
-
 
 
         </>

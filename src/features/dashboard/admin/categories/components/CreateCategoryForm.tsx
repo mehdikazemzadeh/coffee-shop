@@ -5,7 +5,7 @@ const CreateCategoryForm = () => {
     return (
         <form className="w-full rounded-xl">
 
-            <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 md:gap-y-8">
+            <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 md:gap-y-6">
 
 
                 <div className="grid grid-cols-1 gap-x-3 gap-y-6 sm:grid-cols-2 ">
@@ -23,7 +23,7 @@ const CreateCategoryForm = () => {
                         label="اسلاگ"
                         name="slug"
 
-                        // onChange={(value) => handleChange("slug", value)}
+                        // onChange={(value) => handleChange("slug", value)
                         // value={values?.slug ?? ""}
                         // error={state.errors?.slug?.[0]}
                         placeHolder="مثال: brewed-coffee"
@@ -51,7 +51,8 @@ const CreateCategoryForm = () => {
                 <Input
                     label="توضیحات"
                     name="description"
-                    type="textarea"
+                    textarea
+                    className="max-h-22"
                     // onChange={(value) => handleChange("description", value)}
                     // value={values?.description ?? ""}
                     // error={state.errors?.description?.[0]}

@@ -5,13 +5,17 @@ import DashboardHeaderSection, {
 } from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSection";
 import DashboardDialog from "@/components/dashboard/common/DashboardDialog";
 import { ReactNode, useState } from "react";
+import { LucideIcon } from "lucide-react";
 
 type DashboardHeaderActionProps = SectionTitleProps & {
     children: ReactNode,
     dialogTitle?: string,
+    showHeaderSection?: boolean,
+    buttonClassName?: string
+    buttonIcon?: LucideIcon,
 }
 
-const DashboardHeaderAction = ({ title,buttonTitle, desc, children, className, dialogTitle }: DashboardHeaderActionProps) => {
+const DashboardHeaderAction = ({ title, buttonTitle ,showHeaderSection = false, desc, children, className, dialogTitle, buttonClassName ,buttonIcon}: DashboardHeaderActionProps) => {
 
 
     const [isOpen, setIsOpen] = useState(false);
@@ -19,10 +23,35 @@ const DashboardHeaderAction = ({ title,buttonTitle, desc, children, className, d
     const openDialog = () => setIsOpen(true);
     const closeDialog = () => setIsOpen(false);
 
+    const Icon = buttonIcon
 
     return (
         <>
-            <DashboardHeaderSection onClick={openDialog} buttonTitle={buttonTitle} desc={desc} title={title}/>
+
+
+            {
+                showHeaderSection ? (
+                    <DashboardHeaderSection  onClick={openDialog} buttonTitle={buttonTitle} desc={desc} title={title}/>
+
+                ) : (
+                    <button
+                        type="button"
+                        onClick={openDialog}
+                        className={`inline-flex w-fit items-center justify-center gap-2 active:scale-98 rounded-lg px-3 py-2 text-sm transition-colors ${buttonClassName}`}
+                    >
+                        {
+                            Icon && (
+                                <Icon className="xs:size-4 size-2.5 md:size-4"/>
+                            )
+                        }
+
+                        {buttonTitle}
+                    </button>
+                )
+            }
+
+
+
 
 
 

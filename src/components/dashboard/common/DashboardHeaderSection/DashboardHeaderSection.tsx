@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { LucideIcon, Plus } from "lucide-react";
 import React, { ReactNode } from "react";
 import DashboardHeaderSectionButton
     from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSectionButton";
@@ -63,7 +63,8 @@ const DashboardHeaderSection = ({
                 buttonTitle && (
 
 
-                    <DashboardHeaderSectionButton onClick={onClick} buttonTitle={buttonTitle} />
+                    <DashboardHeaderSectionButton onClick={onClick}
+                                                  buttonTitle={buttonTitle} />
 
                 )
             }
