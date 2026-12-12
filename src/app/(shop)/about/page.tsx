@@ -1,7 +1,6 @@
 import { createPageMetadata } from "@/features/seo/metadata";
 import { Metadata } from "next";
 
-
 export const metadata: Metadata = createPageMetadata({
     title: "درباره گلدن کافی",
     description:
@@ -9,7 +8,6 @@ export const metadata: Metadata = createPageMetadata({
     image: "/images/og/about.jpg",
     url: "/about",
 });
-
 
 const Page = () => {
     return (

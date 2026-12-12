@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -7,7 +7,6 @@ type ActiveLinkProps = {
     link: NavigationItem;
     basePath: string;
 };
-
 
 import {
     LayoutDashboard,
@@ -20,10 +19,14 @@ import {
     Star,
     Newspaper,
     Settings,
-    House, UserRound, Heart, MapPin, MessageSquare, Wallet,
+    House,
+    UserRound,
+    Heart,
+    MapPin,
+    MessageSquare,
+    Wallet,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-
 
 const icons = {
     "layout-dashboard": LayoutDashboard,
@@ -48,9 +51,8 @@ const icons = {
     wallet: Wallet,
 };
 
-const ActiveLink = ({link, basePath}: ActiveLinkProps) => {
-
-    const pathname = usePathname()
+const ActiveLink = ({ link, basePath }: ActiveLinkProps) => {
+    const pathname = usePathname();
 
     const isActive =
         pathname === link.href ||
@@ -61,15 +63,11 @@ const ActiveLink = ({link, basePath}: ActiveLinkProps) => {
         <Link
             key={link.id}
             href={link.href}
-            className={`relative flex items-center gap-x-2.5 hover:text-primary transition-colors  ${isActive && "text-primary"}`}
+            className={`hover:text-primary relative flex items-center gap-x-2.5 transition-colors ${isActive && "text-primary"}`}
         >
-            {
-
-                isActive && (
-                    <span className="absolute -right-4 w-0.5 h-full rounded-full bg-primary"/>
-
-                )
-            }
+            {isActive && (
+                <span className="bg-primary absolute -right-4 h-full w-0.5 rounded-full" />
+            )}
 
             <Icon size={20} strokeWidth={1.7} />
             <span>{link.title}</span>

@@ -60,7 +60,13 @@ export const adminNavigation = [
         icon: "settings",
     },
     {
-        id: 11,
+        id: 12,
+        title: "مشاهده پروفایل",
+        href: "/account",
+        icon: "user-round",
+    },
+    {
+        id: 13,
         title: "مشاهده فروشگاه",
         href: "/",
         icon: "house",
@@ -151,6 +157,13 @@ export const sellerNavigation = [
     },
     {
         id: 7,
+        title: "مشاهده پروفایل",
+        href: "/account",
+        icon: "user-round",
+    },
+
+    {
+        id: 8,
         title: "مشاهده فروشگاه",
         href: "/",
         icon: "house",

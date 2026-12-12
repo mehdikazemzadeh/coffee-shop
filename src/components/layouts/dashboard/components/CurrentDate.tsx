@@ -11,14 +11,14 @@ const CurrentDate = ({ className = "" }: { className?: string }) => {
                 weekday: "long",
                 month: "long",
                 day: "numeric",
-            })
+            }),
         );
     }, []);
 
     return (
         <span className={className}>
             {date || (
-                <span className="block h-5 w-26 animate-pulse rounded-full bg-border-default/60" />
+                <span className="bg-border-default/60 block h-5 w-16 animate-pulse rounded-full" />
             )}
         </span>
     );

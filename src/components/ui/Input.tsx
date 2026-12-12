@@ -15,6 +15,7 @@ type InputType = {
     textarea?: boolean;
     error?: string;
     icon?: React.ReactNode;
+    className?: string;
 };
 
 const Input = ({
@@ -29,6 +30,7 @@ const Input = ({
     textarea = false,
     error,
     icon,
+    className,
 }: InputType) => {
     const uniqueID = useId();
     const [showPassword, setShowPassword] = useState(false);
@@ -51,6 +53,7 @@ const Input = ({
         outline-none transition-colors
         disabled:cursor-not-allowed disabled:opacity-50
         placeholder:select-none
+        ${className && className}
         ${
             hasError
                 ? "border-red-500/70 focus:border-red-500"
@@ -88,7 +91,7 @@ const Input = ({
                     aria-describedby={
                         hasError ? `${uniqueID}-error` : undefined
                     }
-                    className={`${inputClassName} custom-scroll resize-none p-4 sm:p-5 placeholder:select-none`}
+                    className={`${inputClassName} custom-scroll resize-none p-4 placeholder:select-none sm:p-5`}
                 />
             ) : (
                 <div className="relative">

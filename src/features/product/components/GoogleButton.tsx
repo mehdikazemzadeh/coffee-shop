@@ -34,7 +34,7 @@ const GoogleButton = () => {
             type="button"
             disabled={loading}
             variant="secondary"
-            className="h-12 bg-primary  w-full "
+            className="bg-primary h-12 w-full"
         >
             <svg
                 className="size-4"

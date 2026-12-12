@@ -6,14 +6,10 @@ import Script from "next/script";
 import NetworkStatus from "@/components/layouts/NetworkStatus";
 import Toaster from "@/components/ui/toaster/Toaster";
 
-
-const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
-
 
     title: {
         default: "Golden Coffee | دنیای قهوه",
@@ -52,8 +48,6 @@ export const metadata: Metadata = {
                 alt: "Golden Coffee",
             },
         ],
-
-
     },
 };
 

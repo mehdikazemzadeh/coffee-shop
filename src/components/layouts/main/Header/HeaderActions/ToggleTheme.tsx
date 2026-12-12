@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 
 type ToggleThemeProps = {
     size?: number;
-}
+};
 
-const ToggleTheme = ({size}:ToggleThemeProps) => {
+const ToggleTheme = ({ size }: ToggleThemeProps) => {
     const [mounted, setMounted] = useState(false);
     const { resolvedTheme, setTheme } = useTheme();
 

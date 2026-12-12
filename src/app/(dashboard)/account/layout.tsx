@@ -8,20 +8,18 @@ import DashboardGuard from "@/components/layouts/dashboard/components/DashboardG
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <>
-            <DashboardSidebar basePath="/admin" navigation={accountNavigation} />
+            <DashboardSidebar
+                basePath="/account"
+                navigation={accountNavigation}
+            />
             <main className="w-full">
                 <DashboardHeader />
 
-                <section className="bg-bg-surface rounded-2xl shadow-normal w-full h-200 lg:mt-8 ">
-
-                    <Suspense fallback={<DashboardSkeleton/>}>
-                        <DashboardGuard>
-                            {children}
-                        </DashboardGuard>
+                <section className="bg-bg-surface shadow-normal md:border border-border-strong h-200 w-full rounded-2xl mt-6 lg:mt-8 p-8">
+                    <Suspense fallback={<DashboardSkeleton />}>
+                        <DashboardGuard>{children}</DashboardGuard>
                     </Suspense>
-
                 </section>
-
             </main>
         </>
     );

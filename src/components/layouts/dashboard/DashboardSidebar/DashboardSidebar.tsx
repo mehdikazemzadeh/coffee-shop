@@ -2,8 +2,7 @@ import React, { Suspense } from "react";
 import DashboardSidebarHeader from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebarHeader";
 import LogoutButton from "@/components/layouts/main/Header/components/LogoutButton";
 import ActiveLink from "@/components/layouts/dashboard/DashboardSidebar/ActiveLink";
-import DashboardSidebarHeaderSkeleton
-    from "@/components/layouts/dashboard/DashboardSidebar/skeleton/DashboardSidebarHeaderSkeleton";
+import DashboardSidebarHeaderSkeleton from "@/components/layouts/dashboard/DashboardSidebar/skeleton/DashboardSidebarHeaderSkeleton";
 
 export type NavigationItem = {
     id: number;
@@ -17,33 +16,29 @@ type DashboardSidebarProps = {
     basePath: string;
 };
 
-
-const DashboardSidebar = async ({ navigation , basePath}: DashboardSidebarProps) => {
-
-
+const DashboardSidebar = async ({
+    navigation,
+    basePath,
+}: DashboardSidebarProps) => {
     return (
-        <aside
-            className="-right-65 sm:-right-70 fixed top-0 bottom-0 z-50 md:static lg:sticky lg:top-5 lg:h-max overflow-y-auto text-foreground w-65 sm:w-70 md:w-66 lg:w-70 shrink-0 bg-bg-surface  px-7 py-5 lg:rounded-2xl shadow-normal transition-all duration-300">
-
+        <aside className="text-foreground bg-bg-surface select-none md:border border-border-strong shadow-normal fixed top-0 -right-65 bottom-0 z-50 w-65 shrink-0 overflow-y-auto px-7 py-5 transition-all duration-300 sm:-right-70 sm:w-70 md:static md:w-66 lg:sticky lg:top-5 lg:h-max lg:w-70 lg:rounded-2xl">
             <div className="">
-
-                <Suspense fallback={<DashboardSidebarHeaderSkeleton/>}>
+                <Suspense fallback={<DashboardSidebarHeaderSkeleton />}>
                     <DashboardSidebarHeader />
                 </Suspense>
 
-
-                <div className="flex flex-col gap-y-7 mb-6 pb-6 border-b border-b-border-default px-4">
+                <div className="border-b-border-default mb-6 flex flex-col gap-y-7 border-b px-4 pb-6">
                     {navigation.map((link) => (
-                            <ActiveLink basePath={basePath} link={link} key={link.id}/>
-
-                        ))
-                    }
+                        <ActiveLink
+                            basePath={basePath}
+                            link={link}
+                            key={link.id}
+                        />
+                    ))}
                 </div>
 
-                <LogoutButton/>
-
+                <LogoutButton />
             </div>
-
         </aside>
     );
 };

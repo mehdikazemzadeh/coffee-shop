@@ -7,9 +7,12 @@ type OpenGraphOptions = {
     url: string;
 };
 
-export function createPageMetadata({ title, description, image = "/images/og/default.jpg", url, }: OpenGraphOptions): Metadata {
-
-
+export function createPageMetadata({
+    title,
+    description,
+    image = "/images/og/default.jpg",
+    url,
+}: OpenGraphOptions): Metadata {
     return {
         title,
         description,

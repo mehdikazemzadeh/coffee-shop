@@ -1,4 +1,4 @@
-import {  requireGuest } from "@/lib/auth/auth-guard";
+import { requireUser } from "@/lib/auth/auth-guard";
 import React from "react";
 
 type Props = {
@@ -6,7 +6,7 @@ type Props = {
 };
 
 const DashboardGuard = async ({ children }: Props) => {
-    await requireGuest();
+    await requireUser();
 
     return <>{children}</>;
 };
