@@ -12,15 +12,17 @@ const CategoryActions = () => {
                 buttonIcon={PencilIcon}
                 buttonClassName="px-5! py-2.5! bg-primary text-white hover:bg-primary/85 text-white "
                 buttonTitle="ویرایش"
+                dialogTitle="ویرایش دسته‌بندی"
             >
-                س
+                <span></span>
             </DashboardHeaderAction>
             <DashboardHeaderAction
                 buttonIcon={TrashIcon}
                 buttonClassName="px-5! py-2.5! bg-red-500 text-white hover:bg-red-500/85"
                 buttonTitle="حذف"
+                dialogTitle="حذف دسته‌بندی"
             >
-                س
+                <span></span>
             </DashboardHeaderAction>
 
         </div>

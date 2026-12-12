@@ -1,0 +1,138 @@
+
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
+
+type SelectOption = {
+    label: string;
+    value: string;
+};
+
+type SelectBoxProps = {
+    label?: string;
+    name: string;
+    value?: string;
+    placeholder?: string;
+    options: SelectOption[];
+    onChange?: (value: string) => void;
+    error?: string;
+    disabled?: boolean;
+    className?: string;
+};
+
+const SelectBox = ({
+                       label,
+                       name,
+                       value = "",
+                       placeholder = "انتخاب کنید...",
+                       options,
+                       onChange,
+                       error,
+                       disabled = false,
+                       className = "",
+                   }: SelectBoxProps) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    const selectedOption = options.find(
+        (option) => option.value === value
+    );
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+                containerRef.current &&
+                !containerRef.current.contains(event.target as Node)
+            ) {
+                setIsOpen(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
+    const handleSelect = (optionValue: string) => {
+        onChange?.(optionValue);
+        setIsOpen(false);
+    };
+
+    return (
+        <div
+            ref={containerRef}
+            className={`relative w-full min-w-0 ${className}`}
+        >
+            {label && (
+                <label
+                    htmlFor={name}
+                    className="mb-2 block text-sm font-medium"
+                >
+                    {label}
+                </label>
+            )}
+
+            <button
+                id={name}
+                type="button"
+                disabled={disabled}
+                aria-haspopup="listbox"
+                aria-expanded={isOpen}
+                onClick={() => setIsOpen((prev) => !prev)}
+                className={`flex h-12 w-full items-center justify-between gap-3 rounded-lg border px-3 text-sm transition-colors outline-none
+                    ${error
+                    ? "border-red-500"
+                    : "border-border-default focus:border-primary"
+                }
+                    bg-bg-surface text-foreground
+                    disabled:cursor-not-allowed disabled:opacity-50`}
+            >
+                <span className={!selectedOption ? "text-foreground/50" : ""}>
+                    {selectedOption?.label ?? placeholder}
+                </span>
+
+                <ChevronDown
+                    size={18}
+                    className={`shrink-0 transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                    }`}
+                />
+            </button>
+
+            {isOpen && (
+                <div
+                    role="listbox"
+                    className="absolute right-0 top-full z-50 mt-2 custom-scroll max-h-60 w-full overflow-y-auto rounded-lg border border-border-default bg-bg-surface p-1 shadow-normal"
+                >
+                    {options.map((option) => (
+                        <button
+                            key={option.value}
+                            type="button"
+                            role="option"
+                            aria-selected={value === option.value}
+                            onClick={() => handleSelect(option.value)}
+                            className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-right text-sm transition-colors hover:bg-border-subtle"
+                        >
+                            {option.label}
+
+                            {value === option.value && (
+                                <Check size={16} className="text-primary" />
+                            )}
+                        </button>
+                    ))}
+                </div>
+            )}
+
+            {error && (
+                <p className="mt-1.5 text-xs text-red-500">
+                    {error}
+                </p>
+            )}
+        </div>
+    );
+};
+
+export default SelectBox;

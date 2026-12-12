@@ -1,6 +1,5 @@
-import { Suspense } from "react";
-import DashboardGuardAdmin from "@/components/layouts/dashboard/components/DashboardGuardAdmin";
-import DashboardSkeleton from "@/components/layouts/dashboard/components/DashboardSkeleton";
+import MobileBottomNavigationWrapper
+    from "@/components/layouts/main/Footer/MobileBottomNavigation/MobileBottomNavigationWrapper";
 
 export const instant = false;
 
@@ -8,6 +7,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <section className="mx-auto flex max-w-[1440px] lg:items-start lg:gap-x-8 lg:p-9">
             {children}
+            <MobileBottomNavigationWrapper/>
         </section>
     );
 }

@@ -20,6 +20,9 @@ const DashboardSidebar = async ({
     navigation,
     basePath,
 }: DashboardSidebarProps) => {
+
+
+
     return (
         <aside className="text-foreground bg-bg-surface select-none md:border border-border-strong shadow-normal fixed top-0 -right-65 bottom-0 z-50 w-65 shrink-0 overflow-y-auto px-7 py-5 transition-all duration-300 sm:-right-70 sm:w-70 md:static md:w-66 lg:sticky lg:top-5 lg:h-max lg:w-70 lg:rounded-2xl">
             <div className="">

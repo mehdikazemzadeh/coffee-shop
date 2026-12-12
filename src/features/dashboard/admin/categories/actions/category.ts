@@ -1,0 +1,89 @@
+"use server";
+
+import { CategoryFormValues, categorySchema } from "@/features/dashboard/admin/categories/schemas/category.schema";
+import { connectToDb } from "@/lib/db/db";
+import { requireAdmin } from "@/lib/auth/auth-guard";
+import Category from "@/models/Category";
+import { revalidatePath } from "next/cache";
+
+type CategoryState = {
+    success: boolean;
+    message: string;
+    errors?: Partial<Record<keyof CategoryFormValues, string[]>>;
+    values?: Partial<CategoryFormValues>;
+};
+
+
+export const createCategory = async (state: CategoryState, formData: FormData,): Promise<CategoryState> => {
+
+    await requireAdmin()
+
+    const rawData = {
+        title: formData.get("title"),
+        slug: formData.get("slug"),
+        parent: formData.get("parent") || null,
+        sortOrder: Number(formData.get("sortOrder") || 0),
+        description: formData.get("description") || "",
+        isActive: formData.get("isActive") === "true",
+    };
+
+    const validatedFields = categorySchema.safeParse(rawData);
+
+    if (!validatedFields.success) {
+        return {
+            success: false,
+            message: "لطفاً خطاهای فرم را برطرف کنید.",
+            errors: validatedFields.error.flatten().fieldErrors,
+            values: rawData as Partial<CategoryFormValues>,
+        };
+    }
+
+    const {
+        title,
+        slug,
+        parent,
+        sortOrder,
+        description,
+        isActive,
+    } = validatedFields.data;
+
+
+    try {
+        await connectToDb()
+
+        const existingCategory = await Category.findOne({slug})
+
+        if (existingCategory) {
+            return {
+                success: false,
+                message: "لینک دسته‌بندی تکراری می‌باشد.",
+                errors: {
+                    slug: ["این اسلاگ قبلاً استفاده شده است."],
+                },
+                values: rawData as Partial<CategoryFormValues>,
+            };
+        }
+
+        await Category.create({
+            title, slug, parent: parent || null, sortOrder, description, isActive
+        })
+
+        revalidatePath("/admin/categories")
+
+        return {
+            success: true,
+            message: "دسته‌بندی با موفقیت ایجاد شد.",
+            errors: {},
+            values: {},
+        };
+
+    } catch (err) {
+        console.error("Create Category Error:", err);
+
+        return {
+            success: false,
+            message: "خطایی هنگام ایجاد دسته‌بندی رخ داد.",
+        };
+    }
+
+};

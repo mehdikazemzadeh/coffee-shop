@@ -47,9 +47,6 @@ const Page = () => {
                             </TableCell>
                         </TableRow>
 
-
-
-
                     </TableBody>
 
 

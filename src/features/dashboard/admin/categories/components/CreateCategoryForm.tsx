@@ -1,9 +1,70 @@
+"use client"
+
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
+import SelectBox from "@/components/ui/SelectBox";
+import { useActionState, useEffect, useRef, useState } from "react";
+import { createCategory } from "@/features/dashboard/admin/categories/actions/category";
+import { toast } from "sonner";
+
+
+const initialState = {
+    success: false,
+    errors: {},
+    message: "",
+    values: {
+        title: "",
+        slug: "",
+        parent: "",
+        sortOrder: 0,
+        description: "",
+        isActive: false,
+    },
+};
 
 const CreateCategoryForm = () => {
+
+    const [state, formAction, isPending] = useActionState(createCategory, initialState);
+
+    const [values, setValues] = useState(initialState.values);
+    const handledStateRef = useRef(state);
+    useEffect(() => {
+        if (!state.values) return;
+
+        setValues({
+            title: state.values.title ?? "",
+            slug: state.values.slug ?? "",
+            parent: state.values.parent ?? "",
+            sortOrder: state.values.sortOrder ?? 0,
+            description: state.values.description ?? "",
+            isActive: state.values.isActive ?? true,
+        });
+    }, [state.values]);
+
+
+
+    useEffect(() => {
+        if (handledStateRef.current === state) return;
+
+        handledStateRef.current = state;
+
+        if (!state.message) return;
+
+        if (state.success) {
+            toast.success(state.message);
+        } else {
+            toast.error(state.message);
+        }
+    }, [state]);
+    const handleChange = (name: keyof typeof values, value: string | number | boolean) => {
+        setValues((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+
     return (
-        <form className="w-full rounded-xl">
+        <form action={formAction} className="w-full rounded-xl">
 
             <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 md:gap-y-6">
 
@@ -13,9 +74,9 @@ const CreateCategoryForm = () => {
                     <Input
                         label="نام دسته‌بندی"
                         name="title"
-                        // onChange={(value) => handleChange("title", value)}
-                        // value={values?.title ?? ""}
-                        // error={state.errors?.title?.[0]}
+                        onChange={(value) => handleChange("title", value)}
+                        value={values?.title ?? ""}
+                        error={state.errors?.title?.[0]}
                         placeHolder="مثال: قهوه دمی"
                     />
 
@@ -23,26 +84,33 @@ const CreateCategoryForm = () => {
                         label="اسلاگ"
                         name="slug"
 
-                        // onChange={(value) => handleChange("slug", value)
-                        // value={values?.slug ?? ""}
-                        // error={state.errors?.slug?.[0]}
+                        onChange={(value) => handleChange("slug", value)}
+                        value={values?.slug ?? ""}
+                        error={state.errors?.slug?.[0]}
                         placeHolder="مثال: brewed-coffee"
                     />
 
-                    <Input
+                    <SelectBox
                         label="دسته‌بندی والد"
-                        name="parentCategory"
-                        // onChange={(value) => handleChange("parentCategory", value)}
-                        // value={values?.parentCategory ?? ""}
-                        placeHolder="انتخاب دسته‌بندی والد"
+                        name="parent"
+                        placeholder="انتخاب دسته‌بندی"
+                        value={values.parent}
+                        onChange={(value) => handleChange("parent", value)}
+                        options={[
+
+
+                            { label: "قهوه", value: "coffee" },
+                            { label: "تجهیزات قهوه", value: "equipment" },
+                            { label: "لوازم جانبی", value: "accessories" },
+                        ]}
                     />
 
                     <Input
                         label="ترتیب نمایش"
                         name="sortOrder"
-                        // onChange={(value) => handleChange("sortOrder", value)}
-                        // value={values?.sortOrder ?? "0"}
-                        // error={state.errors?.sortOrder?.[0]}
+                        onChange={(value) => handleChange("sortOrder", value)}
+                        value={String(values?.sortOrder ?? "0")}
+                        error={state.errors?.sortOrder?.[0]}
                         placeHolder="مثال: 1"
                     />
 
@@ -53,9 +121,9 @@ const CreateCategoryForm = () => {
                     name="description"
                     textarea
                     className="max-h-22"
-                    // onChange={(value) => handleChange("description", value)}
-                    // value={values?.description ?? ""}
-                    // error={state.errors?.description?.[0]}
+                    onChange={(value) => handleChange("description", value)}
+                    value={values?.description ?? ""}
+                    error={state.errors?.description?.[0]}
                     placeHolder="توضیحات دسته‌بندی را وارد کنید..."
                 />
 
@@ -63,8 +131,8 @@ const CreateCategoryForm = () => {
                     <input
                         type="checkbox"
                         name="isActive"
-                        // checked={values?.isActive ?? true}
-                        // onChange={(e) => handleChange("isActive", e.target.checked)}
+                        checked={values?.isActive ?? true}
+                        onChange={(e) => handleChange("isActive", e.target.checked)}
                         className="size-4 accent-primary"
                     />
                     <span className="text-sm">فعال بودن دسته‌بندی</span>
