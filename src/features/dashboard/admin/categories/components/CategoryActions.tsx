@@ -5,12 +5,11 @@ import { PencilIcon, TrashIcon } from "lucide-react";
 import UpdateCategoryForm, {
     UpdateCategoryFormProps,
 } from "@/features/dashboard/admin/categories/components/UpdateCategoryForm";
-import Category from "@/models/Category";
-import { ReactNode } from "react";
+import DeleteCategoryForm from "@/features/dashboard/admin/categories/components/DeleteCategoryForm";
 
+type CategoryActionsProps = Pick<UpdateCategoryFormProps, "category">;
 
-
-const CategoryActions = ({ category }: UpdateCategoryFormProps) => {
+const CategoryActions = ({ category }: CategoryActionsProps) => {
     return (
         <div className="flex items-center gap-x-2">
             <DashboardHeaderAction
@@ -18,8 +17,16 @@ const CategoryActions = ({ category }: UpdateCategoryFormProps) => {
                 buttonClassName=" bg-primary text-white hover:bg-primary/85 text-white "
                 buttonTitle="ویرایش"
                 dialogTitle="ویرایش دسته‌بندی"
+
             >
-                <UpdateCategoryForm category={category} />
+
+                {({ closeDialog }) => (
+                    <UpdateCategoryForm
+                        category={category}
+                        closeDialog={closeDialog}
+                    />
+                )}
+
             </DashboardHeaderAction>
 
             <DashboardHeaderAction
@@ -28,7 +35,13 @@ const CategoryActions = ({ category }: UpdateCategoryFormProps) => {
                 buttonTitle="حذف"
                 dialogTitle="حذف دسته‌بندی"
             >
-                <span></span>
+
+                {({ closeDialog }) => (
+                    <DeleteCategoryForm
+                        category={category}
+                        closeDialog={closeDialog}
+                    />
+                )}
             </DashboardHeaderAction>
         </div>
     );

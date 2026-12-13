@@ -3,10 +3,16 @@
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import SelectBox from "@/components/ui/SelectBox";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { createCategory } from "@/features/dashboard/admin/categories/actions/category";
 import { toast } from "sonner";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
+
+
+type CreateCategoryFormProps = {
+    closeDialog: () => void;
+};
+
 
 const initialState = {
     success: false,
@@ -22,14 +28,13 @@ const initialState = {
     },
 };
 
-const CreateCategoryForm = () => {
+const CreateCategoryForm = ({closeDialog}: CreateCategoryFormProps) => {
     const [state, formAction, isPending] = useActionState(
         createCategory,
         initialState,
     );
 
     const [values, setValues] = useState(initialState.values);
-    const handledStateRef = useRef(state);
     useEffect(() => {
         if (!state.values) return;
 
@@ -44,18 +49,15 @@ const CreateCategoryForm = () => {
     }, [state.values]);
 
     useEffect(() => {
-        if (handledStateRef.current === state) return;
-
-        handledStateRef.current = state;
-
         if (!state.message) return;
 
         if (state.success) {
             toast.success(state.message);
+            closeDialog();
         } else {
             toast.error(state.message);
         }
-    }, [state]);
+    }, [state.success, state.message, closeDialog]);
     const handleChange = (
         name: keyof typeof values,
         value: string | number | boolean,

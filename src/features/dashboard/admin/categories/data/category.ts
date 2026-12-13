@@ -14,7 +14,6 @@ const formatCategories = (categories: any[]) => {
     }));
 };
 
-
 export const getCategories = async () => {
 
     await connectToDb();

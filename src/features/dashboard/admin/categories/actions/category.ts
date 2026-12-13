@@ -8,13 +8,8 @@ import { connectToDb } from "@/lib/db/db";
 import { requireAdmin } from "@/lib/auth/auth-guard";
 import Category from "@/models/Category";
 import { revalidatePath } from "next/cache";
+import { CategoryState } from "@/features/dashboard/admin/categories/types/category.type";
 
-export type CategoryState = {
-    success: boolean;
-    message: string;
-    errors?: Partial<Record<keyof CategoryFormValues, string[]>>;
-    values?: Partial<CategoryFormValues> | null;
-};
 
 export const createCategory = async (
     state: CategoryState,
@@ -159,3 +154,60 @@ export const updateCategory = async (state: CategoryState, formData: FormData): 
 
 
 };
+
+export const deleteCategory = async (state: CategoryState, formData: FormData): Promise<CategoryState> => {
+    await requireAdmin();
+
+    const id = formData?.get("id");
+
+    console.log("RECEIVED ID:", id, "CATEGORY PROP ID:", formData);
+
+
+
+    if (typeof id !== "string" || !id) {
+        return {
+            success: false,
+            message: "شناسه دسته‌بندی معتبر نیست.",
+        };
+    }
+
+
+    try {
+
+        await connectToDb();
+
+        const category  = await Category.findById(id)
+
+        if (!category) {
+            return {
+                success: false,
+                message: "دسته‌بندی موردنظر پیدا نشد.",
+            };
+        }
+
+
+        await Category.deleteOne({_id: id})
+
+        revalidatePath("/admin/categories");
+
+        return {
+            success: true,
+            message: "دسته‌بندی با موفقیت حذف شد.",
+            errors: {},
+            values: null,
+        };
+
+
+    } catch (err) {
+        console.error("Delete Category Error:", err);
+
+
+        return {
+            success: false,
+            message: "خطایی هنگام حذف دسته‌بندی رخ داد.",
+            errors: {},
+            values: null,
+        };
+    }
+
+}

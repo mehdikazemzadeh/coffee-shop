@@ -4,9 +4,10 @@ import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import SelectBox from "@/components/ui/SelectBox";
 import { useActionState, useEffect, useState } from "react";
-import { CategoryState, updateCategory } from "@/features/dashboard/admin/categories/actions/category";
+import {  updateCategory } from "@/features/dashboard/admin/categories/actions/category";
 import { toast } from "sonner";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
+import { CategoryState } from "@/features/dashboard/admin/categories/types/category.type";
 
 
 
@@ -28,9 +29,10 @@ export type UpdateCategoryFormProps = {
         description: string;
         isActive: boolean;
     };
+    closeDialog: () => void;
 }
 
-    const UpdateCategoryForm = ({ category }: UpdateCategoryFormProps) => {
+    const UpdateCategoryForm = ({ category, closeDialog }: UpdateCategoryFormProps) => {
         const [state, formAction, isPending] = useActionState<CategoryState, FormData>(updateCategory, initialState);
 
         const [values, setValues] = useState({
@@ -61,10 +63,11 @@ export type UpdateCategoryFormProps = {
 
             if (state.success) {
                 toast.success(state.message);
+                closeDialog()
             } else {
                 toast.error(state.message);
             }
-        }, [state]);
+        }, [state.success, state.message, closeDialog]);
 
         const handleChange = (
             name: keyof typeof values,
