@@ -4,13 +4,17 @@ import { SearchIcon } from "lucide-react";
 import { Suspense } from "react";
 import CategoryTableSkeleton from "@/features/dashboard/admin/categories/components/CategoryTableSkeleton";
 import CategoryTable from "@/features/dashboard/admin/categories/components/CategoryTable";
-import CreateCategoryAction from "@/features/dashboard/admin/categories/components/CreateCategoryAction";
+import CategoryActionWrapper from "@/features/dashboard/admin/categories/components/CategoryActionWrapper";
 
 const Page = () => {
     return (
         <div className="space-y-8">
 
-            <CreateCategoryAction />
+
+            <Suspense fallback={null}>
+                <CategoryActionWrapper />
+            </Suspense>
+
 
             <Input
                 className="h-13!"

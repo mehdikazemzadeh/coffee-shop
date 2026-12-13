@@ -8,11 +8,13 @@ import { createCategory } from "@/features/dashboard/admin/categories/actions/ca
 import { toast } from "sonner";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
 
-
 type CreateCategoryFormProps = {
     closeDialog: () => void;
+    parentCategories: {
+        label: string;
+        value: string;
+    }[];
 };
-
 
 const initialState = {
     success: false,
@@ -28,12 +30,12 @@ const initialState = {
     },
 };
 
-const CreateCategoryForm = ({closeDialog}: CreateCategoryFormProps) => {
+
+const CreateCategoryForm = ({closeDialog, parentCategories}: CreateCategoryFormProps) => {
     const [state, formAction, isPending] = useActionState(
         createCategory,
         initialState,
     );
-
     const [values, setValues] = useState(initialState.values);
     useEffect(() => {
         if (!state.values) return;
@@ -62,11 +64,16 @@ const CreateCategoryForm = ({closeDialog}: CreateCategoryFormProps) => {
         name: keyof typeof values,
         value: string | number | boolean,
     ) => {
+        console.log("Changed:", name, value);
+
         setValues((prev) => ({
             ...prev,
             [name]: value,
         }));
+
+
     };
+
 
     return (
         <form action={formAction} className="w-full rounded-xl">
@@ -98,10 +105,16 @@ const CreateCategoryForm = ({closeDialog}: CreateCategoryFormProps) => {
                         value={values.parent}
                         onChange={(value) => handleChange("parent", value)}
                         options={[
-                            { label: "قهوه", value: "coffee" },
-                            { label: "تجهیزات قهوه", value: "equipment" },
-                            { label: "لوازم جانبی", value: "accessories" },
+                            { label: "بدون دسته‌بندی والد", value: "" },
+                            ...parentCategories,
                         ]}
+                        emptyText="دسته‌بندی‌ای وجود ندارد."
+                    />
+
+                    <input
+                        type="hidden"
+                        name="parent"
+                        value={values.parent}
                     />
 
                     <Input

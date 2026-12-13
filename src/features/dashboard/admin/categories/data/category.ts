@@ -33,3 +33,16 @@ export const getActiveCategories = async () => {
     return formatCategories(categories);
 
 };
+
+export const getParentCategories = async () => {
+    await connectToDb();
+
+    const categories = await Category.find({ parent: null })
+        .select("_id title")
+        .lean();
+
+    return categories.map((category) => ({
+        label: category.title,
+        value: category._id.toString(),
+    }));
+};

@@ -16,7 +16,7 @@ export const createCategory = async (
     formData: FormData,
 ): Promise<CategoryState> => {
     await requireAdmin();
-
+    console.log("Parent from FormData:", formData.get("parent"));
     const rawData = {
         title: formData.get("title"),
         slug: formData.get("slug"),

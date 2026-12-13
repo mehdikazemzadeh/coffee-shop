@@ -3,7 +3,17 @@
 import DashboardHeaderAction from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderAction";
 import CreateCategoryForm from "@/features/dashboard/admin/categories/components/CreateCategoryForm";
 
-const CreateCategoryAction = () => {
+type CreateCategoryActionProps = {
+    parentCategories: {
+        label: string;
+        value: string;
+    }[];
+};
+const CreateCategoryAction = ({parentCategories}: CreateCategoryActionProps) => {
+
+    console.log("CreateCategoryAction:", parentCategories);
+
+
     return (
         <DashboardHeaderAction
             showHeaderSection
@@ -15,6 +25,7 @@ const CreateCategoryAction = () => {
             {({ closeDialog }) => (
                 <CreateCategoryForm
                     closeDialog={closeDialog}
+                    parentCategories={parentCategories}
                 />
             )}
         </DashboardHeaderAction>

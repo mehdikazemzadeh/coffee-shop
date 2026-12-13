@@ -18,6 +18,7 @@ type SelectBoxProps = {
     error?: string;
     disabled?: boolean;
     className?: string;
+    emptyText?: string;
 };
 
 const SelectBox = ({
@@ -25,11 +26,12 @@ const SelectBox = ({
     name,
     value = "",
     placeholder = "انتخاب کنید...",
-    options,
+    options = [],
     onChange,
     error,
     disabled = false,
     className = "",
+    emptyText = "",
 }: SelectBoxProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -102,22 +104,28 @@ const SelectBox = ({
                     role="listbox"
                     className="custom-scroll border-border-default bg-bg-surface shadow-normal absolute top-full right-0 z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-lg border p-1"
                 >
-                    {options.map((option) => (
-                        <button
-                            key={option.value}
-                            type="button"
-                            role="option"
-                            aria-selected={value === option.value}
-                            onClick={() => handleSelect(option.value)}
-                            className="hover:bg-border-subtle flex w-full items-center justify-between rounded-md px-3 py-2.5 text-right text-sm transition-colors"
-                        >
-                            {option.label}
+                    {options.length > 0 ? (
+                        options.map((option) => (
+                            <button
+                                key={option.value}
+                                type="button"
+                                role="option"
+                                aria-selected={value === option.value}
+                                onClick={() => handleSelect(option.value)}
+                                className="hover:bg-border-subtle flex w-full items-center justify-between rounded-md px-3 py-2.5 text-right text-sm transition-colors"
+                            >
+                                {option.label}
 
-                            {value === option.value && (
-                                <Check size={16} className="text-primary" />
-                            )}
-                        </button>
-                    ))}
+                                {value === option.value && (
+                                    <Check size={16} className="text-primary" />
+                                )}
+                            </button>
+                        ))
+                    ) : (
+                        <p className="px-3 py-4 text-center text-xs text-muted-foreground">
+                            {emptyText}
+                        </p>
+                    )}
                 </div>
             )}
 
