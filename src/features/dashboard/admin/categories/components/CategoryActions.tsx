@@ -7,9 +7,14 @@ import UpdateCategoryForm, {
 } from "@/features/dashboard/admin/categories/components/UpdateCategoryForm";
 import DeleteCategoryForm from "@/features/dashboard/admin/categories/components/DeleteCategoryForm";
 
-type CategoryActionsProps = Pick<UpdateCategoryFormProps, "category">;
+type CategoryActionsProps = {
+    parentCategories: {
+        label: string;
+        value: string;
+    }[];
+} & Pick<UpdateCategoryFormProps, "category">;
 
-const CategoryActions = ({ category }: CategoryActionsProps) => {
+const CategoryActions = ({ category, parentCategories }: CategoryActionsProps) => {
     return (
         <div className="flex items-center gap-x-2">
             <DashboardHeaderAction
@@ -22,6 +27,7 @@ const CategoryActions = ({ category }: CategoryActionsProps) => {
 
                 {({ closeDialog }) => (
                     <UpdateCategoryForm
+                        parentCategories={parentCategories}
                         category={category}
                         closeDialog={closeDialog}
                     />

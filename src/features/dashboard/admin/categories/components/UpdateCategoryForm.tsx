@@ -29,10 +29,14 @@ export type UpdateCategoryFormProps = {
         description: string;
         isActive: boolean;
     };
+    parentCategories: {
+        label: string;
+        value: string;
+    }[];
     closeDialog: () => void;
 }
 
-    const UpdateCategoryForm = ({ category, closeDialog }: UpdateCategoryFormProps) => {
+    const UpdateCategoryForm = ({ category,parentCategories, closeDialog }: UpdateCategoryFormProps) => {
         const [state, formAction, isPending] = useActionState<CategoryState, FormData>(updateCategory, initialState);
 
         const [values, setValues] = useState({
@@ -111,11 +115,20 @@ export type UpdateCategoryFormProps = {
                         value={values.parent}
                         onChange={(value) => handleChange("parent", value)}
                         options={[
-                            { label: "قهوه", value: "coffee" },
-                            { label: "تجهیزات قهوه", value: "equipment" },
-                            { label: "لوازم جانبی", value: "accessories" },
+                            { label: "بدون دسته‌بندی والد", value: "" },
+                            ...parentCategories.filter(
+                                (item) => item.value !== category.id
+                            ),
                         ]}
+                        emptyText="دسته‌بندی‌ای وجود ندارد."
                     />
+
+                    <input
+                        type="hidden"
+                        name="parent"
+                        value={values.parent}
+                    />
+
 
                     <Input
                         label="ترتیب نمایش"

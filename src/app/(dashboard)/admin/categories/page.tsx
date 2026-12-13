@@ -4,7 +4,7 @@ import { SearchIcon } from "lucide-react";
 import { Suspense } from "react";
 import CategoryTableSkeleton from "@/features/dashboard/admin/categories/components/CategoryTableSkeleton";
 import CategoryTable from "@/features/dashboard/admin/categories/components/CategoryTable";
-import CategoryActionWrapper from "@/features/dashboard/admin/categories/components/CategoryActionWrapper";
+import CreateCategoryActionWrapper from "@/features/dashboard/admin/categories/components/CreateCategoryActionWrapper";
 
 const Page = () => {
     return (
@@ -12,7 +12,7 @@ const Page = () => {
 
 
             <Suspense fallback={null}>
-                <CategoryActionWrapper />
+                <CreateCategoryActionWrapper />
             </Suspense>
 
 
