@@ -4,11 +4,13 @@ import Dropdown from "@/features/cart/components/CartDropdown";
 
 type CratButtonProps = {
     size?: number;
+    className?: string;
+    isDropdownOpen?: boolean;
 };
 
-const CartButton = ({ size }: CratButtonProps) => {
+const CartButton = ({ size , className = "", isDropdownOpen = true}: CratButtonProps) => {
     return (
-        <div className="group relative hidden md:flex">
+        <div className={`group relative hidden md:flex ${className}`}>
             <Link href="/cart">
                 <ShoppingCart
                     className="cursor-pointer"
@@ -18,7 +20,13 @@ const CartButton = ({ size }: CratButtonProps) => {
 
             {/*<span className="border-bg-page bg-primary absolute -top-0.5 -right-1.5 size-2 rounded-full"></span>*/}
 
-            <Dropdown />
+            {
+                isDropdownOpen && (
+                    <Dropdown />
+
+                )
+            }
+
         </div>
     );
 };

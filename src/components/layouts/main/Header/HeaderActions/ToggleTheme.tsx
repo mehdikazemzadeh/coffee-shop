@@ -6,9 +6,10 @@ import { useEffect, useState } from "react";
 
 type ToggleThemeProps = {
     size?: number;
+    className?: string;
 };
 
-const ToggleTheme = ({ size }: ToggleThemeProps) => {
+const ToggleTheme = ({ size, className ="" }: ToggleThemeProps) => {
     const [mounted, setMounted] = useState(false);
     const { resolvedTheme, setTheme } = useTheme();
 
@@ -23,7 +24,7 @@ const ToggleTheme = ({ size }: ToggleThemeProps) => {
             type="button"
             onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label="تغییر تم"
-            className="hidden cursor-pointer outline-none md:block"
+            className={`hidden cursor-pointer outline-none md:block ${className}`}
         >
             {!mounted ? (
                 <span className="block h-7 w-7" />

@@ -17,7 +17,6 @@ export type CategoryState = {
     values?: Partial<CategoryFormValues> | null;
 };
 
-
 export type UpdateCategoryFormProps = {
     category: Category;
     closeDialog: () => void;

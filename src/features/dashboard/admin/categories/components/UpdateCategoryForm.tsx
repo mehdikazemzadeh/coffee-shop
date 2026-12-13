@@ -4,12 +4,10 @@ import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import SelectBox from "@/components/ui/SelectBox";
 import { useActionState, useEffect, useState } from "react";
-import {  updateCategory } from "@/features/dashboard/admin/categories/actions/category";
+import { updateCategory } from "@/features/dashboard/admin/categories/actions/category";
 import { toast } from "sonner";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
 import { CategoryState } from "@/features/dashboard/admin/categories/types/category.type";
-
-
 
 const initialState: CategoryState = {
     success: false,
@@ -17,7 +15,6 @@ const initialState: CategoryState = {
     message: "",
     values: null,
 };
-
 
 export type UpdateCategoryFormProps = {
     category: {
@@ -34,54 +31,60 @@ export type UpdateCategoryFormProps = {
         value: string;
     }[];
     closeDialog: () => void;
-}
+};
 
-    const UpdateCategoryForm = ({ category,parentCategories, closeDialog }: UpdateCategoryFormProps) => {
-        const [state, formAction, isPending] = useActionState<CategoryState, FormData>(updateCategory, initialState);
+const UpdateCategoryForm = ({
+    category,
+    parentCategories,
+    closeDialog,
+}: UpdateCategoryFormProps) => {
+    const [state, formAction, isPending] = useActionState<
+        CategoryState,
+        FormData
+    >(updateCategory, initialState);
 
-        const [values, setValues] = useState({
-            title: category.title ?? "",
-            slug: category.slug ?? "",
-            parent: category.parent ?? "",
-            sortOrder: category.sortOrder ?? 0,
-            description: category.description ?? "",
-            isActive: category.isActive ?? true,
+    const [values, setValues] = useState({
+        title: category.title ?? "",
+        slug: category.slug ?? "",
+        parent: category.parent ?? "",
+        sortOrder: category.sortOrder ?? 0,
+        description: category.description ?? "",
+        isActive: category.isActive ?? true,
+    });
+
+    useEffect(() => {
+        if (!state.values) return;
+
+        setValues({
+            title: state.values.title ?? "",
+            slug: state.values.slug ?? "",
+            parent: state.values.parent ?? "",
+            sortOrder: state.values.sortOrder ?? 0,
+            description: state.values.description ?? "",
+            isActive: state.values.isActive ?? true,
         });
+    }, [state.values]);
 
+    useEffect(() => {
+        if (!state.message) return;
 
-        useEffect(() => {
-            if (!state.values) return;
+        if (state.success) {
+            toast.success(state.message);
+            closeDialog();
+        } else {
+            toast.error(state.message);
+        }
+    }, [state.success, state.message, closeDialog]);
 
-            setValues({
-                title: state.values.title ?? "",
-                slug: state.values.slug ?? "",
-                parent: state.values.parent ?? "",
-                sortOrder: state.values.sortOrder ?? 0,
-                description: state.values.description ?? "",
-                isActive: state.values.isActive ?? true,
-            });
-        }, [state.values]);
-
-        useEffect(() => {
-            if (!state.message) return;
-
-            if (state.success) {
-                toast.success(state.message);
-                closeDialog()
-            } else {
-                toast.error(state.message);
-            }
-        }, [state.success, state.message, closeDialog]);
-
-        const handleChange = (
-            name: keyof typeof values,
-            value: string | number | boolean,
-        ) => {
-            setValues((prev) => ({
-                ...prev,
-                [name]: value,
-            }));
-        };
+    const handleChange = (
+        name: keyof typeof values,
+        value: string | number | boolean,
+    ) => {
+        setValues((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
 
     return (
         <form action={formAction} className="w-full rounded-xl">
@@ -117,18 +120,13 @@ export type UpdateCategoryFormProps = {
                         options={[
                             { label: "بدون دسته‌بندی والد", value: "" },
                             ...parentCategories.filter(
-                                (item) => item.value !== category.id
+                                (item) => item.value !== category.id,
                             ),
                         ]}
                         emptyText="دسته‌بندی‌ای وجود ندارد."
                     />
 
-                    <input
-                        type="hidden"
-                        name="parent"
-                        value={values.parent}
-                    />
-
+                    <input type="hidden" name="parent" value={values.parent} />
 
                     <Input
                         label="ترتیب نمایش"

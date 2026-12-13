@@ -1,6 +1,12 @@
-export type NavigationLinksType = {
-    id: number;
-    label: string;
-    href: string;
-    type?: "mega-menu";
+export type MegaMenuSubCategory = {
+    id: string;
+    title: string;
+    slug: string;
+};
+
+export type MegaMenuCategory = {
+    id: string;
+    title: string;
+    slug: string;
+    subCategories: MegaMenuSubCategory[];
 };

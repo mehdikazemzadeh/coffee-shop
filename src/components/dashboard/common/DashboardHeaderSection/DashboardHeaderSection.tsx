@@ -48,7 +48,7 @@ const DashboardHeaderSection = ({
 
                 {desc && (
                     <span
-                        className={`font-display text-md font-light sm:text-lg md:text-xl lg:text-xl ${descClass ? descClass : ""}`}
+                        className={`font-display text-md hidden md:block font-light sm:text-lg md:text-xl lg:text-xl ${descClass ? descClass : ""}`}
                     >
                         {desc}
                     </span>

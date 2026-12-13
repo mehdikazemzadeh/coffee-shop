@@ -9,12 +9,9 @@ import CreateCategoryActionWrapper from "@/features/dashboard/admin/categories/c
 const Page = () => {
     return (
         <div className="space-y-8">
-
-
             <Suspense fallback={null}>
                 <CreateCategoryActionWrapper />
             </Suspense>
-
 
             <Input
                 className="h-13!"
@@ -25,9 +22,7 @@ const Page = () => {
 
             <div className="border-border-strong overflow-hidden rounded-xl border">
                 <Suspense fallback={<CategoryTableSkeleton />}>
-
                     <CategoryTable />
-
                 </Suspense>
             </div>
         </div>

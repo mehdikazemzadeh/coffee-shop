@@ -14,7 +14,10 @@ type CategoryActionsProps = {
     }[];
 } & Pick<UpdateCategoryFormProps, "category">;
 
-const CategoryActions = ({ category, parentCategories }: CategoryActionsProps) => {
+const CategoryActions = ({
+    category,
+    parentCategories,
+}: CategoryActionsProps) => {
     return (
         <div className="flex items-center gap-x-2">
             <DashboardHeaderAction
@@ -22,9 +25,7 @@ const CategoryActions = ({ category, parentCategories }: CategoryActionsProps) =
                 buttonClassName=" bg-primary text-white hover:bg-primary/85 text-white "
                 buttonTitle="ویرایش"
                 dialogTitle="ویرایش دسته‌بندی"
-
             >
-
                 {({ closeDialog }) => (
                     <UpdateCategoryForm
                         parentCategories={parentCategories}
@@ -32,7 +33,6 @@ const CategoryActions = ({ category, parentCategories }: CategoryActionsProps) =
                         closeDialog={closeDialog}
                     />
                 )}
-
             </DashboardHeaderAction>
 
             <DashboardHeaderAction
@@ -41,7 +41,6 @@ const CategoryActions = ({ category, parentCategories }: CategoryActionsProps) =
                 buttonTitle="حذف"
                 dialogTitle="حذف دسته‌بندی"
             >
-
                 {({ closeDialog }) => (
                     <DeleteCategoryForm
                         category={category}

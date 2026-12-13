@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import DashboardHeaderAction from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderAction";
 import CreateCategoryForm from "@/features/dashboard/admin/categories/components/CreateCategoryForm";
@@ -9,10 +9,9 @@ type CreateCategoryActionProps = {
         value: string;
     }[];
 };
-const CreateCategoryAction = ({parentCategories}: CreateCategoryActionProps) => {
-
-    console.log("CreateCategoryAction:", parentCategories);
-
+const CreateCategoryAction = ({
+    parentCategories,
+}: CreateCategoryActionProps) => {
 
     return (
         <DashboardHeaderAction

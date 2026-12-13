@@ -1,4 +1,4 @@
-import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader";
+import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader/DashboardHeader";
 import DashboardSidebar from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebar";
 import { accountNavigation } from "@/components/layouts/dashboard/navigation";
 import { Suspense } from "react";

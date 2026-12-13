@@ -1,7 +1,10 @@
 "use client";
 
 import Button from "@/components/ui/Button";
-import { Category, CategoryState } from "@/features/dashboard/admin/categories/types/category.type";
+import {
+    Category,
+    CategoryState,
+} from "@/features/dashboard/admin/categories/types/category.type";
 import { useActionState, useEffect } from "react";
 import { deleteCategory } from "@/features/dashboard/admin/categories/actions/category";
 import { toast } from "sonner";
@@ -19,17 +22,14 @@ const initialState: CategoryState = {
     values: null,
 };
 
-
-const DeleteCategoryForm = ({
-                                closeDialog,
-                                category,
-                            }: DeleteFormProps) => {
-
-    const [state, formAction, isPending] = useActionState(deleteCategory, initialState);
+const DeleteCategoryForm = ({ closeDialog, category }: DeleteFormProps) => {
+    const [state, formAction, isPending] = useActionState(
+        deleteCategory,
+        initialState,
+    );
 
     useEffect(() => {
         if (!state.message) return;
-        console.log("STATE:", state)
 
         if (state.success) {
             toast.success(state.message);
@@ -45,13 +45,13 @@ const DeleteCategoryForm = ({
                     آیا از حذف این دسته‌بندی مطمئن هستید؟
                 </h3>
 
-                <p className="text-sm leading-7 text-muted-foreground text-wrap">
+                <p className="text-muted-foreground text-sm leading-7 text-wrap">
                     دسته‌بندی{" "}
-                    <span className="font-semibold text-foreground">
+                    <span className="text-foreground font-semibold">
                         «{category.title}»
                     </span>{" "}
-                    حذف خواهد شد. این عملیات ممکن است روی محصولات و
-                    زیر‌دسته‌های مرتبط تأثیر بگذارد.
+                    حذف خواهد شد. این عملیات ممکن است روی محصولات و زیر‌دسته‌های
+                    مرتبط تأثیر بگذارد.
                 </p>
             </div>
 
@@ -67,15 +67,13 @@ const DeleteCategoryForm = ({
                 </Button>
 
                 <form action={formAction}>
-
                     <input type="hidden" name="id" value={category.id} />
                     <Button
                         type="submit"
                         fullWidth
                         className="bg-red-500 text-white hover:bg-red-600"
                     >
-                        {isPending ? <BouncingDots/> : "حذف دسته‌بندی"}
-
+                        {isPending ? <BouncingDots /> : "حذف دسته‌بندی"}
                     </Button>
                 </form>
             </div>

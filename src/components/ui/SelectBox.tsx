@@ -122,7 +122,7 @@ const SelectBox = ({
                             </button>
                         ))
                     ) : (
-                        <p className="px-3 py-4 text-center text-xs text-muted-foreground">
+                        <p className="text-muted-foreground px-3 py-4 text-center text-xs">
                             {emptyText}
                         </p>
                     )}

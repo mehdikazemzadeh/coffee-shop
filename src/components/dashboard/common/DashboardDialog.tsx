@@ -4,21 +4,20 @@ import { ReactNode, useEffect } from "react";
 import { X } from "lucide-react";
 
 type DashboardDialogProps = {
-    children: (props: {
-        closeDialog: () => void;
-    }) => ReactNode; className?: string;
+    children: (props: { closeDialog: () => void }) => ReactNode;
+    className?: string;
     dialogTitle?: string;
     isOpen: boolean;
     closeDialog: () => void;
 };
 
 const DashboardDialog = ({
-                             children,
-                             className = "",
-                             isOpen,
-                             closeDialog,
-                             dialogTitle = "",
-                         }: DashboardDialogProps) => {
+    children,
+    className = "",
+    isOpen,
+    closeDialog,
+    dialogTitle = "",
+}: DashboardDialogProps) => {
     useEffect(() => {
         if (!isOpen) return;
 

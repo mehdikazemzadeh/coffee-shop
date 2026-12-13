@@ -10,13 +10,12 @@ import Category from "@/models/Category";
 import { revalidatePath } from "next/cache";
 import { CategoryState } from "@/features/dashboard/admin/categories/types/category.type";
 
-
 export const createCategory = async (
     state: CategoryState,
     formData: FormData,
 ): Promise<CategoryState> => {
     await requireAdmin();
-    console.log("Parent from FormData:", formData.get("parent"));
+
     const rawData = {
         title: formData.get("title"),
         slug: formData.get("slug"),
@@ -83,20 +82,20 @@ export const createCategory = async (
     }
 };
 
-
-export const updateCategory = async (state: CategoryState, formData: FormData): Promise<CategoryState> => {
-
-
+export const updateCategory = async (
+    state: CategoryState,
+    formData: FormData,
+): Promise<CategoryState> => {
     await requireAdmin();
 
     const id = formData.get("id");
 
-        if (typeof id !== "string" || !id) {
-            return {
-                success: false,
-                message: "شناسه دسته‌بندی معتبر نیست.",
-            };
-        }
+    if (typeof id !== "string" || !id) {
+        return {
+            success: false,
+            message: "شناسه دسته‌بندی معتبر نیست.",
+        };
+    }
 
     const rawData = {
         title: formData.get("title"),
@@ -118,16 +117,16 @@ export const updateCategory = async (state: CategoryState, formData: FormData): 
                 values: rawData as Partial<CategoryFormValues>,
             };
         }
-
     }
     try {
-
         await connectToDb();
 
-        const result = await Category.updateOne({ _id: id },
+        const result = await Category.updateOne(
+            { _id: id },
             {
                 $set: validatedFields.data,
-            });
+            },
+        );
 
         if (result.matchedCount === 0) {
             return {
@@ -136,32 +135,30 @@ export const updateCategory = async (state: CategoryState, formData: FormData): 
             };
         }
 
+        revalidatePath("/admin/categories");
+
         return {
             success: true,
             message: "دسته‌بندی با موفقیت ویرایش شد.",
             errors: {},
             values: null,
         };
-
     } catch (err) {
         console.error("Update Category Error:", err);
         return {
             success: false,
             message: "خطایی هنگام ویرایش دسته‌بندی رخ داد.",
         };
-
     }
-
-
 };
 
-export const deleteCategory = async (state: CategoryState, formData: FormData): Promise<CategoryState> => {
+export const deleteCategory = async (
+    state: CategoryState,
+    formData: FormData,
+): Promise<CategoryState> => {
     await requireAdmin();
 
     const id = formData?.get("id");
-
-    console.log("RECEIVED ID:", id, "CATEGORY PROP ID:", formData);
-
 
 
     if (typeof id !== "string" || !id) {
@@ -171,12 +168,10 @@ export const deleteCategory = async (state: CategoryState, formData: FormData): 
         };
     }
 
-
     try {
-
         await connectToDb();
 
-        const category  = await Category.findById(id)
+        const category = await Category.findById(id);
 
         if (!category) {
             return {
@@ -185,8 +180,7 @@ export const deleteCategory = async (state: CategoryState, formData: FormData): 
             };
         }
 
-
-        await Category.deleteOne({_id: id})
+        await Category.deleteOne({ _id: id });
 
         revalidatePath("/admin/categories");
 
@@ -196,11 +190,8 @@ export const deleteCategory = async (state: CategoryState, formData: FormData): 
             errors: {},
             values: null,
         };
-
-
     } catch (err) {
         console.error("Delete Category Error:", err);
-
 
         return {
             success: false,
@@ -209,5 +200,4 @@ export const deleteCategory = async (state: CategoryState, formData: FormData): 
             values: null,
         };
     }
-
-}
+};

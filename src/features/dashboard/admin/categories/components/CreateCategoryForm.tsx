@@ -30,8 +30,10 @@ const initialState = {
     },
 };
 
-
-const CreateCategoryForm = ({closeDialog, parentCategories}: CreateCategoryFormProps) => {
+const CreateCategoryForm = ({
+    closeDialog,
+    parentCategories,
+}: CreateCategoryFormProps) => {
     const [state, formAction, isPending] = useActionState(
         createCategory,
         initialState,
@@ -64,16 +66,12 @@ const CreateCategoryForm = ({closeDialog, parentCategories}: CreateCategoryFormP
         name: keyof typeof values,
         value: string | number | boolean,
     ) => {
-        console.log("Changed:", name, value);
 
         setValues((prev) => ({
             ...prev,
             [name]: value,
         }));
-
-
     };
-
 
     return (
         <form action={formAction} className="w-full rounded-xl">
@@ -111,11 +109,7 @@ const CreateCategoryForm = ({closeDialog, parentCategories}: CreateCategoryFormP
                         emptyText="دسته‌بندی‌ای وجود ندارد."
                     />
 
-                    <input
-                        type="hidden"
-                        name="parent"
-                        value={values.parent}
-                    />
+                    <input type="hidden" name="parent" value={values.parent} />
 
                     <Input
                         label="ترتیب نمایش"
@@ -154,7 +148,7 @@ const CreateCategoryForm = ({closeDialog, parentCategories}: CreateCategoryFormP
 
             <div className="mt-6">
                 <Button type="submit" size="lg" fullWidth>
-                    {isPending ? <BouncingDots/> : "ایجاد دسته بندی"}
+                    {isPending ? <BouncingDots /> : "ایجاد دسته بندی"}
                 </Button>
             </div>
         </form>

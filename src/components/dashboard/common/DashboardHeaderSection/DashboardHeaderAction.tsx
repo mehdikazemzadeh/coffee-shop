@@ -8,9 +8,7 @@ import { ReactNode, useState } from "react";
 import { LucideIcon } from "lucide-react";
 
 type DashboardHeaderActionProps = SectionTitleProps & {
-    children: (props: {
-        closeDialog: () => void;
-    }) => ReactNode;
+    children: (props: { closeDialog: () => void }) => ReactNode;
     dialogTitle?: string;
     showHeaderSection?: boolean;
     buttonClassName?: string;
@@ -18,16 +16,16 @@ type DashboardHeaderActionProps = SectionTitleProps & {
 };
 
 const DashboardHeaderAction = ({
-                                   title,
-                                   buttonTitle,
-                                   showHeaderSection = false,
-                                   desc,
-                                   children,
-                                   className,
-                                   dialogTitle,
-                                   buttonClassName,
-                                   buttonIcon,
-                               }: DashboardHeaderActionProps) => {
+    title,
+    buttonTitle,
+    showHeaderSection = false,
+    desc,
+    children,
+    className,
+    dialogTitle,
+    buttonClassName,
+    buttonIcon,
+}: DashboardHeaderActionProps) => {
     const [isOpen, setIsOpen] = useState(false);
 
     const openDialog = () => setIsOpen(true);
