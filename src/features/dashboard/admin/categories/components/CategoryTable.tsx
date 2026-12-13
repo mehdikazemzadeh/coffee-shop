@@ -34,7 +34,7 @@ const CategoryTable = async () => {
                             }
                         </TableCell>
                         <TableCell>
-                            <CategoryActions />
+                            <CategoryActions category={category}/>
                         </TableCell>
                     </TableRow>
                 ))

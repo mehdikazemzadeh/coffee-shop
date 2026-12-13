@@ -6,6 +6,7 @@ import SelectBox from "@/components/ui/SelectBox";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createCategory } from "@/features/dashboard/admin/categories/actions/category";
 import { toast } from "sonner";
+import BouncingDots from "@/components/ui/loading/BouncingDots";
 
 const initialState = {
     success: false,
@@ -138,7 +139,7 @@ const CreateCategoryForm = () => {
 
             <div className="mt-6">
                 <Button type="submit" size="lg" fullWidth>
-                    ایجاد دسته بندی
+                    {isPending ? <BouncingDots/> : "ایجاد دسته بندی"}
                 </Button>
             </div>
         </form>

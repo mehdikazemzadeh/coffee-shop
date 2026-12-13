@@ -9,11 +9,11 @@ import { requireAdmin } from "@/lib/auth/auth-guard";
 import Category from "@/models/Category";
 import { revalidatePath } from "next/cache";
 
-type CategoryState = {
+export type CategoryState = {
     success: boolean;
     message: string;
     errors?: Partial<Record<keyof CategoryFormValues, string[]>>;
-    values?: Partial<CategoryFormValues>;
+    values?: Partial<CategoryFormValues> | null;
 };
 
 export const createCategory = async (
@@ -86,4 +86,76 @@ export const createCategory = async (
             message: "خطایی هنگام ایجاد دسته‌بندی رخ داد.",
         };
     }
+};
+
+
+export const updateCategory = async (state: CategoryState, formData: FormData): Promise<CategoryState> => {
+
+
+    await requireAdmin();
+
+    const id = formData.get("id");
+
+        if (typeof id !== "string" || !id) {
+            return {
+                success: false,
+                message: "شناسه دسته‌بندی معتبر نیست.",
+            };
+        }
+
+    const rawData = {
+        title: formData.get("title"),
+        slug: formData.get("slug"),
+        parent: formData.get("parent") || null,
+        sortOrder: Number(formData.get("sortOrder") || 0),
+        description: formData.get("description") || "",
+        isActive: formData.get("isActive") === "on",
+    };
+
+    const validatedFields = categorySchema.safeParse(rawData);
+
+    if (!validatedFields.success) {
+        if (!validatedFields.success) {
+            return {
+                success: false,
+                message: "لطفاً خطاهای فرم را برطرف کنید.",
+                errors: validatedFields.error.flatten().fieldErrors,
+                values: rawData as Partial<CategoryFormValues>,
+            };
+        }
+
+    }
+    try {
+
+        await connectToDb();
+
+        const result = await Category.updateOne({ _id: id },
+            {
+                $set: validatedFields.data,
+            });
+
+        if (result.matchedCount === 0) {
+            return {
+                success: false,
+                message: "دسته‌بندی موردنظر پیدا نشد.",
+            };
+        }
+
+        return {
+            success: true,
+            message: "دسته‌بندی با موفقیت ویرایش شد.",
+            errors: {},
+            values: null,
+        };
+
+    } catch (err) {
+        console.error("Update Category Error:", err);
+        return {
+            success: false,
+            message: "خطایی هنگام ویرایش دسته‌بندی رخ داد.",
+        };
+
+    }
+
+
 };

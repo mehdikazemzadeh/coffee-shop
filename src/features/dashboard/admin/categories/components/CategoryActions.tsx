@@ -2,8 +2,15 @@
 
 import DashboardHeaderAction from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderAction";
 import { PencilIcon, TrashIcon } from "lucide-react";
+import UpdateCategoryForm, {
+    UpdateCategoryFormProps,
+} from "@/features/dashboard/admin/categories/components/UpdateCategoryForm";
+import Category from "@/models/Category";
+import { ReactNode } from "react";
 
-const CategoryActions = () => {
+
+
+const CategoryActions = ({ category }: UpdateCategoryFormProps) => {
     return (
         <div className="flex items-center gap-x-2">
             <DashboardHeaderAction
@@ -12,8 +19,9 @@ const CategoryActions = () => {
                 buttonTitle="ویرایش"
                 dialogTitle="ویرایش دسته‌بندی"
             >
-                <span></span>
+                <UpdateCategoryForm category={category} />
             </DashboardHeaderAction>
+
             <DashboardHeaderAction
                 buttonIcon={TrashIcon}
                 buttonClassName="bg-red-500 text-white hover:bg-red-500/85"
