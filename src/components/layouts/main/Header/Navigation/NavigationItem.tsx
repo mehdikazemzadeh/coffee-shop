@@ -9,7 +9,6 @@ const NavigationItem = ({ item }: { item: NavigationLinksType }) => {
             {item.type === "mega-menu" && (
                 <Suspense fallback={null}>
                     <MegaMenu />
-
                 </Suspense>
             )
             }

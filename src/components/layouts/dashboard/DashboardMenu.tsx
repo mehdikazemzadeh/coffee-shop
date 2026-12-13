@@ -1,22 +1,34 @@
 "use client";
 
 import { ReactNode, useState } from "react";
+import DashboardSidebar from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebar";
+import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader/DashboardHeader";
 
 type Props = {
     children: ReactNode;
+    sidebar: ReactNode;
 };
 
-const DashboardMenu = ({ children }: Props) => {
+const DashboardMenu = ({ children, sidebar }: Props) => {
     const [isOpen, setIsOpen] = useState(false);
 
-    const value = {
-        isOpen,
-        toggleMenu: () => setIsOpen((prev) => !prev),
-        closeMenu: () => setIsOpen(false),
-    };
+    const openMenu = () => setIsOpen(true);
+    const closeMenu = () => setIsOpen(false);
 
     return (
-        children
+        <>
+            <DashboardSidebar
+                isOpen={isOpen}
+                closeMenu={closeMenu}
+            >
+                {sidebar}
+            </DashboardSidebar>
+
+            <div className="w-full">
+                <DashboardHeader openMenu={openMenu} />
+                {children}
+            </div>
+        </>
     );
 };
 

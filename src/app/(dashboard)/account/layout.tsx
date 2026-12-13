@@ -1,26 +1,28 @@
-import DashboardHeader from "@/components/layouts/dashboard/DashboardHeader/DashboardHeader";
-import DashboardSidebar from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebar";
 import { accountNavigation } from "@/components/layouts/dashboard/navigation";
 import { Suspense } from "react";
 import DashboardSkeleton from "@/components/layouts/dashboard/components/DashboardSkeleton";
 import DashboardGuard from "@/components/layouts/dashboard/components/DashboardGuard";
+import DashboardMenu from "@/components/layouts/dashboard/DashboardMenu";
+import DashboardSidebarContent from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebarContent";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <>
-            <DashboardSidebar
-                basePath="/account"
-                navigation={accountNavigation}
-            />
-            <main className="w-full">
-                <DashboardHeader />
+        <DashboardMenu sidebar={
+                           <DashboardSidebarContent
+                               navigation={accountNavigation}
+                               basePath="/admin"
+                           />
+                       }>
 
-                <section className="bg-bg-surface shadow-normal border-border-strong mt-6 h-200 w-full rounded-2xl p-8 md:border lg:mt-8">
+
+            <main className="w-full">
+                <section
+                    className="bg-bg-surface border-border-strong shadow-normal w-full mt-6 rounded-2xl lg:rounded-2xl p-8 md:border lg:mt-4 xl:mt-8">
                     <Suspense fallback={<DashboardSkeleton />}>
                         <DashboardGuard>{children}</DashboardGuard>
                     </Suspense>
                 </section>
             </main>
-        </>
+        </DashboardMenu>
     );
 }

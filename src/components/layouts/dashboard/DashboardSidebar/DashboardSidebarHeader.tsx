@@ -12,13 +12,13 @@ const DashboardSidebarHeader = async () => {
         .join(" ");
 
     return (
-        <div className="border-b-border-default relative mb-6 flex items-center gap-x-3 border-b pb-6">
-            <div className="flex size-12 items-center rounded-full">
+        <div className="border-b-border-default min-w-0 relative mb-6 flex items-center gap-x-3 border-b pb-6">
+            <div className="flex size-12">
                 {session?.user.image ? (
                     <Image
-                        className="rounded-full"
-                        width={56}
-                        height={56}
+                        className="rounded-full shrink-0"
+                        width={48}
+                        height={48}
                         src={session?.user?.image}
                         alt="Profile"
                     />
@@ -29,8 +29,8 @@ const DashboardSidebarHeader = async () => {
                 ) : (
                     <Image
                         className="rounded-full"
-                        width={56}
-                        height={56}
+                        width={48}
+                        height={48}
                         src="/images/Profile-Image.png"
                         alt="Profile"
                     />
@@ -41,14 +41,29 @@ const DashboardSidebarHeader = async () => {
             {/*    <Camera size={20} />*/}
             {/*</button>*/}
 
-            <div className="flex flex-col gap-y-2.5 text-xs">
-                <span className="">{session?.user.name}</span>
-                {session?.user.phone ? (
-                    <span className="">{session?.user.phone}</span>
-                ) : (
-                    <span className="">{session?.user.email}</span>
-                )}
+            <div className="flex flex-col min-w-0 gap-y-2.5 text-xs flex-1">
+                <span className="truncate">{session?.user.name}</span>
+                <span className="truncate text-wrap" dir="ltr">{session?.user.phone || session?.user.email}sssssssssssssss</span>
             </div>
+
+            <div
+                className={`px-2 py-1.5 rounded-full text-xs mr-auto
+                    ${
+                    session?.user.role === "admin"
+                        ? "bg-purple-500/10 text-purple-500"
+                        : session?.user.role === "seller"
+                            ? "bg-emerald-500/10 text-emerald-500"
+                            : "bg-blue-500/10 text-blue-500"
+                }
+    `}
+            >
+                {session?.user.role === "admin"
+                    ? "ادمین"
+                    : session?.user.role === "seller"
+                        ? "فروشنده"
+                        : "کاربر"}
+            </div>
+
         </div>
     );
 };

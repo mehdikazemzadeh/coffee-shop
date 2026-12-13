@@ -2,12 +2,16 @@
 
 import { LayoutGrid } from "lucide-react";
 
-const DashboardHeaderMenuButton = () => {
+type DashboardHeaderMenuButtonProps = {
+    openMenu?: () => void;
+}
+
+const DashboardHeaderMenuButton = ({openMenu}: DashboardHeaderMenuButtonProps) => {
 
     return (
         <button
             type="button"
-            // onClick={toggleMenu}
+            onClick={openMenu}
             aria-label="باز و بسته کردن منو"
             className="block cursor-pointer lg:hidden"
         >

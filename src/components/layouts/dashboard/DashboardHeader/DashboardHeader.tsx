@@ -5,7 +5,11 @@ import CartButton from "@/components/layouts/main/Header/HeaderActions/CartButto
 import CurrentDate from "@/components/layouts/dashboard/components/CurrentDate";
 import DashboardHeaderMenuButton from "@/components/layouts/dashboard/DashboardHeader/DashboardHeaderMenuButton";
 
-const DashboardHeader = () => {
+type Props = {
+    openMenu: () => void;
+};
+
+const DashboardHeader = ({openMenu}: Props) => {
     return (
         <header
             className="bg-bg-surface shadow-normal text-foreground border-border-strong lg:dark:darker-gradient flex h-22 w-full shrink-0 items-center justify-between px-5 sm:px-7 md:border lg:rounded-2xl">
@@ -17,7 +21,7 @@ const DashboardHeader = () => {
                 />
             </div>
 
-            <DashboardHeaderMenuButton />
+            <DashboardHeaderMenuButton openMenu={openMenu} />
 
             <div className="flex items-center gap-x-6">
                 <ToggleTheme className="block! lg:flex!" />

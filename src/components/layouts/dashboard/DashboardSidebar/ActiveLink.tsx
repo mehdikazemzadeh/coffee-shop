@@ -2,11 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { NavigationItem } from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebar";
-type ActiveLinkProps = {
-    link: NavigationItem;
-    basePath: string;
-};
+
 
 import {
     LayoutDashboard,
@@ -28,7 +24,12 @@ import {
     MessagesSquare,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { NavigationItem } from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebarContent";
 
+type ActiveLinkProps = {
+    link: NavigationItem;
+    basePath: string;
+};
 const icons = {
     "layout-dashboard": LayoutDashboard,
     "shopping-bag": ShoppingBag,
