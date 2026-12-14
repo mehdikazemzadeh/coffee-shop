@@ -16,6 +16,7 @@ const LogoutButton = () => {
         }
         toast.success("از حساب خارج شدید");
 
+
         router.refresh();
     };
 

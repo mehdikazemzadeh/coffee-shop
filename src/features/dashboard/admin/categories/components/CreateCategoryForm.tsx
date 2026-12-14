@@ -66,7 +66,6 @@ const CreateCategoryForm = ({
         name: keyof typeof values,
         value: string | number | boolean,
     ) => {
-
         setValues((prev) => ({
             ...prev,
             [name]: value,

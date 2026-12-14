@@ -1,20 +1,17 @@
-"use client"
+"use client";
 import Link from "next/link";
 import { useState } from "react";
 import { MegaMenuCategory } from "@/components/layouts/main/Header/Navigation/navigation.types";
-
 
 type Props = {
     categories: MegaMenuCategory[];
 };
 
-const MegaMenuClient = ({categories}: Props) => {
-
-
-    const [selectedCategory, setSelectedCategory] = useState<MegaMenuCategory | null>(categories[0] ?? null);
+const MegaMenuClient = ({ categories }: Props) => {
+    const [selectedCategory, setSelectedCategory] =
+        useState<MegaMenuCategory | null>(categories[0] ?? null);
 
     if (!selectedCategory) return null;
-
 
     return (
         <div className="border-border-strong text-foreground bg-bg-surface invisible absolute top-full mt-2 flex w-120 items-stretch gap-x-4 rounded-2xl border p-5 text-sm opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">

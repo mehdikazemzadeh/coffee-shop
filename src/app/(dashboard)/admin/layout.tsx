@@ -7,25 +7,21 @@ import DashboardMenu from "@/components/layouts/dashboard/DashboardMenu";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-
-        <DashboardMenu sidebar={
-                           <DashboardSidebarContent
-                               navigation={adminNavigation}
-                               basePath="/admin"
-                           />
-                       }>
-
-
+        <DashboardMenu
+            sidebar={
+                <DashboardSidebarContent
+                    navigation={adminNavigation}
+                    basePath="/admin"
+                />
+            }
+        >
             <main className="w-full">
-                <section
-                    className="bg-bg-surface border-border-strong shadow-normal w-full mt-6 rounded-2xl lg:rounded-2xl p-8 md:border lg:mt-4 xl:mt-8">
+                <section className="bg-bg-surface border-border-strong shadow-normal mt-6 w-full rounded-2xl p-8 md:border lg:mt-4 lg:rounded-2xl xl:mt-8">
                     <Suspense fallback={<DashboardSkeleton />}>
                         <DashboardGuardAdmin>{children}</DashboardGuardAdmin>
                     </Suspense>
                 </section>
             </main>
         </DashboardMenu>
-
-
     );
 }

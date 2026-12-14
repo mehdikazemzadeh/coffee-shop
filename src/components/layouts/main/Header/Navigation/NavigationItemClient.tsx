@@ -11,7 +11,7 @@ type Props = {
     item: NavigationLinksType;
     children?: ReactNode;
 };
-const NavigationItem = ({ item , children}: Props) => {
+const NavigationItem = ({ item, children }: Props) => {
     const isActive = useActiveLink(item.href);
 
     return (

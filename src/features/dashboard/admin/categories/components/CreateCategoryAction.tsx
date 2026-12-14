@@ -12,7 +12,6 @@ type CreateCategoryActionProps = {
 const CreateCategoryAction = ({
     parentCategories,
 }: CreateCategoryActionProps) => {
-
     return (
         <DashboardHeaderAction
             showHeaderSection

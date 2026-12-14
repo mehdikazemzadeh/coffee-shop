@@ -160,7 +160,6 @@ export const deleteCategory = async (
 
     const id = formData?.get("id");
 
-
     if (typeof id !== "string" || !id) {
         return {
             success: false,
@@ -179,6 +178,10 @@ export const deleteCategory = async (
                 message: "دسته‌بندی موردنظر پیدا نشد.",
             };
         }
+
+        await Category.deleteMany({ parent: id });
+
+
 
         await Category.deleteOne({ _id: id });
 

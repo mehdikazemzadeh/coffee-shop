@@ -4,10 +4,11 @@ import { LayoutGrid } from "lucide-react";
 
 type DashboardHeaderMenuButtonProps = {
     openMenu?: () => void;
-}
+};
 
-const DashboardHeaderMenuButton = ({openMenu}: DashboardHeaderMenuButtonProps) => {
-
+const DashboardHeaderMenuButton = ({
+    openMenu,
+}: DashboardHeaderMenuButtonProps) => {
     return (
         <button
             type="button"

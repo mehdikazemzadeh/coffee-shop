@@ -10,8 +10,7 @@ const NavigationItem = ({ item }: { item: NavigationLinksType }) => {
                 <Suspense fallback={null}>
                     <MegaMenu />
                 </Suspense>
-            )
-            }
+            )}
         </NavigationItemClient>
     );
 };

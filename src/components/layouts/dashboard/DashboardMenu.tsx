@@ -17,10 +17,7 @@ const DashboardMenu = ({ children, sidebar }: Props) => {
 
     return (
         <>
-            <DashboardSidebar
-                isOpen={isOpen}
-                closeMenu={closeMenu}
-            >
+            <DashboardSidebar isOpen={isOpen} closeMenu={closeMenu}>
                 {sidebar}
             </DashboardSidebar>
 

@@ -8,7 +8,11 @@ type CratButtonProps = {
     isDropdownOpen?: boolean;
 };
 
-const CartButton = ({ size , className = "", isDropdownOpen = true}: CratButtonProps) => {
+const CartButton = ({
+    size,
+    className = "",
+    isDropdownOpen = true,
+}: CratButtonProps) => {
     return (
         <div className={`group relative hidden md:flex ${className}`}>
             <Link href="/cart">
@@ -20,13 +24,7 @@ const CartButton = ({ size , className = "", isDropdownOpen = true}: CratButtonP
 
             {/*<span className="border-bg-page bg-primary absolute -top-0.5 -right-1.5 size-2 rounded-full"></span>*/}
 
-            {
-                isDropdownOpen && (
-                    <Dropdown />
-
-                )
-            }
-
+            {isDropdownOpen && <Dropdown />}
         </div>
     );
 };

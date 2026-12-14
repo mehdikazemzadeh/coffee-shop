@@ -12,11 +12,11 @@ const DashboardSidebarHeader = async () => {
         .join(" ");
 
     return (
-        <div className="border-b-border-default min-w-0 relative mb-6 flex items-center gap-x-3 border-b pb-6">
+        <div className="border-b-border-default relative mb-6 flex min-w-0 items-center gap-x-3 border-b pb-6">
             <div className="flex size-12">
                 {session?.user.image ? (
                     <Image
-                        className="rounded-full shrink-0"
+                        className="shrink-0 rounded-full"
                         width={48}
                         height={48}
                         src={session?.user?.image}
@@ -41,29 +41,28 @@ const DashboardSidebarHeader = async () => {
             {/*    <Camera size={20} />*/}
             {/*</button>*/}
 
-            <div className="flex flex-col min-w-0 gap-y-2.5 text-xs flex-1">
+            <div className="flex min-w-0 flex-1 flex-col gap-y-2.5 text-xs">
                 <span className="truncate">{session?.user.name}</span>
-                <span className="truncate text-wrap" dir="ltr">{session?.user.phone || session?.user.email}sssssssssssssss</span>
+                <span className="truncate text-wrap">
+                    {session?.user.phone || session?.user.email}
+                </span>
             </div>
 
             <div
-                className={`px-2 py-1.5 rounded-full text-xs mr-auto
-                    ${
+                className={`mr-auto rounded-full px-2 py-1.5 text-xs ${
                     session?.user.role === "admin"
                         ? "bg-purple-500/10 text-purple-500"
                         : session?.user.role === "seller"
-                            ? "bg-emerald-500/10 text-emerald-500"
-                            : "bg-blue-500/10 text-blue-500"
-                }
-    `}
+                          ? "bg-emerald-500/10 text-emerald-500"
+                          : "bg-blue-500/10 text-blue-500"
+                } `}
             >
                 {session?.user.role === "admin"
                     ? "ادمین"
                     : session?.user.role === "seller"
-                        ? "فروشنده"
-                        : "کاربر"}
+                      ? "فروشنده"
+                      : "کاربر"}
             </div>
-
         </div>
     );
 };

@@ -17,27 +17,23 @@ type DashboardSidebarProps = {
 };
 
 const DashboardSidebarContent = async ({
-                                    navigation,
-                                    basePath,
-                                }: DashboardSidebarProps) => {
+    navigation,
+    basePath,
+}: DashboardSidebarProps) => {
     return (
-            <div className="">
-                <Suspense fallback={<DashboardSidebarHeaderSkeleton />}>
-                    <DashboardSidebarHeader />
-                </Suspense>
+        <div className="">
+            <Suspense fallback={<DashboardSidebarHeaderSkeleton />}>
+                <DashboardSidebarHeader />
+            </Suspense>
 
-                <div className="border-b-border-default mb-6 flex flex-col gap-y-7 border-b lg:px-2 xl:px-4 pb-6 lg:text-sm xl:text-base">
-                    {navigation.map((link) => (
-                        <ActiveLink
-                            basePath={basePath}
-                            link={link}
-                            key={link.id}
-                        />
-                    ))}
-                </div>
-
-                <LogoutButton />
+            <div className="border-b-border-default mb-6 flex flex-col gap-y-7 border-b pb-6 lg:px-2 lg:text-sm xl:px-4 xl:text-base">
+                {navigation.map((link) => (
+                    <ActiveLink basePath={basePath} link={link} key={link.id} />
+                ))}
             </div>
+
+            <LogoutButton />
+        </div>
     );
 };
 

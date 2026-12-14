@@ -4,9 +4,9 @@ type TableProps = React.ComponentProps<"table">;
 
 const Table = ({ children, className = "", ...props }: TableProps) => {
     return (
-        <div className="w-full overflow-x-auto custom-scroll">
+        <div className="custom-scroll w-full overflow-x-auto">
             <table
-                className={`min-w-[700px] w-full table-auto border-collapse text-sm ${className}`}
+                className={`w-full min-w-[700px] table-auto border-collapse text-sm ${className}`}
                 {...props}
             >
                 {children}

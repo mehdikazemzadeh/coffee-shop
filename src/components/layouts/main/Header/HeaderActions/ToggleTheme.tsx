@@ -9,7 +9,7 @@ type ToggleThemeProps = {
     className?: string;
 };
 
-const ToggleTheme = ({ size, className ="" }: ToggleThemeProps) => {
+const ToggleTheme = ({ size, className = "" }: ToggleThemeProps) => {
     const [mounted, setMounted] = useState(false);
     const { resolvedTheme, setTheme } = useTheme();
 

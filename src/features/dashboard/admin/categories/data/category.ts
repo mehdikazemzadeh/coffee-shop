@@ -27,9 +27,7 @@ export const getActiveCategories = async () => {
         .select("_id title slug parent")
         .lean();
 
-    const parentCategories = categories.filter(
-        (category) => !category.parent
-    );
+    const parentCategories = categories.filter((category) => !category.parent);
 
     return parentCategories.map((category) => ({
         id: category._id.toString(),
@@ -38,8 +36,7 @@ export const getActiveCategories = async () => {
         subCategories: categories
             .filter(
                 (subCategory) =>
-                    subCategory.parent?.toString() ===
-                    category._id.toString()
+                    subCategory.parent?.toString() === category._id.toString(),
             )
             .map((subCategory) => ({
                 id: subCategory._id.toString(),

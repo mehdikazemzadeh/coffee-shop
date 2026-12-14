@@ -9,11 +9,10 @@ type Props = {
     openMenu: () => void;
 };
 
-const DashboardHeader = ({openMenu}: Props) => {
+const DashboardHeader = ({ openMenu }: Props) => {
     return (
-        <header
-            className="bg-bg-surface shadow-normal text-foreground border-border-strong lg:dark:darker-gradient flex h-22 w-full shrink-0 items-center justify-between px-5 sm:px-7 md:border lg:rounded-2xl">
-            <div className="hidden lg:block w-85">
+        <header className="bg-bg-surface shadow-normal text-foreground border-border-strong lg:dark:darker-gradient flex h-22 w-full shrink-0 items-center justify-between px-5 sm:px-7 md:border lg:rounded-2xl">
+            <div className="hidden w-85 lg:block">
                 <Input
                     icon={<SearchIcon />}
                     placeHolder="جستجو در داشبورد ...."
@@ -32,9 +31,9 @@ const DashboardHeader = ({openMenu}: Props) => {
                     <Bell />
                 </button>
 
-                <span className="hidden lg:block bg-border-default h-10 w-px rounded-full"></span>
+                <span className="bg-border-default hidden h-10 w-px rounded-full lg:block"></span>
 
-                <CurrentDate className="hidden lg:block text-foreground/80 text-sm tracking-wide select-none" />
+                <CurrentDate className="text-foreground/80 hidden text-sm tracking-wide select-none lg:block" />
             </div>
         </header>
     );
