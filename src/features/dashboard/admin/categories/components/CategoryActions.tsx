@@ -19,10 +19,10 @@ const CategoryActions = ({
     parentCategories,
 }: CategoryActionsProps) => {
     return (
-        <div className="flex items-center gap-x-2">
+        <div className="flex items-center gap-x-2 select-none">
             <DashboardHeaderAction
                 buttonIcon={PencilIcon}
-                buttonClassName=" bg-primary text-white hover:bg-primary/85 text-white "
+                buttonClassName="bg-primary text-white hover:bg-primary/85 text-white "
                 buttonTitle="ویرایش"
                 dialogTitle="ویرایش دسته‌بندی"
             >

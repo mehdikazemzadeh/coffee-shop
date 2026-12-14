@@ -18,7 +18,7 @@ const Header = ({ main }: HeaderProps) => {
                 <div className={`mx-auto w-full ${main ? "" : "md:w-[80%]"}`}>
                     <div className="md:flex-between flex items-center">
                         <div className="flex items-center gap-x-8">
-                            <Link href="/public">
+                            <Link href="/">
                                 <Image
                                     className="hidden md:block"
                                     src="/svgs/logo.svg"
