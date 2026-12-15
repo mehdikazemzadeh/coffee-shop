@@ -161,27 +161,6 @@ const ProductSchema = new mongoose.Schema(
             type: Date,
             default: null,
         },
-
-        isFeatured: {
-            type: Boolean,
-            default: false,
-        },
-
-        tags: {
-            type: [
-                {
-                    type: String,
-                    trim: true,
-                    minlengthLength: 1,
-                    maxlength: 30,
-                },
-            ],
-            default: [],
-            validate: {
-                validator: (tags: string[]) => tags.length <= 10,
-                message: "حداکثر ۱۰ برچسب برای هر محصول مجاز است.",
-            },
-        },
     },
     {
         timestamps: true,

@@ -1,15 +1,45 @@
+"use client";
+
+
 import Input from "@/components/ui/Input";
 import SelectBox from "@/components/ui/SelectBox";
 import ProductUploadImage from "@/features/dashboard/admin/categories/components/ui/ProductUploadImage";
 import Button from "@/components/ui/Button";
 import ProductAttributes from "@/features/dashboard/admin/products/components/ProductAttributes";
+import { useActionState } from "react";
+import { createProduct } from "@/features/dashboard/admin/products/actions/product";
+import { ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
+
+const initialState  : ProductState= {
+    success: false,
+    message: "",
+    errors: {},
+    values: {
+        title: "",
+        category: "",
+        subcategory: null,
+        brand: "",
+        shortDescription: "",
+        description: "",
+        images: [],
+        price: 0,
+        discountPercent: 0,
+        stock: 0,
+        sku: "",
+        attributes: [],
+        status: "draft",
+        publishedAt: null,
+    },
+};
 
 const CreateProductForm = () => {
+    const [state, formAction, isPending] = useActionState(createProduct, initialState);
+
     return (
-        <form>
+        <form action={formAction}>
             <div className="grid md:grid-cols-5 gap-4">
 
-                <div className="md:col-span-3 border border-border-strong rounded-xl sticky top-3 p-5 space-y-5">
+                <div className="md:col-span-3 border border-border-strong rounded-xl md:sticky top-3 p-5 space-y-5">
 
                     <Input
                         name="title"
@@ -103,7 +133,7 @@ const CreateProductForm = () => {
                             <div
                                 className="rounded-xl select-none  flex-center flex-col gap-2 px-4 h-40 border border-border-strong peer-checked:border-3 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-colors ">
                                 <span>پیش‌نویس</span>
-                                <span className="text-xs text-center leading-5.5">محصول هنوز در فروشگاه نمایش داده نمی‌شود.</span>
+                                <span className="hidden md:inline text-xs text-center leading-5.5">محصول هنوز در فروشگاه نمایش داده نمی‌شود.</span>
                             </div>
 
                         </label>
@@ -123,7 +153,7 @@ const CreateProductForm = () => {
                             <div
                                 className="rounded-xl flex-center select-none  flex-col gap-2 px-4 h-40 border border-border-strong peer-checked:border-3 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-colors ">
                                 <span>انتشار</span>
-                                <span className="text-xs text-center leading-5.5">محصول در فروشگاه برای کاربران نمایش داده می‌شود.</span>
+                                <span className="hidden md:inline text-xs text-center leading-5.5">محصول در فروشگاه برای کاربران نمایش داده می‌شود.</span>
                             </div>
 
                         </label>
@@ -143,15 +173,14 @@ const CreateProductForm = () => {
                                 className="rounded-xl flex-center select-none flex-col gap-2 px-4 h-40 border border-border-strong peer-checked:border-3 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-colors ">
                                 <span>آرشیو</span>
                                 <span
-                                    className="text-xs text-center leading-5.5">محصول از نمایش در فروشگاه مخفی می‌شود</span>
+                                    className="hidden md:inline text-xs text-center leading-5.5">محصول از نمایش در فروشگاه مخفی می‌شود</span>
                             </div>
 
                         </label>
                     </div>
 
 
-
-                        <ProductUploadImage/>
+                    <ProductUploadImage />
 
 
                 </div>
@@ -159,6 +188,10 @@ const CreateProductForm = () => {
                 <ProductAttributes />
 
             </div>
+
+            <Button className="mb-14 mt-6 md:mb-0 md:mt-8 w-full" size="lg">
+                ایجاد محصول
+            </Button>
 
         </form>
     );
