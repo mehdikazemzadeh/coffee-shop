@@ -3,9 +3,11 @@
 import { Upload, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
+
 const ProductUploadImage = () => {
 
     const [files, setFiles] = useState<File[]>([]);
+
 
     // ساخت آدرس موقت برای پیش‌نمایش تصاویر
     const previews = useMemo(

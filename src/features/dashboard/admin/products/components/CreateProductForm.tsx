@@ -1,13 +1,15 @@
 import Input from "@/components/ui/Input";
 import SelectBox from "@/components/ui/SelectBox";
 import ProductUploadImage from "@/features/dashboard/admin/categories/components/ui/ProductUploadImage";
+import Button from "@/components/ui/Button";
+import ProductAttributes from "@/features/dashboard/admin/products/components/ProductAttributes";
 
 const CreateProductForm = () => {
     return (
         <form>
             <div className="grid md:grid-cols-5 gap-4">
 
-                <div className="col-span-3 border border-border-strong rounded-xl p-5 space-y-5">
+                <div className="md:col-span-3 border border-border-strong rounded-xl sticky top-3 p-5 space-y-5">
 
                     <Input
                         name="title"
@@ -154,8 +156,7 @@ const CreateProductForm = () => {
 
                 </div>
 
-
-                <div className="col-span-2 border rounded-xl border-border-strong"></div>
+                <ProductAttributes />
 
             </div>
 
