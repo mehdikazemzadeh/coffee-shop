@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { imageSchema } from "@/lib/validations/image.schema";
 
 export const productSchema = z.object({
     title: z
@@ -6,12 +7,6 @@ export const productSchema = z.object({
         .trim()
         .min(3, "عنوان محصول باید حداقل ۳ کاراکتر داشته باشد")
         .max(120, "عنوان محصول نمی‌تواند بیشتر از ۱۲۰ کاراکتر باشد"),
-
-    slug: z
-        .string()
-        .trim()
-        .min(2, "اسلاگ باید حداقل ۲ کاراکتر داشته باشد")
-        .max(180, "اسلاگ نمی‌تواند بیشتر از ۱۸۰ کاراکتر باشد"),
 
     category: z
         .string()
@@ -41,7 +36,7 @@ export const productSchema = z.object({
         .max(10000, "توضیحات محصول بیش از حد طولانی است"),
 
     images: z
-        .array(z.string().min(1))
+        .array(imageSchema)
         .min(1, "حداقل یک تصویر برای محصول انتخاب کنید")
         .max(8, "حداکثر ۸ تصویر می‌توانید انتخاب کنید"),
 

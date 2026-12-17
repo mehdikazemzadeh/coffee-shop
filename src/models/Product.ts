@@ -7,7 +7,7 @@ const ProductAttributeSchema = new mongoose.Schema(
             type: String,
             required: [true, "عنوان ویژگی الزامی است."],
             trim: true,
-            minlengthLength: [1, "عنوان ویژگی نمی‌تواند خالی باشد."],
+            minlength: [1, "عنوان ویژگی نمی‌تواند خالی باشد."],
             maxlength: [50, "عنوان ویژگی حداکثر ۵۰ کاراکتر است."],
         },
 
@@ -15,8 +15,52 @@ const ProductAttributeSchema = new mongoose.Schema(
             type: String,
             required: [true, "مقدار ویژگی الزامی است."],
             trim: true,
-            minlengthLength: [1, "مقدار ویژگی نمی‌تواند خالی باشد."],
+            minlength: [1, "مقدار ویژگی نمی‌تواند خالی باشد."],
             maxlength: [200, "مقدار ویژگی حداکثر ۲۰۰ کاراکتر است."],
+        },
+    },
+    { _id: false },
+);
+
+const ProductImageSchema = new mongoose.Schema(
+    {
+        fileId: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+
+        url: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+
+        name: {
+            type: String,
+            required: true,
+            trim: true,
+            maxlength: [255, "نام تصویر بیش از حد طولانی است."],
+        },
+
+        width: {
+            type: Number,
+            required: true,
+            min: 1,
+            validate: {
+                validator: Number.isSafeInteger,
+                message: "عرض تصویر معتبر نیست.",
+            },
+        },
+
+        height: {
+            type: Number,
+            required: true,
+            min: 1,
+            validate: {
+                validator: Number.isSafeInteger,
+                message: "ارتفاع تصویر معتبر نیست.",
+            },
         },
     },
     { _id: false },
@@ -29,7 +73,7 @@ const ProductSchema = new mongoose.Schema(
             type: String,
             required: [true, "عنوان محصول الزامی است."],
             trim: true,
-            minlengthLength: [3, "عنوان محصول حداقل ۳ کاراکتر است."],
+            minlength: [3, "عنوان محصول حداقل ۳ کاراکتر است."],
             maxlength: [120, "عنوان محصول حداکثر ۱۲۰ کاراکتر است."],
         },
 
@@ -71,27 +115,21 @@ const ProductSchema = new mongoose.Schema(
             type: String,
             required: [true, "توضیحات محصول الزامی است."],
             trim: true,
-            minlengthLength: [10, "توضیحات محصول حداقل ۱۰ کاراکتر است."],
+            minlength: [10, "توضیحات محصول حداقل ۱۰ کاراکتر است."],
             maxlength: [10000, "توضیحات محصول حداکثر ۱۰۰۰۰ کاراکتر است."],
         },
 
         images: {
-            type: [
-                {
-                    type: String,
-                    trim: true,
-                    minlengthLength: [1, "آدرس تصویر معتبر نیست."],
-                    maxlength: [2048, "آدرس تصویر بیش از حد طولانی است."],
-                },
-            ],
-            required: [true, "تصویر محصول الزامی است."],
+            type: [ProductImageSchema],
+            default: [],
+
             validate: [
                 {
-                    validator: (images: string[]) => images.length >= 1,
+                    validator: (images: unknown[]) => images.length >= 1,
                     message: "محصول باید حداقل یک تصویر داشته باشد.",
                 },
                 {
-                    validator: (images: string[]) => images.length <= 8,
+                    validator: (images: unknown[]) => images.length <= 8,
                     message: "حداکثر ۸ تصویر برای هر محصول مجاز است.",
                 },
             ],
@@ -168,6 +206,8 @@ const ProductSchema = new mongoose.Schema(
         toObject: { virtuals: true },
     },
 );
+
+
 
 // محاسبه قیمت نهایی با احتساب تخفیف
 ProductSchema.virtual("finalPrice").get(function() {

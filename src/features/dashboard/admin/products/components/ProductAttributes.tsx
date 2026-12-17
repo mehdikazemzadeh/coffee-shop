@@ -1,49 +1,50 @@
+
 "use client";
 
-import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
+import { ProductFormValues } from "@/features/dashboard/admin/products/schema/product.schema";
 
-type Attribute = {
+type Attribute = ProductFormValues["attributes"][number] & {
     id: string;
-    name: string;
-    value: string;
 };
 
-const ProductAttributes = () => {
-    const [attributes, setAttributes] = useState<Attribute[]>([]);
+type Props = {
+    attributes: Attribute[];
+    onChange: (attributes: ProductFormValues["attributes"]) => void;
+};
 
+const ProductAttributes = ({ attributes, onChange }: Props) => {
     const addAttribute = () => {
-        setAttributes((prev) => [...prev, {
-            id: crypto.randomUUID(),
-            name: "",
-            value: "",
-        }])
-    }
+        onChange([
+            ...attributes,
+            { id: crypto.randomUUID(), name: "", value: "" },
+        ]);
+    };
 
-    const updateAttribute = (id: string, field: "name" | "value", value: string) => {
-
-        setAttributes((prev) => prev.map((item) => item.id === id ? { ...item, [field]: value } : item));
-
-    }
+    const updateAttribute = (
+        id: string,
+        field: "name" | "value",
+        value: string
+    ) => {
+        onChange(
+            attributes.map((item) =>
+                item.id === id ? { ...item, [field]: value } : item
+            )
+        );
+    };
 
     const removeAttribute = (id: string) => {
-        setAttributes((prev) => prev.filter((item) => item.id !== id))
-    }
-
-
-
-
+        onChange(attributes.filter((item) => item.id !== id));
+    };
 
     return (
         <div className="flex md:col-span-2 flex-col gap-4 sticky border border-border-strong p-4 h-fit rounded-xl top-3">
-                <h3 className="font-bold">ویژگی های محصول</h3>
-
+            <h3 className="font-bold">ویژگی‌های محصول</h3>
 
             {attributes.map((attribute, index) => (
                 <div key={attribute.id} className="flex items-center gap-3">
-
                     <Input
                         name={`attributes[${index}][name]`}
                         label="عنوان ویژگی"
@@ -71,19 +72,17 @@ const ProductAttributes = () => {
                     >
                         <Trash2 size={20} />
                     </button>
-
                 </div>
             ))}
 
             <Button
                 type="button"
                 onClick={addAttribute}
-                className="flex items-center justify-center gap-2 "
+                className="flex items-center justify-center gap-2"
             >
                 <Plus size={18} />
                 افزودن ویژگی جدید
             </Button>
-
         </div>
     );
 };

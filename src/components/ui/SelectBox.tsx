@@ -74,6 +74,11 @@ const SelectBox = ({
                 </label>
             )}
 
+            <input
+                type="hidden"
+                name={name}
+                value={value}
+            />
             <button
                 id={name}
                 type="button"

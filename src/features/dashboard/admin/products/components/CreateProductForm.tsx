@@ -6,34 +6,111 @@ import SelectBox from "@/components/ui/SelectBox";
 import ProductUploadImage from "@/features/dashboard/admin/categories/components/ui/ProductUploadImage";
 import Button from "@/components/ui/Button";
 import ProductAttributes from "@/features/dashboard/admin/products/components/ProductAttributes";
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { createProduct } from "@/features/dashboard/admin/products/actions/product";
 import { ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
+import { toast } from "sonner";
+import { ProductFormValues } from "@/features/dashboard/admin/products/schema/product.schema";
+import BouncingDots from "@/components/ui/loading/BouncingDots";
+import ImageUploader from "@/components/ui/ImageUploader";
+import { ImageAsset } from "@/types/image";
 
-const initialState  : ProductState= {
+
+const initialValues: ProductFormValues = {
+    title: "",
+    category: "",
+    subcategory: null,
+    brand: "",
+    shortDescription: "",
+    description: "",
+    images: [],
+    price: 0,
+    discountPercent: 0,
+    stock: 0,
+    sku: "",
+    attributes: [],
+    status: "draft",
+    publishedAt: null,
+};
+
+const initialState: ProductState = {
     success: false,
     message: "",
     errors: {},
-    values: {
-        title: "",
-        category: "",
-        subcategory: null,
-        brand: "",
-        shortDescription: "",
-        description: "",
-        images: [],
-        price: 0,
-        discountPercent: 0,
-        stock: 0,
-        sku: "",
-        attributes: [],
-        status: "draft",
-        publishedAt: null,
-    },
+    values: initialValues,
 };
 
-const CreateProductForm = () => {
+
+type Props = {
+    categories: {
+        id: string;
+        title: string;
+        slug: string;
+        subCategories: {
+            id: string;
+            title: string;
+            slug: string;
+        }[];
+    }[];
+};
+
+export type ProductAttribute = {
+    id: string;
+    name: string;
+    value: string;
+};
+
+const CreateProductForm = ({ categories }: Props) => {
     const [state, formAction, isPending] = useActionState(createProduct, initialState);
+    const [values, setValues] = useState<ProductFormValues>(initialValues);
+    const [images, setImages] = useState<ImageAsset[]>([]);
+    const [attributes, setAttributes] = useState<ProductAttribute[]>([]);
+
+    useEffect(() => {
+
+        if (!state.values) return;
+
+        setValues({...initialValues, ...state.values});
+    }, [state.values]);
+
+    useEffect(() => {
+
+        if (!state.message) return;
+
+        if (state.success) {
+            toast.success(state.message);
+        } else {
+            toast.error(state.message);
+        }
+
+    }, [state.success, state.message]);
+
+    const handleChange = <K extends keyof ProductFormValues>(
+        name: K,
+        value: ProductFormValues[K]
+    ) => {
+        setValues(prev => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+    const handleNumberChange = (
+        name: "price" | "discountPercent" | "stock",
+        value: string
+    ) => {
+        const numberValue = Number(value);
+
+        handleChange(
+            name,
+            value.trim() === "" || !Number.isFinite(numberValue)
+                ? 0
+                : numberValue
+        );
+    };
+
+    const selectedCategory = categories.find((category) => category.id === values?.category);
+
+    const subCategories = selectedCategory?.subCategories ?? [];
 
     return (
         <form action={formAction}>
@@ -45,6 +122,9 @@ const CreateProductForm = () => {
                         name="title"
                         label="نام محصول"
                         placeHolder="مثال: قهوه اسپرسو روبوستا اندونزی"
+                        onChange={(value) => handleChange("title", value)}
+                        value={values?.title ?? ""}
+                        error={state.errors?.title?.[0]}
                     />
 
                     <Input
@@ -53,12 +133,18 @@ const CreateProductForm = () => {
                         label="توضیحات کوتاه"
                         className="max-h-30!"
                         placeHolder="معرفی کوتاهی از محصول بنویسید..."
+                        onChange={(value) => handleChange("shortDescription", value)}
+                        value={values?.shortDescription ?? ""}
+                        error={state.errors?.shortDescription?.[0]}
                     />
 
                     <Input
                         name="brand"
                         label="برند"
                         placeHolder="مثال: لاوازا"
+                        onChange={(value) => handleChange("brand", value)}
+                        value={values?.brand ?? ""}
+                        error={state.errors?.brand?.[0]}
                     />
 
 
@@ -67,14 +153,43 @@ const CreateProductForm = () => {
                             name="category"
                             label="دسته‌بندی"
                             placeholder="انتخاب دسته‌بندی"
-                            options={[]}
+                            onChange={(value) => {
+                                setValues((prev) => ({
+                                    ...prev,
+                                    category: value,
+                                    subcategory: null,
+                                }));
+                            }}
+                            value={values?.category}
+                            error={state.errors?.category?.[0]}
+                            options={
+                                categories.map((category) => ({
+                                    label: category.title,
+                                    value: category.id,
+                                }))
+                            }
+                            emptyText="دسته‌بندی‌ای وجود ندارد."
+
                         />
 
                         <SelectBox
                             name="subcategory"
                             label="زیردسته (اختیاری)"
+                            disabled={!values?.category}
                             placeholder="انتخاب زیردسته"
-                            options={[]}
+                            onChange={(value) => {
+                                handleChange("subcategory", value || null);
+                            }}
+                            options={[
+                                { label: "بدون زیردسته", value: "" },
+                                ...subCategories.map((subCategory) => ({
+                                    label: subCategory.title,
+                                    value: subCategory.id,
+                                })),
+                            ]}
+                            value={values?.subcategory ?? ""}
+                            error={state.errors?.subcategory?.[0]}
+                            emptyText="زیردسته ای وجود ندارد."
                         />
                     </div>
 
@@ -84,12 +199,18 @@ const CreateProductForm = () => {
                             name="price"
                             label="قیمت (تومان)"
                             placeHolder="مثال: ۴۵۰۰۰۰"
+                            onChange={(value) => handleNumberChange("price", value)}
+                            value={values?.price ?? 0}
+                            error={state.errors?.price?.[0]}
                         />
 
                         <Input
                             name="discountPercent"
                             label="میزان تخفیف (درصد)"
                             placeHolder="مثال: ۱۵"
+                            onChange={(value) => handleNumberChange("discountPercent", value)}
+                            value={values?.discountPercent ?? 0}
+                            error={state.errors?.discountPercent?.[0]}
                         />
                     </div>
 
@@ -98,12 +219,18 @@ const CreateProductForm = () => {
                             name="stock"
                             label="موجودی انبار"
                             placeHolder="مثال: ۲۵"
+                            onChange={(value) => handleNumberChange("stock", value)}
+                            value={values?.stock ?? 0}
+                            error={state.errors?.stock?.[0]}
                         />
 
                         <Input
                             name="sku"
                             label="کد محصول (اختیاری)"
                             placeHolder="مثال: COF-ROB-001"
+                            onChange={(value) => handleChange("sku", value)}
+                            value={values?.sku ?? ""}
+                            error={state.errors?.sku?.[0]}
                         />
                     </div>
 
@@ -113,6 +240,9 @@ const CreateProductForm = () => {
                         label="توضیحات محصول"
                         className="min-h-50"
                         placeHolder="توضیحات کامل محصول، مشخصات و جزئیات آن را وارد کنید..."
+                        onChange={(value) => handleChange("description", value)}
+                        value={values?.description ?? ""}
+                        error={state.errors?.description?.[0]}
                     />
 
                     <div className="flex-between gap-x-3">
@@ -125,8 +255,9 @@ const CreateProductForm = () => {
                                 name="status"
                                 id="draft"
                                 value="draft"
-                                defaultChecked
+                                checked={values.status === "draft"}
                                 className="peer sr-only"
+                                onChange={(event) => handleChange("status", event.currentTarget.value as ProductFormValues["status"])}
                             />
 
 
@@ -148,6 +279,8 @@ const CreateProductForm = () => {
                                 id="published"
                                 value="published"
                                 className="peer sr-only"
+                                checked={values.status === "published"}
+                                onChange={(event) => handleChange("status", event.currentTarget.value as ProductFormValues["status"])}
                             />
 
                             <div
@@ -167,6 +300,8 @@ const CreateProductForm = () => {
                                 id="archived"
                                 value="archived"
                                 className="peer sr-only"
+                                checked={values.status === "archived"}
+                                onChange={(event) => handleChange("status", event.currentTarget.value as ProductFormValues["status"])}
                             />
 
                             <div
@@ -180,17 +315,31 @@ const CreateProductForm = () => {
                     </div>
 
 
-                    <ProductUploadImage />
+                    <ImageUploader
+                        value={values.images}
+                        onChange={(images) => handleChange("images", images)}
+                        folder="/products"
+                        maxFiles={8}
+                        disabled={isPending}
+                    />
 
+                    <input
+                        type="hidden"
+                        name="images"
+                        value={JSON.stringify(values.images)}
+                        readOnly
+                    />
 
                 </div>
 
-                <ProductAttributes />
-
+                <ProductAttributes
+                    attributes={values.attributes as (ProductFormValues["attributes"][number] & { id: string })[]}
+                    onChange={(attributes) => handleChange("attributes", attributes)}
+                />
             </div>
 
-            <Button className="mb-14 mt-6 md:mb-0 md:mt-8 w-full" size="lg">
-                ایجاد محصول
+            <Button type="submit" className="mb-14 mt-6 md:mb-0 md:mt-8 w-full" size="lg">
+                {isPending ? <BouncingDots/> : "ایجاد محصول"}
             </Button>
 
         </form>

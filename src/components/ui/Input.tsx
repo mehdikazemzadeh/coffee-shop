@@ -5,7 +5,7 @@ import { Eye, EyeOff } from "lucide-react";
 
 type InputType = {
     label?: string;
-    name: string;
+    name?: string;
     value?: string | number;
     defaultValue?: string | number;
     placeHolder?: string;

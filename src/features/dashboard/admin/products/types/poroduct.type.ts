@@ -22,9 +22,17 @@ export type Product = {
     publishedAt: Date | null;
 };
 
+
+export type ProductErrors = Partial<
+    Record<keyof ProductFormValues | "slug", string[]>
+>;
+
+
+
+
 export type ProductState = {
     success: boolean;
     message: string;
-    errors?: Partial<Record<keyof ProductFormValues, string[]>>;
+    errors?: ProductErrors;
     values: Partial<ProductFormValues> | null;
 }

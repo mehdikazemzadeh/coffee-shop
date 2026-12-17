@@ -8,6 +8,21 @@ import Product from "@/models/Product";
 import { revalidatePath } from "next/cache";
 import { ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
 
+const getJsonField = (
+    formData: FormData,
+    name: string
+): unknown => {
+    const value = formData.get(name);
+
+    if (typeof value !== "string") return [];
+
+    try {
+        return JSON.parse(value);
+    } catch {
+        return null;
+    }
+};
+
 export const createProduct = async (state: ProductState, formData: FormData): Promise<ProductState> => {
 
     await requireAdmin();
@@ -19,14 +34,12 @@ export const createProduct = async (state: ProductState, formData: FormData): Pr
         brand: formData.get("brand") || "",
         shortDescription: formData.get("shortDescription") || "",
         description: formData.get("description"),
-        images: formData.getAll("images"),
+        images: getJsonField(formData, "images"),
         price: Number(formData.get("price")),
         discountPercent: Number(formData.get("discountPercent") || 0),
         stock: Number(formData.get("stock") || 0),
         sku: formData.get("sku") || "",
-        attributes: JSON.parse(
-            String(formData.get("attributes") || "[]"),
-        ),
+        attributes: getJsonField(formData, "attributes"),
         status: formData.get("status") || "draft",
         publishedAt: null,
     };
@@ -69,6 +82,12 @@ export const createProduct = async (state: ProductState, formData: FormData): Pr
                 values: rawData as Partial<ProductFormValues>,
             };
         }
+        const parsedData = productSchema.parse(rawData);
+
+        const cleanAttributes = parsedData.attributes.map(({ name, value }) => ({
+            name,
+            value,
+        }));
 
         await Product.create({ ...validateFields.data, slug });
 
