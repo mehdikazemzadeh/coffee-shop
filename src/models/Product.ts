@@ -180,7 +180,8 @@ const ProductSchema = new mongoose.Schema(
             type: [ProductAttributeSchema],
             default: [],
             validate: {
-                validator: (attributes: { name: string, value: string }[]) => attributes.length <= 30,
+                validator: (attributes: { name: string; value: string }[]) =>
+                    attributes.length <= 30,
                 message: "حداکثر ۳۰ ویژگی برای هر محصول مجاز است.",
             },
         },
@@ -207,15 +208,12 @@ const ProductSchema = new mongoose.Schema(
     },
 );
 
-
-
 // محاسبه قیمت نهایی با احتساب تخفیف
-ProductSchema.virtual("finalPrice").get(function() {
+ProductSchema.virtual("finalPrice").get(function () {
     return Math.round(this.price * (1 - this.discountPercent / 100));
 });
 
 const Product =
-    mongoose.models.Product ||
-    mongoose.model("Product", ProductSchema);
+    mongoose.models.Product || mongoose.model("Product", ProductSchema);
 
 export default Product;

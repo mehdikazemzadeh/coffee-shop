@@ -181,8 +181,6 @@ export const deleteCategory = async (
 
         await Category.deleteMany({ parent: id });
 
-
-
         await Category.deleteOne({ _id: id });
 
         revalidatePath("/admin/categories");

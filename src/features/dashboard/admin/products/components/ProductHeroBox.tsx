@@ -1,0 +1,34 @@
+import type { LucideIcon } from "lucide-react";
+
+type ProductHeroBoxProps = {
+    title: string;
+    value: string | number;
+    icon: LucideIcon;
+};
+
+const ProductHeroBox = ({
+                            title,
+                            value,
+                            icon: Icon,
+                        }: ProductHeroBoxProps) => {
+    return (
+        <div className="flex items-center justify-between rounded-xl border border-border-strong bg-muted p-5">
+            <div className="space-y-3.5">
+                <h3 className="text-sm text-muted-foreground">
+                    {title}
+                </h3>
+
+                <p className="text-2xl font-bold">
+                    {value}
+                </p>
+
+            </div>
+
+            <div className="rounded-lg bg-background p-3">
+                <Icon size={28} />
+            </div>
+        </div>
+    );
+};
+
+export default ProductHeroBox;

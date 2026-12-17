@@ -17,15 +17,11 @@ type UploadAuth = {
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-const ALLOWED_TYPES = [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-];
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export async function uploadImage(
     file: File,
-    options: UploadImageOptions
+    options: UploadImageOptions,
 ): Promise<ImageAsset> {
     // Validate file type
     if (!ALLOWED_TYPES.includes(file.type)) {
@@ -42,7 +38,6 @@ export async function uploadImage(
         method: "GET",
         cache: "no-store",
     });
-
 
     const auth = (await response.json()) as UploadAuth;
 
@@ -61,9 +56,7 @@ export async function uploadImage(
 
         onProgress: (event) => {
             if (event.total > 0) {
-                const progress = Math.round(
-                    (event.loaded / event.total) * 100
-                );
+                const progress = Math.round((event.loaded / event.total) * 100);
 
                 options.onProgress?.(progress);
             }

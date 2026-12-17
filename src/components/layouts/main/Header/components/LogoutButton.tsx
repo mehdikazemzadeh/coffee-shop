@@ -16,14 +16,13 @@ const LogoutButton = () => {
         }
         toast.success("از حساب خارج شدید");
 
-
         router.refresh();
     };
 
     return (
         <button
             onClick={handleLogout}
-            className="w-full cursor-pointer rounded-lg select-none bg-red-500/10 px-2 py-3 text-center text-sm text-red-500 dark:text-red-400"
+            className="w-full cursor-pointer rounded-lg bg-red-500/10 px-2 py-3 text-center text-sm text-red-500 select-none dark:text-red-400"
         >
             خروج از حساب کاربری
         </button>

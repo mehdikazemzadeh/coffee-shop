@@ -12,7 +12,7 @@ type ProductCarouselSectionProps = {
     products: Product[];
 };
 
-const ProductCarouselSection = ({products}: ProductCarouselSectionProps) => {
+const ProductCarouselSection = ({ products }: ProductCarouselSectionProps) => {
     const [swiper, setSwiper] = useState<SwiperType | null>(null);
 
     return (

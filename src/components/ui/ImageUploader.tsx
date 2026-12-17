@@ -18,21 +18,19 @@ type ImageUploaderProps = {
 };
 
 export default function ImageUploader({
-                                          value,
-                                          onChange,
-                                          folder = "/uploads",
-                                          maxFiles = 5,
-                                          disabled = false,
-                                      }: ImageUploaderProps) {
+    value,
+    onChange,
+    folder = "/uploads",
+    maxFiles = 5,
+    disabled = false,
+}: ImageUploaderProps) {
     const inputRef = useRef<HTMLInputElement>(null);
 
     const [isUploading, setIsUploading] = useState(false);
     const [progress, setProgress] = useState(0);
     const [error, setError] = useState<string | null>(null);
 
-    async function handleUpload(
-        event: ChangeEvent<HTMLInputElement>
-    ) {
+    async function handleUpload(event: ChangeEvent<HTMLInputElement>) {
         const files = Array.from(event.target.files ?? []);
 
         // Allow selecting the same file again
@@ -65,7 +63,7 @@ export default function ImageUploader({
             setError(
                 error instanceof Error
                     ? error.message
-                    : "آپلود تصویر ناموفق بود."
+                    : "آپلود تصویر ناموفق بود.",
             );
         } finally {
             setIsUploading(false);
@@ -75,7 +73,7 @@ export default function ImageUploader({
 
     function handleRemove(index: number) {
         const nextImages = value.filter(
-            (_, imageIndex) => imageIndex !== index
+            (_, imageIndex) => imageIndex !== index,
         );
 
         onChange(nextImages);
@@ -83,7 +81,6 @@ export default function ImageUploader({
 
     return (
         <div className="space-y-4" dir="rtl">
-
             {/* File Input */}
             <input
                 ref={inputRef}
@@ -100,11 +97,9 @@ export default function ImageUploader({
                 type="button"
                 disabled={disabled || isUploading || value.length >= maxFiles}
                 onClick={() => inputRef.current?.click()}
-                className="rounded-xl border border-dashed border-border-strong p-8 hover:bg-primary/10 hover:border-primary hover:text-primary transition-colors w-full disabled:opacity-50"
+                className="border-border-strong hover:bg-primary/10 hover:border-primary hover:text-primary w-full rounded-xl border border-dashed p-8 transition-colors disabled:opacity-50"
             >
-                {isUploading
-                    ? "در حال آپلود..."
-                    : "انتخاب تصاویر"}
+                {isUploading ? "در حال آپلود..." : "انتخاب تصاویر"}
             </button>
 
             {/* Progress */}
@@ -112,28 +107,24 @@ export default function ImageUploader({
                 <div className="space-y-2">
                     <Progress value={progress} />
 
-                    <p className="text-sm text-muted-foreground">
-                        {progress}%
-                    </p>
+                    <p className="text-muted-foreground text-sm">{progress}%</p>
                 </div>
             )}
 
             {/* Error */}
-            {error && (
-                <p className="text-sm text-red-500">
-                    {error}
-                </p>
-            )}
+            {error && <p className="text-sm text-red-500">{error}</p>}
 
             {/* Image Preview */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {value.map((image, index) => (
                     <div
                         key={image.fileId}
-                        className="relative overflow-hidden rounded-xl border border-border-strong"
+                        className="border-border-strong relative overflow-hidden rounded-xl border"
                     >
                         <Image
-                            urlEndpoint={process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!}
+                            urlEndpoint={
+                                process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!
+                            }
                             src={image.url}
                             alt={image.name}
                             width={160}
@@ -145,14 +136,13 @@ export default function ImageUploader({
                             type="button"
                             disabled={disabled || isUploading}
                             onClick={() => handleRemove(index)}
-                            className="absolute top-2 left-2 rounded-lg bg-red-500 text-white px-2 py-1 text-xs"
+                            className="absolute top-2 left-2 rounded-lg bg-red-500 px-2 py-1 text-xs text-white"
                         >
                             حذف
                         </button>
                     </div>
                 ))}
             </div>
-
         </div>
     );
 }

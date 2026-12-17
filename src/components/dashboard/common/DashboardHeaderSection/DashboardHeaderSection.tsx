@@ -39,12 +39,11 @@ const DashboardHeaderSection = ({
     linkClassName = "",
     linkIcon,
 }: SectionTitleProps) => {
-
-    const Icon = linkIcon ?? Plus
+    const Icon = linkIcon ?? Plus;
 
     return (
         <div
-            className={`text-foreground mb-5 flex select-none items-center justify-between md:mb-8 ${className ? className : ""}`}
+            className={`text-foreground mb-5 flex items-center justify-between select-none md:mb-8 ${className ? className : ""}`}
         >
             <div className="space-y-0.5 md:space-y-1.5">
                 <h2
@@ -75,7 +74,6 @@ const DashboardHeaderSection = ({
                     className={`text-primary lg:hover:bg-primary/10 flex items-center gap-x-1 rounded-lg text-xs transition-colors md:text-sm lg:px-5 lg:py-3.5 ${linkClassName}`}
                     href={href}
                 >
-
                     <Icon className="xs:size-4 size-2.5 md:size-5" size={20} />
 
                     {link}

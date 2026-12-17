@@ -8,14 +8,9 @@ export const productSchema = z.object({
         .min(3, "عنوان محصول باید حداقل ۳ کاراکتر داشته باشد")
         .max(120, "عنوان محصول نمی‌تواند بیشتر از ۱۲۰ کاراکتر باشد"),
 
-    category: z
-        .string()
-        .min(1, "انتخاب دسته‌بندی الزامی است"),
+    category: z.string().min(1, "انتخاب دسته‌بندی الزامی است"),
 
-    subcategory: z
-        .string()
-        .nullable()
-        .default(null),
+    subcategory: z.string().nullable().default(null),
 
     brand: z
         .string()
@@ -77,18 +72,18 @@ export const productSchema = z.object({
                     .string()
                     .trim()
                     .min(1, "مقدار ویژگی الزامی است")
-                    .max(200, "مقدار ویژگی نمی‌تواند بیشتر از ۲۰۰ کاراکتر باشد"),
+                    .max(
+                        200,
+                        "مقدار ویژگی نمی‌تواند بیشتر از ۲۰۰ کاراکتر باشد",
+                    ),
             }),
         )
         .max(30, "حداکثر ۳۰ ویژگی می‌توانید ثبت کنید")
         .default([]),
 
-    status: z
-        .enum(["draft", "published", "archived"])
-        .default("draft"),
+    status: z.enum(["draft", "published", "archived"]).default("draft"),
 
     publishedAt: z.date().nullable().default(null),
-
 });
 
 export type ProductFormValues = z.infer<typeof productSchema>;

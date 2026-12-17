@@ -15,10 +15,7 @@ const ProductSectionsSkeleton = () => {
                 <ProductGridSkeleton />
             </Section>
 
-            <Section
-                title="دسته‌بندی محصولات"
-                desc="قهوه، به سبک سلیقه تو"
-            >
+            <Section title="دسته‌بندی محصولات" desc="قهوه، به سبک سلیقه تو">
                 <CategoriesSectionSkeleton />
             </Section>
 
@@ -27,8 +24,8 @@ const ProductSectionsSkeleton = () => {
                 desc="پیشنهاد قهوه‌خورها ..."
                 actions={
                     <div className="flex animate-pulse gap-2">
-                        <div className="h-10 w-10 rounded-full bg-muted" />
-                        <div className="h-10 w-10 rounded-full bg-muted" />
+                        <div className="bg-muted h-10 w-10 rounded-full" />
+                        <div className="bg-muted h-10 w-10 rounded-full" />
                     </div>
                 }
             >

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
@@ -26,12 +25,12 @@ const ProductAttributes = ({ attributes, onChange }: Props) => {
     const updateAttribute = (
         id: string,
         field: "name" | "value",
-        value: string
+        value: string,
     ) => {
         onChange(
             attributes.map((item) =>
-                item.id === id ? { ...item, [field]: value } : item
-            )
+                item.id === id ? { ...item, [field]: value } : item,
+            ),
         );
     };
 
@@ -40,7 +39,7 @@ const ProductAttributes = ({ attributes, onChange }: Props) => {
     };
 
     return (
-        <div className="flex md:col-span-2 flex-col gap-4 sticky border border-border-strong p-4 h-fit rounded-xl top-3">
+        <div className="border-border-strong sticky top-3 flex h-fit flex-col gap-4 rounded-xl border p-4 md:col-span-2">
             <h3 className="font-bold">ویژگی‌های محصول</h3>
 
             {attributes.map((attribute, index) => (
@@ -68,7 +67,7 @@ const ProductAttributes = ({ attributes, onChange }: Props) => {
                     <button
                         type="button"
                         onClick={() => removeAttribute(attribute.id)}
-                        className="text-foreground/50 hover:text-red-500 transition-colors mt-6"
+                        className="text-foreground/50 mt-6 transition-colors hover:text-red-500"
                     >
                         <Trash2 size={20} />
                     </button>

@@ -4,13 +4,11 @@ import Product from "@/models/Product";
 import { connection } from "next/server";
 
 export const getAdminProducts = async () => {
+    await requireAdmin();
 
-    await requireAdmin()
+    await connectToDb();
 
-    await connectToDb()
-
-
-    const products = await Product.find().sort({createdAt: -1}).lean()
+    const products = await Product.find().sort({ createdAt: -1 }).lean();
 
     return products.map((product) => ({
         id: product._id.toString(),
@@ -34,24 +32,24 @@ export const getAdminProducts = async () => {
     }));
 };
 
-
-
 export const getPublishedProducts = async () => {
+    await connection();
 
-    await connection()
-
-    await connectToDb()
+    await connectToDb();
 
     const products = await Product.find({
-        status: "published"
-    }).lean().populate({
-        path: "category",
-        select: "title slug parent",
-        populate: {
-            path: "parent",
-            select: "title slug"
-        }
-    }).sort({createdAt: -1})
+        status: "published",
+    })
+        .lean()
+        .populate({
+            path: "category",
+            select: "title slug parent",
+            populate: {
+                path: "parent",
+                select: "title slug",
+            },
+        })
+        .sort({ createdAt: -1 });
 
     return products.map((product) => ({
         id: product._id.toString(),
@@ -73,4 +71,46 @@ export const getPublishedProducts = async () => {
         createdAt: product.createdAt,
         updatedAt: product.updatedAt,
     }));
+};
+
+
+
+export const getProductStats = async () => {
+
+    await connectToDb();
+
+    const stats = await Product.aggregate([
+
+        {
+            $group: {
+                _id: null,
+
+                totalProducts: {
+                    $sum: 1,
+                },
+
+                outOfStock: {
+                    $sum: {
+                        $cond: [
+                            {$eq: ["stock", 0]},
+                            1,
+                            0,
+                        ],
+                    },
+                },
+                averageDiscount: {
+                    $avg: "$discountPercent"
+                },
+            },
+        },
+    ]);
+
+    const result = stats[0]
+
+    return {
+        totalProducts: result?.totalProducts ?? 0,
+        outOfStock: result?.outOfStock ?? 0,
+        averageDiscount: Math.round(result?.averageDiscount ?? 0),
+    }
+
 }

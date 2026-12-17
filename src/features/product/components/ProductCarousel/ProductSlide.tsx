@@ -14,7 +14,6 @@ type ProductSlideProps = {
 };
 
 const ProductSlide = ({ onSwiper, products }: ProductSlideProps) => {
-
     return (
         <Swiper
             onSwiper={onSwiper}
@@ -47,14 +46,11 @@ const ProductSlide = ({ onSwiper, products }: ProductSlideProps) => {
             }}
             dir="rtl"
         >
-            {
-                products.map((product) => (
-                    <SwiperSlide key={product.id}>
-                        <ProductCard product={product} />
-                    </SwiperSlide>
-                ))
-            }
-
+            {products.slice(0,8).map((product) => (
+                <SwiperSlide key={product.id}>
+                    <ProductCard product={product} />
+                </SwiperSlide>
+            ))}
         </Swiper>
     );
 };

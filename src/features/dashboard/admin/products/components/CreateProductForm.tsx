@@ -1,6 +1,5 @@
 "use client";
 
-
 import Input from "@/components/ui/Input";
 import SelectBox from "@/components/ui/SelectBox";
 import ProductUploadImage from "@/features/dashboard/admin/categories/components/ui/ProductUploadImage";
@@ -14,7 +13,6 @@ import { ProductFormValues } from "@/features/dashboard/admin/products/schema/pr
 import BouncingDots from "@/components/ui/loading/BouncingDots";
 import ImageUploader from "@/components/ui/ImageUploader";
 import { ImageAsset } from "@/types/image";
-
 
 const initialValues: ProductFormValues = {
     title: "",
@@ -40,7 +38,6 @@ const initialState: ProductState = {
     values: initialValues,
 };
 
-
 type Props = {
     categories: {
         id: string;
@@ -61,20 +58,21 @@ export type ProductAttribute = {
 };
 
 const CreateProductForm = ({ categories }: Props) => {
-    const [state, formAction, isPending] = useActionState(createProduct, initialState);
+    const [state, formAction, isPending] = useActionState(
+        createProduct,
+        initialState,
+    );
     const [values, setValues] = useState<ProductFormValues>(initialValues);
     const [images, setImages] = useState<ImageAsset[]>([]);
     const [attributes, setAttributes] = useState<ProductAttribute[]>([]);
 
     useEffect(() => {
-
         if (!state.values) return;
 
-        setValues({...initialValues, ...state.values});
+        setValues({ ...initialValues, ...state.values });
     }, [state.values]);
 
     useEffect(() => {
-
         if (!state.message) return;
 
         if (state.success) {
@@ -82,21 +80,20 @@ const CreateProductForm = ({ categories }: Props) => {
         } else {
             toast.error(state.message);
         }
-
     }, [state.success, state.message]);
 
     const handleChange = <K extends keyof ProductFormValues>(
         name: K,
-        value: ProductFormValues[K]
+        value: ProductFormValues[K],
     ) => {
-        setValues(prev => ({
+        setValues((prev) => ({
             ...prev,
             [name]: value,
         }));
     };
     const handleNumberChange = (
         name: "price" | "discountPercent" | "stock",
-        value: string
+        value: string,
     ) => {
         const numberValue = Number(value);
 
@@ -104,20 +101,20 @@ const CreateProductForm = ({ categories }: Props) => {
             name,
             value.trim() === "" || !Number.isFinite(numberValue)
                 ? 0
-                : numberValue
+                : numberValue,
         );
     };
 
-    const selectedCategory = categories.find((category) => category.id === values?.category);
+    const selectedCategory = categories.find(
+        (category) => category.id === values?.category,
+    );
 
     const subCategories = selectedCategory?.subCategories ?? [];
 
     return (
         <form action={formAction}>
-            <div className="grid md:grid-cols-5 gap-4">
-
-                <div className="md:col-span-3 border border-border-strong rounded-xl md:sticky top-3 p-5 space-y-5">
-
+            <div className="grid gap-4 md:grid-cols-5">
+                <div className="border-border-strong top-3 space-y-5 rounded-xl border p-5 md:sticky md:col-span-3">
                     <Input
                         name="title"
                         label="نام محصول"
@@ -133,7 +130,9 @@ const CreateProductForm = ({ categories }: Props) => {
                         label="توضیحات کوتاه"
                         className="max-h-30!"
                         placeHolder="معرفی کوتاهی از محصول بنویسید..."
-                        onChange={(value) => handleChange("shortDescription", value)}
+                        onChange={(value) =>
+                            handleChange("shortDescription", value)
+                        }
                         value={values?.shortDescription ?? ""}
                         error={state.errors?.shortDescription?.[0]}
                     />
@@ -146,7 +145,6 @@ const CreateProductForm = ({ categories }: Props) => {
                         value={values?.brand ?? ""}
                         error={state.errors?.brand?.[0]}
                     />
-
 
                     <div className="flex items-center gap-x-3">
                         <SelectBox
@@ -162,14 +160,11 @@ const CreateProductForm = ({ categories }: Props) => {
                             }}
                             value={values?.category}
                             error={state.errors?.category?.[0]}
-                            options={
-                                categories.map((category) => ({
-                                    label: category.title,
-                                    value: category.id,
-                                }))
-                            }
+                            options={categories.map((category) => ({
+                                label: category.title,
+                                value: category.id,
+                            }))}
                             emptyText="دسته‌بندی‌ای وجود ندارد."
-
                         />
 
                         <SelectBox
@@ -193,13 +188,14 @@ const CreateProductForm = ({ categories }: Props) => {
                         />
                     </div>
 
-
                     <div className="flex items-center gap-x-3">
                         <Input
                             name="price"
                             label="قیمت (تومان)"
                             placeHolder="مثال: ۴۵۰۰۰۰"
-                            onChange={(value) => handleNumberChange("price", value)}
+                            onChange={(value) =>
+                                handleNumberChange("price", value)
+                            }
                             value={values?.price ?? 0}
                             error={state.errors?.price?.[0]}
                         />
@@ -208,7 +204,9 @@ const CreateProductForm = ({ categories }: Props) => {
                             name="discountPercent"
                             label="میزان تخفیف (درصد)"
                             placeHolder="مثال: ۱۵"
-                            onChange={(value) => handleNumberChange("discountPercent", value)}
+                            onChange={(value) =>
+                                handleNumberChange("discountPercent", value)
+                            }
                             value={values?.discountPercent ?? 0}
                             error={state.errors?.discountPercent?.[0]}
                         />
@@ -219,7 +217,9 @@ const CreateProductForm = ({ categories }: Props) => {
                             name="stock"
                             label="موجودی انبار"
                             placeHolder="مثال: ۲۵"
-                            onChange={(value) => handleNumberChange("stock", value)}
+                            onChange={(value) =>
+                                handleNumberChange("stock", value)
+                            }
                             value={values?.stock ?? 0}
                             error={state.errors?.stock?.[0]}
                         />
@@ -248,7 +248,7 @@ const CreateProductForm = ({ categories }: Props) => {
                     <div className="flex-between gap-x-3">
                         <label
                             htmlFor="draft"
-                            className="cursor-pointer w-full"
+                            className="w-full cursor-pointer"
                         >
                             <input
                                 type="radio"
@@ -257,21 +257,26 @@ const CreateProductForm = ({ categories }: Props) => {
                                 value="draft"
                                 checked={values.status === "draft"}
                                 className="peer sr-only"
-                                onChange={(event) => handleChange("status", event.currentTarget.value as ProductFormValues["status"])}
+                                onChange={(event) =>
+                                    handleChange(
+                                        "status",
+                                        event.currentTarget
+                                            .value as ProductFormValues["status"],
+                                    )
+                                }
                             />
 
-
-                            <div
-                                className="rounded-xl select-none  flex-center flex-col gap-2 px-4 h-40 border border-border-strong peer-checked:border-3 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-colors ">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>پیش‌نویس</span>
-                                <span className="hidden md:inline text-xs text-center leading-5.5">محصول هنوز در فروشگاه نمایش داده نمی‌شود.</span>
+                                <span className="hidden text-center text-xs leading-5.5 md:inline">
+                                    محصول هنوز در فروشگاه نمایش داده نمی‌شود.
+                                </span>
                             </div>
-
                         </label>
 
                         <label
                             htmlFor="published"
-                            className="cursor-pointer w-full"
+                            className="w-full cursor-pointer"
                         >
                             <input
                                 type="radio"
@@ -280,19 +285,26 @@ const CreateProductForm = ({ categories }: Props) => {
                                 value="published"
                                 className="peer sr-only"
                                 checked={values.status === "published"}
-                                onChange={(event) => handleChange("status", event.currentTarget.value as ProductFormValues["status"])}
+                                onChange={(event) =>
+                                    handleChange(
+                                        "status",
+                                        event.currentTarget
+                                            .value as ProductFormValues["status"],
+                                    )
+                                }
                             />
 
-                            <div
-                                className="rounded-xl flex-center select-none  flex-col gap-2 px-4 h-40 border border-border-strong peer-checked:border-3 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-colors ">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>انتشار</span>
-                                <span className="hidden md:inline text-xs text-center leading-5.5">محصول در فروشگاه برای کاربران نمایش داده می‌شود.</span>
+                                <span className="hidden text-center text-xs leading-5.5 md:inline">
+                                    محصول در فروشگاه برای کاربران نمایش داده
+                                    می‌شود.
+                                </span>
                             </div>
-
                         </label>
                         <label
                             htmlFor="archived"
-                            className="cursor-pointer w-full"
+                            className="w-full cursor-pointer"
                         >
                             <input
                                 type="radio"
@@ -301,19 +313,23 @@ const CreateProductForm = ({ categories }: Props) => {
                                 value="archived"
                                 className="peer sr-only"
                                 checked={values.status === "archived"}
-                                onChange={(event) => handleChange("status", event.currentTarget.value as ProductFormValues["status"])}
+                                onChange={(event) =>
+                                    handleChange(
+                                        "status",
+                                        event.currentTarget
+                                            .value as ProductFormValues["status"],
+                                    )
+                                }
                             />
 
-                            <div
-                                className="rounded-xl flex-center select-none flex-col gap-2 px-4 h-40 border border-border-strong peer-checked:border-3 peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary transition-colors ">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>آرشیو</span>
-                                <span
-                                    className="hidden md:inline text-xs text-center leading-5.5">محصول از نمایش در فروشگاه مخفی می‌شود</span>
+                                <span className="hidden text-center text-xs leading-5.5 md:inline">
+                                    محصول از نمایش در فروشگاه مخفی می‌شود
+                                </span>
                             </div>
-
                         </label>
                     </div>
-
 
                     <ImageUploader
                         value={values.images}
@@ -329,19 +345,27 @@ const CreateProductForm = ({ categories }: Props) => {
                         value={JSON.stringify(values.images)}
                         readOnly
                     />
-
                 </div>
 
                 <ProductAttributes
-                    attributes={values.attributes as (ProductFormValues["attributes"][number] & { id: string })[]}
-                    onChange={(attributes) => handleChange("attributes", attributes)}
+                    attributes={
+                        values.attributes as (ProductFormValues["attributes"][number] & {
+                            id: string;
+                        })[]
+                    }
+                    onChange={(attributes) =>
+                        handleChange("attributes", attributes)
+                    }
                 />
             </div>
 
-            <Button type="submit" className="mb-14 mt-6 md:mb-0 md:mt-8 w-full" size="lg">
-                {isPending ? <BouncingDots/> : "ایجاد محصول"}
+            <Button
+                type="submit"
+                className="mt-6 mb-14 w-full md:mt-8 md:mb-0"
+                size="lg"
+            >
+                {isPending ? <BouncingDots /> : "ایجاد محصول"}
             </Button>
-
         </form>
     );
 };

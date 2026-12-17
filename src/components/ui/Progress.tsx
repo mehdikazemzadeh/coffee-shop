@@ -1,13 +1,9 @@
-
 type ProgressProps = {
     value: number;
     className?: string;
 };
 
-export default function Progress({
-                                     value,
-                                     className = "",
-                                 }: ProgressProps) {
+export default function Progress({ value, className = "" }: ProgressProps) {
     const progress = Math.min(100, Math.max(0, value));
 
     return (
@@ -19,7 +15,7 @@ export default function Progress({
             aria-valuemax={100}
         >
             <div
-                className="h-full rounded-full bg-primary transition-all duration-300 ease-out"
+                className="bg-primary h-full rounded-full transition-all duration-300 ease-out"
                 style={{ width: `${progress}%` }}
             />
         </div>

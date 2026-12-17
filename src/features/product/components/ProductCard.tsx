@@ -8,16 +8,26 @@ type ProductCardProps = {
 };
 
 const ProductCard = ({ product }: ProductCardProps) => {
-
     const hasDiscount = product.discountPercent > 0;
 
-    const discountPrice = hasDiscount ? product.price * (1 - product.discountPercent / 100) : product.price;
+    const discountPrice = hasDiscount
+        ? product.price * (1 - product.discountPercent / 100)
+        : product.price;
 
     const isAvailable = product.stock > 0;
 
+    const roast = product.attributes.find((item) => {
+        item.name === "roast";
+    });
+
+    const bitterness = product.attributes.find((item) => {
+        item.name === "bitterness";
+    });
+
     return (
         <div
-            className={`bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col overflow-hidden rounded-2xl p-3 md:p-5 ${!isAvailable ? "opacity-50" : ""}`}>
+            className={`bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col overflow-hidden rounded-2xl p-3 md:p-5 ${!isAvailable ? "opacity-50" : ""}`}
+        >
             <Link href={`/products/${product.slug}`}>
                 <Image
                     width={260}
@@ -30,26 +40,41 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
             <div className="mt-2 md:mt-5">
                 <h3 className="hover:text-primary text-sm font-medium transition-colors md:text-base">
-                    <Link className="line-clamp-2" href={`/products/${product.slug}`}>
+                    <Link
+                        className="line-clamp-2"
+                        href={`/products/${product.slug}`}
+                    >
                         {product.title}
                     </Link>
                 </h3>
-
                 <div
                     className="border-b-border-default mt-2 mb-3 flex flex-row items-center justify-center gap-x-1 gap-y-2 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
-                    <span
-                        className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
-                        <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5" />
-                        رست متوسط
-                    </span>
-                    <span
-                        className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
-                        <Gauge
-                            className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5"
-                            size={18}
-                        />
-                        تلخی: ۳ از ۱۰
-                    </span>
+
+
+                    {
+                        roast && (
+                            <span
+                                className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
+                                 <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5" />
+                                {roast.value}
+                             </span>
+                        )
+                    }
+
+                    {
+                        bitterness && (
+                            <span
+                                className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
+                                <Gauge
+                                    className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5"
+                                    size={18}
+                                />
+                                تلخی: {bitterness.value}
+                            </span>
+                        )
+                    }
+
+
                 </div>
 
                 <div className="flex-between xl:items-end">
@@ -67,35 +92,27 @@ const ProductCard = ({ product }: ProductCardProps) => {
                             <span className="font-xs font-normal">تومان</span>
                         </span>
                     </div>
-                    {
-                        isAvailable && (
-                            <span className="bg-status-success-bg text-status-success-text hidden rounded-full px-2.5 py-1.5 text-sm xl:block">
-                                موجود در انبار
-                            </span>
-                        )
-                    }
-
-
+                    {isAvailable && (
+                        <span
+                            className="bg-status-success-bg text-status-success-text hidden rounded-full px-2.5 py-1.5 text-sm xl:block">
+                            موجود در انبار
+                        </span>
+                    )}
                 </div>
 
-
-                {
-                    !isAvailable && (
-                        <span className="text-status-error-text text-center mx-auto">فعلا موجود نیست</span>
-                    )
-                }
+                {!isAvailable && (
+                    <span className="text-status-error-text mx-auto text-center">
+                        فعلا موجود نیست
+                    </span>
+                )}
             </div>
 
-            {
-                hasDiscount  && (
-                    <span
-                        className="bg-status-success-text/10 text-status-success-text absolute top-3 right-3 rounded-full px-4 py-1.5 text-sm">
-                        {product.discountPercent}% تخفیف
-                    </span>
-                )
-            }
-
-
+            {hasDiscount && (
+                <span
+                    className="bg-status-success-text/10 text-status-success-text absolute top-3 right-3 rounded-full px-4 py-1.5 text-sm">
+                    {product.discountPercent}% تخفیف
+                </span>
+            )}
         </div>
     );
 };

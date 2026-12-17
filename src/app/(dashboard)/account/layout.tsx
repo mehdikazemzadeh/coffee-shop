@@ -11,14 +11,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             sidebar={
                 <DashboardSidebarContent
                     navigation={accountNavigation}
-                    basePath="/admin"
+                    basePath="/account"
                 />
             }
         >
             <main className="w-full">
-                <section className="bg-bg-surface border-border-strong shadow-normal mt-6 w-full rounded-2xl p-8 md:border lg:mt-4 lg:rounded-2xl xl:mt-8">
+                <section
+                    className="bg-bg-surface border-border-strong shadow-normal mt-6 w-full rounded-2xl p-8 md:border lg:mt-4 lg:rounded-2xl xl:mt-8">
                     <Suspense fallback={<DashboardSkeleton />}>
-                        <DashboardGuard>{children}</DashboardGuard>
+                        <DashboardGuard>
+                            {children}
+                        </DashboardGuard>
                     </Suspense>
                 </section>
             </main>

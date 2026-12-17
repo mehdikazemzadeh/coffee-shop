@@ -12,7 +12,7 @@ const DashboardSidebarHeader = async () => {
         .join(" ");
 
     return (
-        <div className="border-b-border-default relative select-none mb-6 flex min-w-0 items-center gap-x-3 border-b pb-6">
+        <div className="border-b-border-default relative mb-6 flex min-w-0 items-center gap-x-3 border-b pb-6 select-none">
             <div className="flex size-12">
                 {session?.user.image ? (
                     <Image

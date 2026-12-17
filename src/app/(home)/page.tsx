@@ -9,7 +9,6 @@ import ProductSections from "@/features/product/components/ProductSections";
 import ProductSectionsSkeleton from "@/features/product/components/ProductSectionsSkeleton";
 
 const Page = async () => {
-
     return (
         <>
             <Hero />
@@ -17,10 +16,7 @@ const Page = async () => {
                 <MainBgSvg />
 
                 <div className="relative z-10">
-
-                    <Suspense
-                        fallback={<ProductSectionsSkeleton/>}
-                    >
+                    <Suspense fallback={<ProductSectionsSkeleton />}>
                         <ProductSections />
                     </Suspense>
 

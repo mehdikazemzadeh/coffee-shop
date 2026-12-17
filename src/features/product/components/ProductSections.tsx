@@ -5,9 +5,7 @@ import CategoriesSection from "@/components/sections/CategoriesSection";
 import ProductCarouselSection from "@/features/product/components/ProductCarousel/ProductCarouselSection";
 
 const ProductSections = async () => {
-
-    const products = await getPublishedProducts()
-
+    const products = await getPublishedProducts();
 
     return (
         <>
@@ -20,10 +18,7 @@ const ProductSections = async () => {
                 <ProductGrid products={products} />
             </Section>
 
-            <Section
-                title="دسته‌بندی محصولات"
-                desc="قهوه، به سبک سلیقه تو"
-            >
+            <Section title="دسته‌بندی محصولات" desc="قهوه، به سبک سلیقه تو">
                 <CategoriesSection />
             </Section>
 

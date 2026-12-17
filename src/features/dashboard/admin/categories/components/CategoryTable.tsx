@@ -52,13 +52,11 @@ const CategoryTable = async () => {
                                         <TableCell>22</TableCell>
                                         <TableCell>
                                             {category.isActive ? (
-                                                <span
-                                                    className="rounded-full select-none bg-green-600/10 px-2.5 py-1.5 text-green-600">
+                                                <span className="rounded-full bg-green-600/10 px-2.5 py-1.5 text-green-600 select-none">
                                                     فعال
                                                 </span>
                                             ) : (
-                                                <span
-                                                    className="rounded-full select-none bg-slate-500/10 px-2.5 py-1.5 text-slate-500 dark:bg-slate-300/10 dark:text-slate-300">
+                                                <span className="rounded-full bg-slate-500/10 px-2.5 py-1.5 text-slate-500 select-none dark:bg-slate-300/10 dark:text-slate-300">
                                                     غیرفعال
                                                 </span>
                                             )}
@@ -91,13 +89,11 @@ const CategoryTable = async () => {
                                             <TableCell>22</TableCell>
                                             <TableCell>
                                                 {subCategory.isActive ? (
-                                                    <span
-                                                        className="rounded-full select-none bg-green-600/10 px-2.5 py-1.5 text-green-600">
+                                                    <span className="rounded-full bg-green-600/10 px-2.5 py-1.5 text-green-600 select-none">
                                                         فعال
                                                     </span>
                                                 ) : (
-                                                    <span
-                                                        className="rounded-full select-none bg-slate-500/10 px-2.5 py-1.5 text-slate-500 dark:bg-slate-300/10 dark:text-slate-300">
+                                                    <span className="rounded-full bg-slate-500/10 px-2.5 py-1.5 text-slate-500 select-none dark:bg-slate-300/10 dark:text-slate-300">
                                                         غیرفعال
                                                     </span>
                                                 )}

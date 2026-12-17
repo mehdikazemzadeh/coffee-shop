@@ -1,17 +1,17 @@
 "use server";
 
 import { requireAdmin } from "@/lib/auth/auth-guard";
-import { ProductFormValues, productSchema } from "@/features/dashboard/admin/products/schema/product.schema";
+import {
+    ProductFormValues,
+    productSchema,
+} from "@/features/dashboard/admin/products/schema/product.schema";
 import { connectToDb } from "@/lib/db/db";
 import { createSlug } from "@/lib/utils/create-slug";
 import Product from "@/models/Product";
 import { revalidatePath } from "next/cache";
 import { ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
 
-const getJsonField = (
-    formData: FormData,
-    name: string
-): unknown => {
+const getJsonField = (formData: FormData, name: string): unknown => {
     const value = formData.get(name);
 
     if (typeof value !== "string") return [];
@@ -23,8 +23,10 @@ const getJsonField = (
     }
 };
 
-export const createProduct = async (state: ProductState, formData: FormData): Promise<ProductState> => {
-
+export const createProduct = async (
+    state: ProductState,
+    formData: FormData,
+): Promise<ProductState> => {
     await requireAdmin();
 
     const rawData = {
@@ -46,9 +48,7 @@ export const createProduct = async (state: ProductState, formData: FormData): Pr
 
     const validateFields = productSchema.safeParse(rawData);
 
-
     if (!validateFields.success) {
-
         return {
             success: false,
             message: "لطفاً خطاهای فرم را برطرف کنید.",
@@ -56,7 +56,6 @@ export const createProduct = async (state: ProductState, formData: FormData): Pr
             values: rawData as Partial<ProductFormValues>,
         };
     }
-
 
     const slug = createSlug(validateFields.data.title);
 
@@ -84,15 +83,16 @@ export const createProduct = async (state: ProductState, formData: FormData): Pr
         }
         const parsedData = productSchema.parse(rawData);
 
-        const cleanAttributes = parsedData.attributes.map(({ name, value }) => ({
-            name,
-            value,
-        }));
+        const cleanAttributes = parsedData.attributes.map(
+            ({ name, value }) => ({
+                name,
+                value,
+            }),
+        );
 
         await Product.create({ ...validateFields.data, slug });
 
         revalidatePath("/admin/products");
-
 
         return {
             success: true,
@@ -126,5 +126,4 @@ export const createProduct = async (state: ProductState, formData: FormData): Pr
             values: rawData as Partial<ProductFormValues>,
         };
     }
-
 };

@@ -68,17 +68,13 @@ const SelectBox = ({
             {label && (
                 <label
                     htmlFor={name}
-                    className="mb-2 block text-xs select-none text-foreground/80 font-medium"
+                    className="text-foreground/80 mb-2 block text-xs font-medium select-none"
                 >
                     {label}
                 </label>
             )}
 
-            <input
-                type="hidden"
-                name={name}
-                value={value}
-            />
+            <input type="hidden" name={name} value={value} />
             <button
                 id={name}
                 type="button"
@@ -92,7 +88,11 @@ const SelectBox = ({
                         : "border-border-default focus:border-primary"
                 } bg-bg-surface text-foreground disabled:cursor-not-allowed disabled:opacity-50`}
             >
-                <span className={!selectedOption ? "text-foreground/50 text-xs" : ""}>
+                <span
+                    className={
+                        !selectedOption ? "text-foreground/50 text-xs" : ""
+                    }
+                >
                     {selectedOption?.label ?? placeholder}
                 </span>
 
