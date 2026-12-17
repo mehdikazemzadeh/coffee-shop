@@ -1,5 +1,13 @@
 import { ProductFormValues } from "@/features/dashboard/admin/products/schema/product.schema";
 
+export type ProductImage = {
+    fileId: string;
+    url: string;
+    name: string;
+    width: number;
+    height: number;
+};
+
 export type Product = {
     id: string;
     title: string;
@@ -9,7 +17,7 @@ export type Product = {
     brand: string;
     shortDescription: string;
     description: string;
-    images: string[];
+    images: ProductImage[];
     price: number;
     discountPercent: number;
     stock: number;

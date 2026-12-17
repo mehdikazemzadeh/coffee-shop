@@ -1,0 +1,76 @@
+import { connectToDb } from "@/lib/db/db";
+import { requireAdmin } from "@/lib/auth/auth-guard";
+import Product from "@/models/Product";
+import { connection } from "next/server";
+
+export const getAdminProducts = async () => {
+
+    await requireAdmin()
+
+    await connectToDb()
+
+
+    const products = await Product.find().sort({createdAt: -1}).lean()
+
+    return products.map((product) => ({
+        id: product._id.toString(),
+        title: product.title,
+        slug: product.slug,
+        category: product.category,
+        subcategory: product.subcategory,
+        brand: product.brand,
+        shortDescription: product.shortDescription,
+        description: product.description,
+        images: product.images,
+        price: product.price,
+        discountPercent: product.discountPercent,
+        stock: product.stock,
+        sku: product.sku,
+        attributes: product.attributes,
+        status: product.status,
+        publishedAt: product.publishedAt,
+        createdAt: product.createdAt,
+        updatedAt: product.updatedAt,
+    }));
+};
+
+
+
+export const getPublishedProducts = async () => {
+
+    await connection()
+
+    await connectToDb()
+
+    const products = await Product.find({
+        status: "published"
+    }).lean().populate({
+        path: "category",
+        select: "title slug parent",
+        populate: {
+            path: "parent",
+            select: "title slug"
+        }
+    }).sort({createdAt: -1})
+
+    return products.map((product) => ({
+        id: product._id.toString(),
+        title: product.title,
+        slug: product.slug,
+        category: product.category?._id.toString() ?? "",
+        subcategory: product.subcategory?.toString() ?? null,
+        brand: product.brand,
+        shortDescription: product.shortDescription,
+        description: product.description,
+        images: product.images,
+        price: product.price,
+        discountPercent: product.discountPercent,
+        stock: product.stock,
+        sku: product.sku,
+        attributes: product.attributes,
+        status: product.status,
+        publishedAt: product.publishedAt,
+        createdAt: product.createdAt,
+        updatedAt: product.updatedAt,
+    }));
+}

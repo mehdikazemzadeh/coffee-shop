@@ -1,14 +1,15 @@
 import Hero from "@/features/home/components/Hero/Hero";
 import Section from "@/components/sections/Section";
-import ProductGrid from "@/features/product/components/ProductGrid/ProductGrid";
-import CategoriesSection from "@/components/sections/CategoriesSection";
-import ProductCarouselSection from "@/features/product/components/ProductCarousel/ProductCarouselSection";
 import BlogCardSection from "@/features/blog/components/BlogSection/BlogCardSection";
 import StoreBenefits from "@/features/home/components/StoreBenefits/StoreBenefits";
 import SeoSection from "@/features/home/components/SeoSection/SeoSection";
 import MainBgSvg from "@/features/home/components/Hero/MainBgSvg";
+import { Suspense } from "react";
+import ProductSections from "@/features/product/components/ProductSections";
+import ProductSectionsSkeleton from "@/features/product/components/ProductSectionsSkeleton";
 
-const Page = () => {
+const Page = async () => {
+
     return (
         <>
             <Hero />
@@ -16,23 +17,12 @@ const Page = () => {
                 <MainBgSvg />
 
                 <div className="relative z-10">
-                    <Section
-                        title="جدیدترین محصولات"
-                        desc="فرآوری شده از دانه قهوه"
-                        link="مشاهده همه محصولات"
-                        href="/shop"
-                    >
-                        <ProductGrid />
-                    </Section>
 
-                    <Section
-                        title="دسته‌بندی محصولات"
-                        desc="قهوه، به سبک سلیقه تو"
+                    <Suspense
+                        fallback={<ProductSectionsSkeleton/>}
                     >
-                        <CategoriesSection />
-                    </Section>
-
-                    <ProductCarouselSection />
+                        <ProductSections />
+                    </Suspense>
 
                     <Section
                         title="مطالب خواندنی"

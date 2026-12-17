@@ -6,8 +6,13 @@ import type { Swiper as SwiperType } from "swiper";
 import Section from "@/components/sections/Section";
 import ProductSlide from "./ProductSlide";
 import CarouselButton from "./CarouselButton";
+import { Product } from "@/features/dashboard/admin/products/types/poroduct.type";
 
-const ProductCarouselSection = () => {
+type ProductCarouselSectionProps = {
+    products: Product[];
+};
+
+const ProductCarouselSection = ({products}: ProductCarouselSectionProps) => {
     const [swiper, setSwiper] = useState<SwiperType | null>(null);
 
     return (
@@ -16,7 +21,7 @@ const ProductCarouselSection = () => {
             desc="پیشنهاد قهوه‌خورها ..."
             actions={<CarouselButton swiper={swiper} />}
         >
-            <ProductSlide onSwiper={setSwiper} />
+            <ProductSlide products={products} onSwiper={setSwiper} />
         </Section>
     );
 };

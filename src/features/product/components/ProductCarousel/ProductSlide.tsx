@@ -6,12 +6,15 @@ import type { Swiper as SwiperType } from "swiper";
 import ProductCard from "@/features/product/components/ProductCard";
 
 import "swiper/css";
+import { Product } from "@/features/dashboard/admin/products/types/poroduct.type";
 
 type ProductSlideProps = {
     onSwiper: (swiper: SwiperType) => void;
+    products: Product[];
 };
 
-const ProductSlide = ({ onSwiper }: ProductSlideProps) => {
+const ProductSlide = ({ onSwiper, products }: ProductSlideProps) => {
+
     return (
         <Swiper
             onSwiper={onSwiper}
@@ -44,11 +47,14 @@ const ProductSlide = ({ onSwiper }: ProductSlideProps) => {
             }}
             dir="rtl"
         >
-            {Array.from({ length: 8 }).map((_, index) => (
-                <SwiperSlide key={index}>
-                    <ProductCard />
-                </SwiperSlide>
-            ))}
+            {
+                products.map((product) => (
+                    <SwiperSlide key={product.id}>
+                        <ProductCard product={product} />
+                    </SwiperSlide>
+                ))
+            }
+
         </Swiper>
     );
 };
