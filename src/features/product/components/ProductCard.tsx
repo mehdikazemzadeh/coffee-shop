@@ -16,17 +16,17 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
     const isAvailable = product.stock > 0;
 
-    const roast = product.attributes.find((item) => {
-        item.name === "roast";
-    });
+    const roast = product.attributes.find(
+        (item) => item.name.trim() === "رست",
+    );
 
-    const bitterness = product.attributes.find((item) => {
-        item.name === "bitterness";
-    });
+    const bitterness = product.attributes.find(
+        (item) => item.name.trim() === "تلخی",
+    );
 
-    return (
+        return (
         <div
-            className={`bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col overflow-hidden rounded-2xl p-3 md:p-5 ${!isAvailable ? "opacity-50" : ""}`}
+            className={`bg-bg-surface flex-center shadow-normal relative min-w-0 flex-col overflow-hidden rounded-2xl p-3 md:p-5 `}
         >
             <Link href={`/products/${product.slug}`}>
                 <Image
@@ -77,8 +77,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
                 </div>
 
-                <div className="flex-between xl:items-end">
-                    <div className="flex items-center gap-x-3 gap-y-1 xl:flex-col-reverse xl:gap-x-2">
+
+                {
+                    isAvailable ? (
+                        <div className="flex-between xl:items-end ">
+                            <div className="flex items-center gap-x-3 gap-y-1 xl:flex-col-reverse xl:gap-x-2">
                         <span className="text-md shrink-0 font-semibold text-teal-700 lg:text-xl dark:text-teal-600">
                             {discountPrice}{" "}
                             <span className="text-xs font-normal md:text-sm">
@@ -86,28 +89,28 @@ const ProductCard = ({ product }: ProductCardProps) => {
                             </span>
                         </span>
 
-                        {/*  Discount    */}
-                        <span className="text-text-disabled shrink-0 text-xs line-through md:text-sm">
+                                {/*  Discount    */}
+                                <span className="text-text-disabled shrink-0 text-xs line-through md:text-sm">
                             {product.price}{" "}
-                            <span className="font-xs font-normal">تومان</span>
+                                    <span className="font-xs font-normal">تومان</span>
                         </span>
-                    </div>
-                    {isAvailable && (
-                        <span
-                            className="bg-status-success-bg text-status-success-text hidden rounded-full px-2.5 py-1.5 text-sm xl:block">
+                            </div>
+                            {isAvailable && (
+                                <span
+                                    className="bg-status-success-bg text-status-success-text hidden rounded-full px-2.5 py-1.5 text-sm xl:block">
                             موجود در انبار
                         </span>
-                    )}
-                </div>
-
-                {!isAvailable && (
-                    <span className="text-status-error-text mx-auto text-center">
+                            )}
+                        </div>
+                    ) : (
+                        <span className="text-status-error-text block mx-auto text-center">
                         فعلا موجود نیست
                     </span>
-                )}
+                    )
+                }
             </div>
 
-            {hasDiscount && (
+            {hasDiscount && isAvailable && (
                 <span
                     className="bg-status-success-text/10 text-status-success-text absolute top-3 right-3 rounded-full px-4 py-1.5 text-sm">
                     {product.discountPercent}% تخفیف

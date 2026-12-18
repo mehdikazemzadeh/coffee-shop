@@ -43,7 +43,7 @@ const Page = () => {
 
                 {/* Action */}
                 <Link
-                    href="/public"
+                    href="/"
                     replace
                     className="bg-primary text-primary-foreground hover:bg-action-primary-hover mt-9 inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold shadow-sm transition-all hover:shadow-md active:scale-[0.98]"
                 >

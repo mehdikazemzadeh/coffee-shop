@@ -81,14 +81,6 @@ export const createProduct = async (
                 values: rawData as Partial<ProductFormValues>,
             };
         }
-        const parsedData = productSchema.parse(rawData);
-
-        const cleanAttributes = parsedData.attributes.map(
-            ({ name, value }) => ({
-                name,
-                value,
-            }),
-        );
 
         await Product.create({ ...validateFields.data, slug });
 

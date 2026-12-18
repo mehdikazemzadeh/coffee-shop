@@ -347,6 +347,17 @@ const CreateProductForm = ({ categories }: Props) => {
                     />
                 </div>
 
+                <input
+                    type="hidden"
+                    name="attributes"
+                    value={JSON.stringify(
+                        values.attributes.map(({ name, value }) => ({
+                            name,
+                            value,
+                        })),
+                    )}
+                    readOnly
+                />
                 <ProductAttributes
                     attributes={
                         values.attributes as (ProductFormValues["attributes"][number] & {

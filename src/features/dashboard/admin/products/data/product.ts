@@ -39,6 +39,7 @@ export const getPublishedProducts = async () => {
 
     const products = await Product.find({
         status: "published",
+        stock: {$gt: 0},
     })
         .lean()
         .populate({
@@ -76,7 +77,6 @@ export const getPublishedProducts = async () => {
 
 
 export const getProductStats = async () => {
-
     await connectToDb();
 
     const stats = await Product.aggregate([
