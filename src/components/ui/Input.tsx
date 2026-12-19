@@ -16,6 +16,7 @@ type InputType = {
     error?: string;
     icon?: React.ReactNode;
     className?: string;
+    classNameWrapper?: string;
 };
 
 const Input = ({
@@ -31,6 +32,7 @@ const Input = ({
     error,
     icon,
     className,
+    classNameWrapper = ""
 }: InputType) => {
     const uniqueID = useId();
     const [showPassword, setShowPassword] = useState(false);
@@ -43,6 +45,7 @@ const Input = ({
     const wrapperClassName = `
         min-w-0 w-full space-y-3
         ${fullWidth ? "col-span-full" : ""}
+        ${classNameWrapper}
     `;
 
     const inputClassName = `

@@ -19,6 +19,7 @@ type SelectBoxProps = {
     disabled?: boolean;
     className?: string;
     emptyText?: string;
+    selectedLabelPrefix?: string;
 };
 
 const SelectBox = ({
@@ -32,6 +33,7 @@ const SelectBox = ({
     disabled = false,
     className = "",
     emptyText = "",
+    selectedLabelPrefix = ""
 }: SelectBoxProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -93,7 +95,7 @@ const SelectBox = ({
                         !selectedOption ? "text-foreground/50 text-xs" : ""
                     }
                 >
-                    {selectedOption?.label ?? placeholder}
+                    {selectedOption ? `${selectedLabelPrefix}${selectedOption.label}` : placeholder}
                 </span>
 
                 <ChevronDown

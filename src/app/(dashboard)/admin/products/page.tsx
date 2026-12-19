@@ -1,8 +1,7 @@
-import Input from "@/components/ui/Input";
-import { SearchIcon } from "lucide-react";
 import DashboardHeaderSection from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSection";
 import ProductHeroBoxWrapper from "@/features/dashboard/admin/products/components/ProductHeroBoxWrapper";
 import { Suspense } from "react";
+import FilterProductsWrapper from "@/features/dashboard/admin/products/components/FilterProductsWrapper";
 
 const Page = () => {
     return (
@@ -16,15 +15,13 @@ const Page = () => {
 
             <Suspense fallback={null}>
                 <ProductHeroBoxWrapper/>
+            </Suspense>
+
+            <Suspense fallback={null}>
+                <FilterProductsWrapper/>
 
             </Suspense>
 
-            <Input
-                className="h-13!"
-                icon={<SearchIcon />}
-                placeHolder="جستجو در دسته بندی ها ..."
-                name="search"
-            />
 
             <div className="border-border-strong overflow-hidden rounded-xl border"></div>
         </div>
