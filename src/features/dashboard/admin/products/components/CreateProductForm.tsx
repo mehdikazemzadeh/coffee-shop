@@ -63,13 +63,18 @@ const CreateProductForm = ({ categories }: Props) => {
         initialState,
     );
     const [values, setValues] = useState<ProductFormValues>(initialValues);
-    const [images, setImages] = useState<ImageAsset[]>([]);
-    const [attributes, setAttributes] = useState<ProductAttribute[]>([]);
 
     useEffect(() => {
         if (!state.values) return;
 
-        setValues({ ...initialValues, ...state.values });
+        setValues({
+            ...initialValues,
+            ...state.values,
+            attributes: (state.values.attributes ?? []).map((attribute) => ({
+                ...attribute,
+                id: crypto.randomUUID(),
+            })),
+        });
     }, [state.values]);
 
     useEffect(() => {

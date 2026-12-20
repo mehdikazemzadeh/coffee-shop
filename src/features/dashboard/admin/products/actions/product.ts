@@ -43,7 +43,6 @@ export const createProduct = async (
         sku: formData.get("sku") || "",
         attributes: getJsonField(formData, "attributes"),
         status: formData.get("status") || "draft",
-        publishedAt: null,
     };
 
     const validateFields = productSchema.safeParse(rawData);
@@ -82,7 +81,9 @@ export const createProduct = async (
             };
         }
 
-        await Product.create({ ...validateFields.data, slug });
+        const publishedAt = validateFields.data.status === "published" ? new Date() : null;
+
+        await Product.create({ ...validateFields.data, slug , publishedAt});
 
         revalidatePath("/admin/products");
 

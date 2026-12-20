@@ -17,11 +17,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
     const isAvailable = product.stock > 0;
 
     const roast = product.attributes.find(
-        (item) => item.name.trim() === "رست",
+        (item) => item.name.trim().includes("رست"),
     );
 
     const bitterness = product.attributes.find(
-        (item) => item.name.trim() === "تلخی",
+        (item) => item.name.trim().includes("تلخی"),
     );
 
         return (
@@ -48,14 +48,14 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     </Link>
                 </h3>
                 <div
-                    className="border-b-border-default mt-2 mb-3 flex flex-row items-center justify-center gap-x-1 gap-y-2 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2">
+                    className="border-b-border-default mt-2 mb-3 flex flex-row items-center justify-center gap-x-1 gap-y-2 border-b pb-3 md:mt-4 md:mb-4 md:pb-4 2xl:gap-x-2 lg:mt-6">
 
 
                     {
                         roast && (
                             <span
-                                className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
-                                 <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5" />
+                                className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-2 text-[11px]!  font-medium md:text-sm">
+                                 <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4" />
                                 {roast.value}
                              </span>
                         )
@@ -64,10 +64,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     {
                         bitterness && (
                             <span
-                                className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-medium md:text-sm">
+                                className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-2 text-[11px]! font-medium md:text-sm">
                                 <Gauge
-                                    className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4.5"
-                                    size={18}
+                                    className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4"
                                 />
                                 تلخی: {bitterness.value}
                             </span>
@@ -83,7 +82,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
                         <div className="flex-between xl:items-end ">
                             <div className="flex items-center gap-x-3 gap-y-1 xl:flex-col-reverse xl:gap-x-2">
                         <span className="text-md shrink-0 font-semibold text-teal-700 lg:text-xl dark:text-teal-600">
-                            {discountPrice}{" "}
+                            {discountPrice.toLocaleString()}{" "}
                             <span className="text-xs font-normal md:text-sm">
                                 تومان
                             </span>
@@ -91,7 +90,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
                                 {/*  Discount    */}
                                 <span className="text-text-disabled shrink-0 text-xs line-through md:text-sm">
-                            {product.price}{" "}
+                            {product.price.toLocaleString()}{" "}
                                     <span className="font-xs font-normal">تومان</span>
                         </span>
                             </div>
