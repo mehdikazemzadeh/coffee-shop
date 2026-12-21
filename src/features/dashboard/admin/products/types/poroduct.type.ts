@@ -8,12 +8,17 @@ export type ProductImage = {
     height: number;
 };
 
+export type ProductCategory = {
+    id: string;
+    label: string;
+};
+
 export type Product = {
     id: string;
     title: string;
     slug: string;
-    category: string;
-    subcategory: string | null;
+    category: ProductCategory;
+    subcategory: ProductCategory | null;
     brand: string;
     shortDescription: string;
     description: string;

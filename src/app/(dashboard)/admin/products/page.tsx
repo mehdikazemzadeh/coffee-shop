@@ -2,6 +2,7 @@ import DashboardHeaderSection from "@/components/dashboard/common/DashboardHeade
 import ProductHeroBoxWrapper from "@/features/dashboard/admin/products/components/ProductHeroBoxWrapper";
 import { Suspense } from "react";
 import FilterProductsWrapper from "@/features/dashboard/admin/products/components/FilterProductsWrapper";
+import DashboardProductCardWrapper from "@/features/dashboard/admin/products/components/DashboardProductCardWrapper";
 
 const Page = () => {
     return (
@@ -19,11 +20,11 @@ const Page = () => {
 
             <Suspense fallback={null}>
                 <FilterProductsWrapper/>
-
             </Suspense>
 
 
-            <div className="border-border-strong overflow-hidden rounded-xl border"></div>
+                <DashboardProductCardWrapper/>
+
         </div>
     );
 };

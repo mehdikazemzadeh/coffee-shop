@@ -8,14 +8,24 @@ export const getAdminProducts = async () => {
 
     await connectToDb();
 
-    const products = await Product.find().sort({ createdAt: -1 }).lean();
+    const products = await Product.find().populate("category", "label")
+        .populate("subcategory", "label").sort({ createdAt: -1 }).lean();
 
     return products.map((product) => ({
         id: product._id.toString(),
         title: product.title,
         slug: product.slug,
-        category: product.category,
-        subcategory: product.subcategory,
+
+        category: product.category && {
+            id: product.category._id.toString(),
+            label: product.category.label,
+        },
+
+        subcategory: product.subcategory ? {
+            id: product.subcategory._id.toString(),
+            label: product.subcategory.label,
+        } : null,
+
         brand: product.brand,
         shortDescription: product.shortDescription,
         description: product.description,
@@ -39,7 +49,7 @@ export const getPublishedProducts = async () => {
 
     const products = await Product.find({
         status: "published",
-        stock: {$gt: 0},
+        stock: { $gt: 0 },
     })
         .lean()
         .populate({
@@ -75,7 +85,6 @@ export const getPublishedProducts = async () => {
 };
 
 
-
 export const getProductStats = async () => {
     await connectToDb();
 
@@ -92,25 +101,25 @@ export const getProductStats = async () => {
                 outOfStock: {
                     $sum: {
                         $cond: [
-                            {$eq: ["stock", 0]},
+                            { $eq: ["stock", 0] },
                             1,
                             0,
                         ],
                     },
                 },
                 averageDiscount: {
-                    $avg: "$discountPercent"
+                    $avg: "$discountPercent",
                 },
             },
         },
     ]);
 
-    const result = stats[0]
+    const result = stats[0];
 
     return {
         totalProducts: result?.totalProducts ?? 0,
         outOfStock: result?.outOfStock ?? 0,
         averageDiscount: Math.round(result?.averageDiscount ?? 0),
-    }
+    };
 
-}
+};

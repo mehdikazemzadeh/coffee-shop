@@ -54,7 +54,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     {
                         roast && (
                             <span
-                                className="bg-primary/10 text-primary flex shrink-0 items-center gap-x-2 rounded-full px-3 py-2 text-[11px]!  font-medium md:text-sm">
+                                className="bg-primary/10 text-primary  shrink-0  gap-x-2 rounded-full px-3 py-2 text-[11px]! min-w-30 flex-center  font-medium md:text-sm">
                                  <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4" />
                                 {roast.value}
                              </span>
@@ -64,7 +64,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     {
                         bitterness && (
                             <span
-                                className="bg-foreground/10 text-foreground flex shrink-0 items-center gap-x-2 rounded-full px-3 py-2 text-[11px]! font-medium md:text-sm">
+                                className="bg-foreground/10 text-foreground shrink-0  gap-x-2 rounded-full px-3 py-2 min-w-30 flex-center text-[11px]! font-medium md:text-sm">
                                 <Gauge
                                     className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4"
                                 />
@@ -81,37 +81,37 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     isAvailable ? (
                         <div className="flex-between xl:items-end ">
                             <div className="flex items-center gap-x-3 gap-y-1 xl:flex-col-reverse xl:gap-x-2">
-                        <span className="text-md shrink-0 font-semibold text-teal-700 lg:text-xl dark:text-teal-600">
-                            {discountPrice.toLocaleString()}{" "}
-                            <span className="text-xs font-normal md:text-sm">
-                                تومان
-                            </span>
-                        </span>
+                                <span className="text-md shrink-0 font-semibold text-teal-700 lg:text-xl dark:text-teal-600">
+                                    {discountPrice.toLocaleString()}{" "}
+                                    <span className="text-xs font-normal md:text-sm">
+                                        تومان
+                                    </span>
+                                </span>
 
-                                {/*  Discount    */}
+                                        {/*  Discount    */}
                                 <span className="text-text-disabled shrink-0 text-xs line-through md:text-sm">
-                            {product.price.toLocaleString()}{" "}
-                                    <span className="font-xs font-normal">تومان</span>
-                        </span>
+                                    {product.price.toLocaleString()}{" "}
+                                        <span className="font-xs font-normal">تومان</span>
+                                </span>
                             </div>
                             {isAvailable && (
                                 <span
-                                    className="bg-status-success-bg text-status-success-text hidden rounded-full px-2.5 py-1.5 text-sm xl:block">
-                            موجود در انبار
-                        </span>
+                                    className="bg-status-success-bg dark:bg-status-success-text/5 text-status-success-text hidden rounded-full px-2.5 py-1.5 text-sm xl:block">
+                                    موجود در انبار
+                                </span>
                             )}
                         </div>
                     ) : (
                         <span className="text-status-error-text block mx-auto text-center">
                         فعلا موجود نیست
-                    </span>
+                        </span>
                     )
                 }
             </div>
 
             {hasDiscount && isAvailable && (
                 <span
-                    className="bg-status-success-text/10 text-status-success-text absolute top-3 right-3 rounded-full px-4 py-1.5 text-sm">
+                    className="bg-status-success-text/10 text-status-success-text absolute select-none top-3 right-3 rounded-full px-4 py-1.5 text-xs">
                     {product.discountPercent}% تخفیف
                 </span>
             )}
