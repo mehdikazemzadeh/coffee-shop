@@ -87,3 +87,11 @@ export const productSchema = z.object({
 });
 
 export type ProductFormValues = z.infer<typeof productSchema>;
+
+export type ProductAttributeField = ProductFormValues["attributes"][number] & {
+    id: string;
+};
+
+export type ProductFormStateValues = Omit<ProductFormValues, "attributes"> & {
+    attributes: ProductAttributeField[];
+};

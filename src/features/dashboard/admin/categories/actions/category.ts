@@ -109,15 +109,14 @@ export const updateCategory = async (
     const validatedFields = categorySchema.safeParse(rawData);
 
     if (!validatedFields.success) {
-        if (!validatedFields.success) {
-            return {
-                success: false,
-                message: "لطفاً خطاهای فرم را برطرف کنید.",
-                errors: validatedFields.error.flatten().fieldErrors,
-                values: rawData as Partial<CategoryFormValues>,
-            };
-        }
+        return {
+            success: false,
+            message: "لطفاً خطاهای فرم را برطرف کنید.",
+            errors: validatedFields.error.flatten().fieldErrors,
+            values: rawData as Partial<CategoryFormValues>,
+        };
     }
+
     try {
         await connectToDb();
 

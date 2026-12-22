@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CircleCheck, Eye, PencilIcon, TrashIcon } from "lucide-react";
+import { Archive, CircleCheck, Eye, FileEdit, Globe, PackageX, PencilIcon, TrashIcon } from "lucide-react";
 import { Product } from "@/features/dashboard/admin/products/types/poroduct.type";
 
 type DashboardProductCardProps = {
@@ -30,33 +30,33 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
                     height={200}
                     src={product.images[0]?.url || "/images/products/p1.png"}
                     alt={product.title}
-                    className="rounded-xl"
+                    className="rounded-xl select-none"
                 />
 
                 {
 
                     !isAvailable ? (
                         <span
-                            className="absolute flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-status-success-text/10 text-status-success-text line-clamp-1">
-                            <CircleCheck size={18} />
+                            className="absolute select-none flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-red-500/10 text-red-500 line-clamp-1">
+                            <PackageX size={18} />
                             ناموجود
                         </span>
                     ) : status === "published" ? (
                         <span
-                            className="absolute flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-status-success-text/10 text-status-success-text line-clamp-1">
-                            <CircleCheck size={18} />
+                            className="absolute select-none flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-emerald-500/10 text-emerald-500 line-clamp-1">
+                            <Globe size={18} />
                             منتشر شده
                         </span>
                     ) : status === "draft" ? (
                         <span
-                            className="absolute flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-status-success-text/10 text-status-success-text line-clamp-1">
-                            <CircleCheck size={18} />
+                            className="absolute select-none flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-zinc-500/10 text-zinc-600 line-clamp-1">
+                            <FileEdit size={18} />
                             پیش نویس
                         </span>
                     ) : (
                         <span
-                            className="absolute flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-status-success-text/10 text-status-success-text line-clamp-1">
-                            <CircleCheck size={18} />
+                            className="absolute select-none flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-amber-500/10 text-amber-500 line-clamp-1">
+                            <Archive size={18} />
                             آرشیو شده
                         </span>
                     )
@@ -75,7 +75,7 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
 
 
                 </span>
-                <div className="flex items-center gap-x-3 gap-y-1  xl:justify-between">
+                <div className="flex flex-col-reverse md:flex-row items-center gap-x-3 gap-1.5 xl:justify-between">
                         <span className="text-md shrink-0 font-semibold text-teal-700 lg:text-xl dark:text-teal-600">
                             {discountPrice.toLocaleString()}{" "}
                             <span className="text-xs font-normal md:text-sm">
@@ -99,20 +99,20 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
                 <div className="flex items-center justify-between w-full gap-x-2.5 mt-2">
 
                     <Link
-                        className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-blue-500/10 hover:text-blue-500 transition-colors"
+                        className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-blue-500/10 hover:text-blue-500 active:scale-96 transition-colors"
                         href={`/admin/products/${product.id}`}>
                         <Eye size={20} />
                     </Link>
 
                     <Link
-                        className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-primary/10 hover:text-primary transition-colors"
+                        className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-primary/10 hover:text-primary active:scale-96 transition-colors"
                         href={`/admin/products/edit/${product.id}`}>
                         <PencilIcon size={20} />
                     </Link>
 
 
                     <button
-                        className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-red-500/10 hover:text-red-500 transition-colors">
+                        className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-red-500/10 hover:text-red-500 active:scale-96 transition-colors">
                         <TrashIcon size={20} />
                     </button>
 

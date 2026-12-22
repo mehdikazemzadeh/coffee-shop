@@ -45,18 +45,18 @@ export const createProduct = async (
         status: formData.get("status") || "draft",
     };
 
-    const validateFields = productSchema.safeParse(rawData);
+    const validatedFields = productSchema.safeParse(rawData);
 
-    if (!validateFields.success) {
+    if (!validatedFields.success) {
         return {
             success: false,
             message: "لطفاً خطاهای فرم را برطرف کنید.",
-            errors: validateFields.error.flatten().fieldErrors,
+            errors: validatedFields.error.flatten().fieldErrors,
             values: rawData as Partial<ProductFormValues>,
         };
     }
 
-    const slug = createSlug(validateFields.data.title);
+    const slug = createSlug(validatedFields.data.title);
 
     if (!slug) {
         return {
@@ -81,9 +81,9 @@ export const createProduct = async (
             };
         }
 
-        const publishedAt = validateFields.data.status === "published" ? new Date() : null;
+        const publishedAt = validatedFields.data.status === "published" ? new Date() : null;
 
-        await Product.create({ ...validateFields.data, slug , publishedAt});
+        await Product.create({ ...validatedFields.data, slug, publishedAt });
 
         revalidatePath("/admin/products");
 
@@ -115,6 +115,88 @@ export const createProduct = async (
         return {
             success: false,
             message: "خطایی هنگام ایجاد محصول رخ داد.",
+            errors: {},
+            values: rawData as Partial<ProductFormValues>,
+        };
+    }
+};
+
+
+export const updateProduct = async (state: ProductState, formData: FormData): Promise<ProductState> => {
+
+    await requireAdmin();
+
+    const id = formData.get("id");
+    if (typeof id !== "string" || !id) {
+        return {
+            success: false,
+            message: "شناسه محصول معتبر نیست.",
+            errors: {},
+            values: {},
+        };
+    }
+
+    const rawData = {
+        title: formData.get("title"),
+        category: formData.get("category"),
+        subcategory: formData.get("subcategory") || null,
+        brand: formData.get("brand") || "",
+        shortDescription: formData.get("shortDescription") || "",
+        description: formData.get("description"),
+        images: getJsonField(formData, "images"),
+        price: Number(formData.get("price")),
+        discountPercent: Number(formData.get("discountPercent") || 0),
+        stock: Number(formData.get("stock") || 0),
+        sku: formData.get("sku") || "",
+        attributes: getJsonField(formData, "attributes"),
+        status: formData.get("status") || "draft",
+    };
+
+
+    const validatedFields = productSchema.safeParse(rawData);
+
+
+    if (!validatedFields.success) {
+        return {
+            success: false,
+            message: "لطفاً خطاهای فرم را برطرف کنید.",
+            errors: validatedFields.error.flatten().fieldErrors,
+            values: rawData as Partial<ProductFormValues>,
+        };
+    }
+
+
+    try {
+
+        await connectToDb();
+
+        const result = await Product.updateOne({ _id: id }, {
+            $set: validatedFields.data,
+        });
+
+        if (result.matchedCount === 0) {
+            return {
+                success: false,
+                message: "محصول مورد نظر پیدا نشد.",
+                errors: {},
+                values: {},
+            }
+        }
+        revalidatePath(`/admin/products/edit/${id}`)
+
+        return {
+            success: true,
+            message: "محصول با موفقیت ویرایش شد",
+            errors: {},
+            values: {},
+        };
+
+    } catch (err) {
+        console.error("Update Product Error:", err);
+
+        return {
+            success: false,
+            message: "خطایی هنگام ویرایش محصول رخ داد.",
             errors: {},
             values: rawData as Partial<ProductFormValues>,
         };

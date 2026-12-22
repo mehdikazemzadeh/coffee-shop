@@ -38,10 +38,7 @@ const UpdateCategoryForm = ({
     parentCategories,
     closeDialog,
 }: UpdateCategoryFormProps) => {
-    const [state, formAction, isPending] = useActionState<
-        CategoryState,
-        FormData
-    >(updateCategory, initialState);
+    const [state, formAction, isPending] = useActionState<CategoryState, FormData>(updateCategory, initialState);
 
     const [values, setValues] = useState({
         title: category.title ?? "",

@@ -2,6 +2,7 @@ import { connectToDb } from "@/lib/db/db";
 import { requireAdmin } from "@/lib/auth/auth-guard";
 import Product from "@/models/Product";
 import { connection } from "next/server";
+import { notFound } from "next/navigation";
 
 export const getAdminProducts = async () => {
     await requireAdmin();
@@ -120,6 +121,47 @@ export const getProductStats = async () => {
         totalProducts: result?.totalProducts ?? 0,
         outOfStock: result?.outOfStock ?? 0,
         averageDiscount: Math.round(result?.averageDiscount ?? 0),
+    };
+
+};
+
+export const getProductsById = async (postId: string) => {
+    await connectToDb();
+
+    const product = await Product.findOne({ _id: postId }).lean()
+        .populate({
+            path: "category",
+            select: "title slug parent",
+            populate: {
+                path: "parent",
+                select: "title slug",
+            },
+        });
+
+
+    if (!product) return notFound();
+
+
+    return {
+        id: product._id.toString(),
+        title: product.title,
+        slug: product.slug,
+        category: product.category?._id.toString() ?? "",
+        subcategory: product.subcategory?._id.toString() ?? null,
+
+        brand: product.brand,
+        shortDescription: product.shortDescription,
+        description: product.description,
+        images: product.images,
+        price: product.price,
+        discountPercent: product.discountPercent,
+        stock: product.stock,
+        sku: product.sku,
+        attributes: product.attributes,
+        status: product.status,
+        publishedAt: product.publishedAt,
+        createdAt: product.createdAt,
+        updatedAt: product.updatedAt,
     };
 
 };

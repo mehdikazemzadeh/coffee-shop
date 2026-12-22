@@ -34,7 +34,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     height={260}
                     src={product.images[0]?.url || "/images/products/p1.png"}
                     alt={product.title}
-                    className="rounded-xl"
+                    className="rounded-xl select-none"
                 />
             </Link>
 
