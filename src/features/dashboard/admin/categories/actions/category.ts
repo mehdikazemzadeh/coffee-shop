@@ -157,7 +157,7 @@ export const deleteCategory = async (
 ): Promise<CategoryState> => {
     await requireAdmin();
 
-    const id = formData?.get("id");
+    const id = formData.get("id");
 
     if (typeof id !== "string" || !id) {
         return {

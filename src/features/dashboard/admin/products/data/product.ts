@@ -125,7 +125,7 @@ export const getProductStats = async () => {
 
 };
 
-export const getProductsById = async (postId: string) => {
+export const getProductById = async (postId: string) => {
     await connectToDb();
 
     const product = await Product.findOne({ _id: postId }).lean()

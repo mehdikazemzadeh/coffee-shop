@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Archive, CircleCheck, Eye, FileEdit, Globe, PackageX, PencilIcon, TrashIcon } from "lucide-react";
+import { Archive, Eye, FileEdit, Globe, PackageX, PencilIcon } from "lucide-react";
 import { Product } from "@/features/dashboard/admin/products/types/poroduct.type";
+import DeleteProductForm from "@/features/dashboard/admin/products/components/DeleteProductForm";
 
 type DashboardProductCardProps = {
     product: Product;
@@ -21,7 +22,7 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
 
 
     return (
-        <div className="rounded-xl text-foreground  border border-border-strong p-2 shadow-normal" dir="rtl">
+        <div className="rounded-xl text-foreground  border border-border-strong p-2 shadow-normal">
 
             <div className="relative flex-center">
 
@@ -111,10 +112,7 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
                     </Link>
 
 
-                    <button
-                        className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-red-500/10 hover:text-red-500 active:scale-96 transition-colors">
-                        <TrashIcon size={20} />
-                    </button>
+                  <DeleteProductForm productId={product.id} />
 
 
                 </div>

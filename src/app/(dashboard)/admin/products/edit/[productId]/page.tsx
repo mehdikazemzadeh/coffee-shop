@@ -4,7 +4,7 @@ import { getActiveCategories } from "@/features/dashboard/admin/categories/data/
 import { connection } from "next/server";
 import { Suspense } from "react";
 import UpdateProductForm from "@/features/dashboard/admin/products/components/UpdateProductForm";
-import { getProductsById } from "@/features/dashboard/admin/products/data/product";
+import { getProductById } from "@/features/dashboard/admin/products/data/product";
 
 
 interface PageProps {
@@ -16,12 +16,10 @@ interface PageProps {
 const Page = async ({params}: PageProps) => {
     await connection();
 
-
-
     const { productId } = await params;
 
 
-    const product = await getProductsById(productId)
+    const product = await getProductById(productId)
 
     const categories = await getActiveCategories();
 
