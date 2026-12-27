@@ -21,7 +21,7 @@ const Page = async () => {
                 href="/admin/products"
             />
 
-            <div className="">
+            <div>
                 <Suspense fallback={null}>
                     <CreateProductForm categories={categories} />
                 </Suspense>

@@ -146,8 +146,16 @@ export const getProductById = async (postId: string) => {
         id: product._id.toString(),
         title: product.title,
         slug: product.slug,
-        category: product.category?._id.toString() ?? "",
-        subcategory: product.subcategory?._id.toString() ?? null,
+
+        category: {
+            id: product.category._id.toString(),
+            label: product.category.label,
+        },
+
+        subcategory: product.subcategory ?  {
+            id: product.subcategory._id.toString(),
+            label: product.subcategory.label,
+        } : null,
 
         brand: product.brand,
         shortDescription: product.shortDescription,
