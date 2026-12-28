@@ -3,6 +3,9 @@ import { requireAdmin } from "@/lib/auth/auth-guard";
 import Product from "@/models/Product";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
+import { ProductDetails } from "@/features/dashboard/admin/products/types/poroduct.type";
+
+
 
 export const getAdminProducts = async () => {
     await requireAdmin();
@@ -125,7 +128,7 @@ export const getProductStats = async () => {
 
 };
 
-export const getProductById = async (postId: string) => {
+export const getProductById = async (postId: string):  Promise<ProductDetails> => {
     await connectToDb();
 
     const product = await Product.findOne({ _id: postId }).lean()

@@ -2,6 +2,8 @@ import { getProductById } from "@/features/dashboard/admin/products/data/product
 import { connection } from "next/server";
 import DashboardHeaderSection from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSection";
 import { ChevronLeftIcon, Star } from "lucide-react";
+import ProductTabs from "@/features/dashboard/admin/products/components/ProductTabs";
+import Image from "next/image";
 
 interface PageProps {
     params: Promise<
@@ -19,6 +21,14 @@ const Page = async ({ params }: PageProps) => {
 
     const product = await getProductById(productSlug);
 
+    const hasDiscount = product.discountPercent > 0;
+
+    const discountPrice = hasDiscount ? product.price * (1 - product.discountPercent /100) : product.price;
+
+    const isAvailable = product.stock > 0;
+
+    const status = product.status;
+
     return (
         <>
             <DashboardHeaderSection
@@ -31,9 +41,9 @@ const Page = async ({ params }: PageProps) => {
             />
 
 
-            <div className="grid gap-4 md:grid-cols-5">
+            <div className="grid gap-4 md:grid-cols-5 text-foreground">
 
-                <div className="border-border-strong top-3 space-y-4 rounded-xl border p-5 md:sticky md:col-span-3">
+                <div className="order-2 md:order-1 border-border-strong top-3 space-y-4 rounded-xl border p-5 md:sticky md:col-span-3">
 
                     <h2 className="text-lg font-medium line-clamp-1">{product.title}</h2>
 
@@ -47,7 +57,7 @@ const Page = async ({ params }: PageProps) => {
                                 <span className="font-medium text-sm text-foreground/80">
                                     قیمت اصلی
                                 </span>
-                                <span className="font-medium">{product.price.toLocaleString()}</span>
+                                <span className={`font-medium ${hasDiscount && "line-through text-foreground/70"}`}>{product.price.toLocaleString()}</span>
                             </div>
 
                             <div
@@ -55,7 +65,7 @@ const Page = async ({ params }: PageProps) => {
                                 <span className="font-medium text-sm text-foreground/80">
                                     قیمت تخفیف خورده
                                 </span>
-                                <span className="font-medium text-primary">{product.price.toLocaleString()}</span>
+                                <span className="font-medium text-primary">{hasDiscount ? discountPrice.toLocaleString() : "بدون تخفیف"}</span>
                             </div>
 
                             <div
@@ -92,66 +102,31 @@ const Page = async ({ params }: PageProps) => {
                     </div>
 
 
-                    <div className="mt-10 flex flex-col gap-1.5">
 
+                    <ProductTabs product={product} />
 
-                        <div className="flex items-center justify-between  gap-x-2.5 ">
+                </div>
 
-                            <button
-                                className="px-3 py-2 rounded-lg border border-primary bg-primary/10 text-primary text-sm transition-colors flex-center gap-x-2">
+                    <div className="order-1 md:order-2 border-border-strong top-3 space-y-3 rounded-xl border p-3 md:sticky md:col-span-2 h-fit">
 
-                                <Star size={16} />
-
-                                جزئیات محصول
-
-                            </button>
-
-                            <button
-                                className="px-3 py-2 rounded-lg flex-1 border border-border-default hover:bg-border-subtle transition-colors text-sm flex-center gap-x-2">
-
-                                <Star size={16} />
-
-                                ویژگی ها
-
-                            </button>
-
-                            <button
-                                className="px-3 py-2 rounded-lg flex-1  border border-border-default hover:bg-border-subtle transition-colors text-sm flex-center gap-x-2">
-
-                                <Star size={16} />
-
-                                نظرات
-
-                            </button>
-
-                            <button
-                                className="px-3 py-2 rounded-lg  border border-border-default hover:bg-border-subtle transition-colors text-sm flex-center gap-x-2">
-
-                                <Star size={16} />
-
-                                تاریخچه تغییرات
-
-                            </button>
-
+                        <div className="rounded-lg size-full h-80 border border-border-default flex-center">
+                            <Image className="object-cover" width={300} height={300} src={product.images[0].url} alt={product.title}/>
                         </div>
-
-                        <div className="border border-border-default rounded-lg px-4 py-3 text-sm">
-
-                            <h3 className="font-bold mb-3">توضیحات محصول</h3>
-                            <p className="text-sm leading-6.5">
-
-                                {product.description}
-                            </p>
-
+                        <div className="flex items-center justify-between">
+                            {
+                                product.images.map((productImage, index) => (
+                                    <Image key={productImage.fileId || index} width={80} height={80} src={productImage.url} alt={`${product.title} - تصویر ${index + 1}`} className="rounded-lg cursor-pointer size-20 border border-border-default object-cover"/>
+                                ))
+                            }
                         </div>
 
                     </div>
 
-                </div>
+                    <div className="order-3 md:col-start-4 border-border-strong space-y-5 rounded-xl border p-5 md:col-span-2 md:sticky top-3">
 
-                <div className="border-border-strong top-3 space-y-5 rounded-xl border p-5 md:sticky md:col-span-2">
+                    </div>
 
-                </div>
+
 
             </div>
 

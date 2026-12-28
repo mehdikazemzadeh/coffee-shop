@@ -45,3 +45,32 @@ export type ProductState = {
     errors?: ProductErrors;
     values: Partial<ProductFormValues> | null;
 };
+export type ProductDetails = {
+    id: string;
+    title: string;
+    slug: string;
+    category: {
+        id: string;
+        label: string;
+    };
+    subcategory: {
+        id: string;
+        label: string;
+    } | null;
+    brand: string;
+    shortDescription: string;
+    description: string;
+    images: ProductImage[];
+    price: number;
+    discountPercent: number;
+    stock: number;
+    sku: string;
+    attributes: {
+        name: string;
+        value: string;
+    }[];
+    status: "draft" | "published" | "archived";
+    publishedAt: Date | null;
+    createdAt: Date;
+    updatedAt: Date;
+};
