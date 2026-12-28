@@ -23,7 +23,7 @@ const DashboardSidebarHeader = async () => {
                         alt="Profile"
                     />
                 ) : session?.user.name ? (
-                    <span className="flex-center size-12 rounded-full bg-orange-300 text-xl">
+                    <span className="flex-center size-12 rounded-full bg-orange-300 dark:bg-primary text-xl">
                         {initials || "?"}
                     </span>
                 ) : (

@@ -13,7 +13,7 @@ export const getAdminProducts = async () => {
     await connectToDb();
 
     const products = await Product.find().populate("category", "label")
-        .populate("subcategory", "label").sort({ createdAt: -1 }).lean();
+        .populate("subcategory", "label").lean();
 
     return products.map((product) => ({
         id: product._id.toString(),
@@ -64,7 +64,6 @@ export const getPublishedProducts = async () => {
                 select: "title slug",
             },
         })
-        .sort({ createdAt: -1 });
 
     return products.map((product) => ({
         id: product._id.toString(),

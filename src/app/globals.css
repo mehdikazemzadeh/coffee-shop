@@ -60,6 +60,10 @@ body {
         @apply outline-none;
     }
 
+    Image {
+        @apply text-sm! text-red-500!
+    }
+
     .content-typography {
         @apply text-text-secondary;
 

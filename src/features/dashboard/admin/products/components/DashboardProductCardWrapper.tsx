@@ -9,7 +9,7 @@ const DashboardProductCardWrapper = async () => {
         <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 md:grid-cols-3 2xl:grid-cols-4 lg:gap-4">
 
             {
-                products.toReversed().map((product) => (
+                products.map((product) => (
                     <DashboardProductCard key={product.id} product={product}/>
                 ))
             }

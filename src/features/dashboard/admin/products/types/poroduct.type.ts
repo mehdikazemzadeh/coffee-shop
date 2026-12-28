@@ -33,6 +33,7 @@ export type Product = {
     }[];
     status: "draft" | "published" | "archived";
     publishedAt: Date | null;
+    createdAt: Date | null;
 };
 
 export type ProductErrors = Partial<
