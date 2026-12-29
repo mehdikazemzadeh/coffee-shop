@@ -5,15 +5,60 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { ProductDetails } from "@/features/dashboard/admin/products/types/poroduct.type";
 
+type GetAdminProductsParams = {
+    search?: string;
+    category?: string;
+    status?: string;
+    sort?: string;
+};
 
-
-export const getAdminProducts = async () => {
+export const getAdminProducts = async ({search, category, status, sort= "newest"}: GetAdminProductsParams = {}) => {
     await requireAdmin();
-
     await connectToDb();
 
-    const products = await Product.find().populate("category", "label")
-        .populate("subcategory", "label").lean();
+    const filter: Record<string, unknown> = {};
+
+
+    if (category) {
+        filter.category = category;
+    }
+
+    // Status filter
+    if (status) {
+        filter.status = status;
+    }
+
+    // Search filter
+    if (search?.trim()) {
+        const keyword = search.trim();
+
+        const searchConditions = [
+            { title: { $regex: keyword, $options: "i" } },
+            { sku: { $regex: keyword, $options: "i" } },
+        ];
+
+        if (/^[a-f\d]{24}$/i.test(keyword)) {
+            searchConditions.push({ _id: keyword } as never);
+        }
+
+        filter.$or = searchConditions;
+    }
+
+    // Sort options
+    const sortOptions = {
+        newest: { createdAt: 1 },
+        oldest: { createdAt: -1 },
+        cheapest: { price: 1 },
+        expensive: { price: -1 },
+    } as const;
+
+    const sortQuery =
+        sortOptions[sort as keyof typeof sortOptions] ??
+        sortOptions.newest;
+
+
+    const products = await Product.find(filter).populate("category", "label")
+        .populate("subcategory", "label").sort(sortQuery).lean();
 
     return products.map((product) => ({
         id: product._id.toString(),

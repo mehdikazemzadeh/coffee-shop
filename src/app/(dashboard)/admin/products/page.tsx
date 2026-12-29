@@ -4,7 +4,18 @@ import { Suspense } from "react";
 import FilterProductsWrapper from "@/features/dashboard/admin/products/components/FilterProductsWrapper";
 import DashboardProductCardWrapper from "@/features/dashboard/admin/products/components/DashboardProductCardWrapper";
 
-const Page = () => {
+type SearchParams = {
+    search?: string;
+    category?: string;
+    status?: string;
+    sort?: string;
+};
+
+const Page = async ({ searchParams }: { searchParams: Promise<SearchParams> }) => {
+
+    const params = await searchParams;
+
+
     return (
         <div className="space-y-8">
             <DashboardHeaderSection
@@ -15,15 +26,15 @@ const Page = () => {
             />
 
             <Suspense fallback={null}>
-                <ProductHeroBoxWrapper/>
+                <ProductHeroBoxWrapper />
             </Suspense>
 
             <Suspense fallback={null}>
-                <FilterProductsWrapper/>
+                <FilterProductsWrapper />
             </Suspense>
 
 
-                <DashboardProductCardWrapper/>
+            <DashboardProductCardWrapper search={params.search} category={params.category} status={params.status} sort={params.sort} />
 
         </div>
     );

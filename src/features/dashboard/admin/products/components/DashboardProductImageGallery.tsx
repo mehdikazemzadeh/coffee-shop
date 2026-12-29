@@ -9,6 +9,7 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/thumbs";
 import { useState } from "react";
+import BlurImage from "@/components/ui/BlurImage";
 
 type DashboardProductImageGallery = {
     product: Product;
