@@ -18,7 +18,6 @@ const Page = async ({params}: PageProps) => {
 
     const { productId } = await params;
 
-
     const product = await getProductById(productId)
 
     const categories = await getActiveCategories();

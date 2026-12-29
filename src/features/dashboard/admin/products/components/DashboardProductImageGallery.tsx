@@ -50,27 +50,27 @@ const DashboardProductImageGallery = ({ product }: DashboardProductImageGallery)
                     !isAvailable ? (
                         <span
                             className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-red-500/10 text-red-500 line-clamp-1">
-                                        <PackageX size={18} />
-                                        ناموجود
-                                    </span>
+                            <PackageX size={18} />
+                            ناموجود
+                        </span>
                     ) : status === "published" ? (
                         <span
                             className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-emerald-500/10 text-emerald-500 line-clamp-1">
-                                        <Globe size={18} />
-                                        منتشر شده
-                                    </span>
+                            <Globe size={18} />
+                            منتشر شده
+                        </span>
                     ) : status === "draft" ? (
                         <span
-                            className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-zinc-500/10 text-zinc-600 line-clamp-1">
-                                        <FileEdit size={18} />
-                                        پیش نویس
-                                    </span>
+                            className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-zinc-500/10 text-zinc-400 line-clamp-1">
+                            <FileEdit size={18} />
+                            پیش نویس
+                        </span>
                     ) : (
                         <span
                             className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-amber-500/10 text-amber-500 line-clamp-1">
-                                        <Archive size={18} />
-                                        آرشیو شده
-                                    </span>
+                            <Archive size={18} />
+                            آرشیو شده
+                        </span>
                     )
 
                 }

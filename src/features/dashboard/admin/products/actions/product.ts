@@ -194,9 +194,6 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
 
         revalidatePath(`/admin/products/edit/${id}`)
         revalidatePath("/admin/products")
-
-        redirect("/admin/products")
-
         return {
             success: true,
             message: "محصول با موفقیت ویرایش شد",
@@ -214,6 +211,7 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
             values: rawData as Partial<ProductFormValues>,
         };
     }
+
 };
 
 

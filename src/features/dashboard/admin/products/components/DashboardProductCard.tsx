@@ -50,7 +50,7 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
                         </span>
                     ) : status === "draft" ? (
                         <span
-                            className="absolute select-none flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-zinc-500/10 text-zinc-600 line-clamp-1">
+                            className="absolute select-none flex items-center gap-x-2 top-1 right-1 rounded-full px-2 py-1.5 text-xs bg-zinc-500/10 text-zinc-400 line-clamp-1">
                             <FileEdit size={18} />
                             پیش نویس
                         </span>

@@ -127,10 +127,10 @@ export const getProductStats = async () => {
 
 };
 
-export const getProductById = async (postId: string):  Promise<ProductDetails> => {
+export const getProductById = async (productId: string):  Promise<ProductDetails> => {
     await connectToDb();
 
-    const product = await Product.findOne({ _id: postId }).lean()
+    const product = await Product.findOne({ _id: productId }).lean()
         .populate({
             path: "category",
             select: "title slug parent",

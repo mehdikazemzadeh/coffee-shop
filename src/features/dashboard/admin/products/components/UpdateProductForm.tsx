@@ -4,13 +4,14 @@ import Input from "@/components/ui/Input";
 import SelectBox from "@/components/ui/SelectBox";
 import Button from "@/components/ui/Button";
 import ProductAttributes from "@/features/dashboard/admin/products/components/ProductAttributes";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import {  updateProduct } from "@/features/dashboard/admin/products/actions/product";
-import { Product, ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
+import { Product, ProductDetails, ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
 import { toast } from "sonner";
 import { ProductFormStateValues, ProductFormValues } from "@/features/dashboard/admin/products/schema/product.schema";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
 import ImageUploader from "@/components/ui/ImageUploader";
+import { redirect, useRouter } from "next/navigation";
 
 const initialState: ProductState = {
     success: false,
@@ -33,17 +34,17 @@ type Props = {
 
     productId: string;
 
-    product: ProductFormStateValues
+    product: ProductDetails;
 };
 
 
 const UpdateProductForm = ({ categories , productId, product}: Props) => {
     const [state, formAction, isPending] = useActionState(updateProduct, initialState);
-
+    const hasSubmitted = useRef(false);
     const [values, setValues] = useState<ProductFormStateValues>({
         title: product.title ?? "",
-        category: product.category ?? "",
-        subcategory: product.subcategory ?? null,
+        category: product.category?.id ?? "",
+        subcategory: product.subcategory?.id ?? null,
         brand: product.brand ?? "",
         shortDescription: product.shortDescription ?? "",
         description: product.description ?? "",
@@ -52,13 +53,17 @@ const UpdateProductForm = ({ categories , productId, product}: Props) => {
         discountPercent: product.discountPercent ?? 0,
         stock: product.stock ?? 0,
         sku: product.sku ?? "",
+
         attributes: (product.attributes ?? []).map((attribute, index) => ({
             ...attribute,
             id: `attribute-${index}`,
         })),
+
         status: product.status ?? "draft",
         publishedAt: product.publishedAt ?? null,
     });
+
+    const router = useRouter();
 
     useEffect(() => {
         const serverValues = state.values;
@@ -78,14 +83,16 @@ const UpdateProductForm = ({ categories , productId, product}: Props) => {
     }, [state.values]);
 
     useEffect(() => {
-        if (!state.message) return;
+        if (!hasSubmitted.current || !state.message) return;
 
         if (state.success) {
             toast.success(state.message);
+            router.push("/admin/products");
         } else {
             toast.error(state.message);
         }
-    }, [state.success, state.message]);
+        hasSubmitted.current = false;
+    }, [state, router]);
 
     const handleChange = <K extends keyof ProductFormValues>(
         name: K,
@@ -117,7 +124,9 @@ const UpdateProductForm = ({ categories , productId, product}: Props) => {
     const subCategories = selectedCategory?.subCategories ?? [];
 
     return (
-        <form action={formAction}>
+        <form onSubmit={() => {
+            hasSubmitted.current = true;
+        }} action={formAction}>
             <div className="grid gap-4 md:grid-cols-5">
                 <div className="border-border-strong top-3 space-y-5 rounded-xl border p-5 md:sticky md:col-span-3">
                     <input type="hidden" name="id" value={productId} />
