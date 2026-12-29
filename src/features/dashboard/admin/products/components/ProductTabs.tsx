@@ -108,7 +108,7 @@ const ProductTabs = ({product}: ProductTabsProps) => {
                                             </div>
                                         </div>
                                         
-                                        <Link aria-label="view-product" href={`/products/${product.id}`} className="size-9 rounded-lg flex-center border border-border-default hover:bg-border-subtle transition-colors active:scale-95">
+                                        <Link aria-label="view-product" href={`/products/${product.slug}`} className="size-9 rounded-lg flex-center border border-border-default hover:bg-border-subtle transition-colors active:scale-95">
 
                                             <Eye size={18}/>
 

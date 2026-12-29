@@ -33,7 +33,7 @@ const DashboardHeader = ({ openMenu }: Props) => {
 
                 <span className="bg-border-default hidden h-10 w-px rounded-full lg:block"></span>
 
-                <CurrentDate className="text-foreground/80 hidden text-sm tracking-wide select-none lg:block" />
+                <CurrentDate className="text-foreground/80 hidden text-sm tracking-wide select-none lg:block px-2 py-1" />
             </div>
         </header>
     );

@@ -16,11 +16,22 @@ const CurrentDate = ({ className = "" }: { className?: string }) => {
     }, []);
 
     return (
-        <span className={className}>
-            {date || (
-                <span className="bg-border-default/60 block h-5 w-16 animate-pulse rounded-full" />
-            )}
-        </span>
+
+        <>
+
+            {
+                date ? (
+                    <span className={className}>
+                        {date}
+                    </span>
+                ) : (
+                    <span className="bg-border-default/60 block h-7.5 w-24 animate-pulse rounded-lg" />
+                )
+            }
+
+
+        </>
+
     );
 };
 

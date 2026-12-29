@@ -4,6 +4,7 @@ import DashboardHeaderSection from "@/components/dashboard/common/DashboardHeade
 import { Archive, ChevronLeftIcon, FileEdit, Globe, PackageX, Star } from "lucide-react";
 import ProductTabs from "@/features/dashboard/admin/products/components/ProductTabs";
 import Image from "next/image";
+import DashboardProductImageGallery from "@/features/dashboard/admin/products/components/DashboardProductImageGallery";
 
 interface PageProps {
     params: Promise<
@@ -107,51 +108,8 @@ const Page = async ({ params }: PageProps) => {
                 </div>
 
                 <div className="flex flex-col w-full md:col-span-2 gap-y-4">
-                    <div className="border-border-strong top-3 space-y-3 rounded-xl border p-3 md:sticky h-fit">
 
-                        <div className="relative rounded-lg size-full h-80 border border-border-default flex-center">
-                            <Image className="object-cover text-sm" width={300} height={300} src={product.images[0].url} alt={product.title}/>
-
-
-                            {
-
-                                !isAvailable ? (
-                                    <span
-                                        className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-red-500/10 text-red-500 line-clamp-1">
-                                        <PackageX size={18} />
-                                        ناموجود
-                                    </span>
-                                ) : status === "published" ? (
-                                    <span
-                                        className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-emerald-500/10 text-emerald-500 line-clamp-1">
-                                        <Globe size={18} />
-                                        منتشر شده
-                                    </span>
-                                ) : status === "draft" ? (
-                                    <span
-                                        className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-zinc-500/10 text-zinc-600 line-clamp-1">
-                                        <FileEdit size={18} />
-                                        پیش نویس
-                                    </span>
-                                ) : (
-                                    <span
-                                        className="absolute select-none flex items-center gap-x-2 top-2 right-2 rounded-full px-2 py-1.5 text-xs bg-amber-500/10 text-amber-500 line-clamp-1">
-                                        <Archive size={18} />
-                                        آرشیو شده
-                                    </span>
-                                )
-
-                            }
-                        </div>
-                        <div className="flex items-center justify-between">
-                            {
-                                product.images.map((productImage, index) => (
-                                    <Image key={productImage.fileId || index} width={80} height={80} src={productImage.url} alt={`${product.title} - تصویر ${index + 1}`} className="rounded-lg text-sm text-foreground! cursor-pointer size-20 border border-border-default object-cover"/>
-                                ))
-                            }
-                        </div>
-
-                    </div>
+                   <DashboardProductImageGallery product={product}/>
 
                     <div className="border-border-strong space-y-2 rounded-xl border p-5 md:sticky top-3">
 
