@@ -6,11 +6,10 @@ import {
     productSchema,
 } from "@/features/dashboard/admin/products/schema/product.schema";
 import { connectToDb } from "@/lib/db/db";
-import { createSlug } from "@/lib/utils/create-slug";
 import Product from "@/models/Product";
 import { revalidatePath } from "next/cache";
 import { ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
-import { redirect } from "next/navigation";
+import { slugify } from "farsit";
 
 const getJsonField = (formData: FormData, name: string): unknown => {
     const value = formData.get(name);
@@ -56,24 +55,14 @@ export const createProduct = async (
             values: rawData as Partial<ProductFormValues>,
         };
     }
-
-    const titleSlug = createSlug(
-        validatedFields.data.title.slice(0, 40)
-    );
+    const titleSlug = slugify(validatedFields.data.title, {
+        maxLength: 60,
+    });
 
     const uniqueId = crypto.randomUUID().slice(0, 8);
 
-    const slug = titleSlug
-        ? `${titleSlug}-${uniqueId}`
-        : `product-${uniqueId}`;
+    const slug = `${titleSlug || "product"}-${uniqueId}`;
 
-    if (!slug) {
-        return {
-            success: false,
-            message: "عنوان محصول برای ساخت لینک معتبر نیست.",
-            values: rawData as Partial<ProductFormValues>,
-        };
-    }
     try {
         await connectToDb();
 
@@ -178,9 +167,30 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
     try {
 
         await connectToDb();
+        const existingProduct = await Product.findById(id).select("publishedAt status");
+
+        if (!existingProduct) {
+            return {
+                success: false,
+                message: "محصول مورد نظر پیدا نشد.",
+                errors: {},
+                values: {},
+            };
+        }
+
+        const titleSlug = slugify(validatedFields.data.title, {
+            maxLength: 60,
+        });
+
+        const slug = `${titleSlug || "product"}-${crypto.randomUUID().slice(0, 8)}`;
+
+        const publishedAt =
+            validatedFields.data.status === "published"
+                ? existingProduct.publishedAt ?? new Date()
+                : null;
 
         const result = await Product.updateOne({ _id: id }, {
-            $set: validatedFields.data,
+            $set: { ...validatedFields.data, slug, publishedAt },
         });
 
         if (result.matchedCount === 0) {
@@ -189,11 +199,11 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
                 message: "محصول مورد نظر پیدا نشد.",
                 errors: {},
                 values: {},
-            }
+            };
         }
 
-        revalidatePath(`/admin/products/edit/${id}`)
-        revalidatePath("/admin/products")
+        revalidatePath(`/admin/products/edit/${id}`);
+        revalidatePath("/admin/products");
         return {
             success: true,
             message: "محصول با موفقیت ویرایش شد",
@@ -225,44 +235,44 @@ export const deleteProduct = async (state: ProductState, formData: FormData): Pr
             message: "شناسه محصول معتبر نیست",
             errors: {},
             values: {},
-        }
+        };
     }
-        try {
-            await connectToDb();
+    try {
+        await connectToDb();
 
-            const product = await Product.findById(id);
+        const product = await Product.findById(id);
 
-            if (!product) {
-                return {
-                    success: false,
-                    message: "محصول موردنظر پیدا نشد.",
-                    errors: {},
-                    values: {},
-                }
-            }
-
-
-            await product.deleteOne()
-
-            revalidatePath(`/admin/products/${id}`)
-            revalidatePath(`/admin/products`)
-
-
-            return {
-                success: true,
-                message: "محصول با موفقیت حذف شد.",
-                errors: {},
-                values: {},
-            }
-
-        } catch (err) {
-            console.error("Delete Product Error:", err);
-
+        if (!product) {
             return {
                 success: false,
-                message: "خطایی هنگام حذف محصول رخ داد.",
+                message: "محصول موردنظر پیدا نشد.",
                 errors: {},
                 values: {},
             };
         }
-}
+
+
+        await product.deleteOne();
+
+        revalidatePath(`/admin/products/${id}`);
+        revalidatePath(`/admin/products`);
+
+
+        return {
+            success: true,
+            message: "محصول با موفقیت حذف شد.",
+            errors: {},
+            values: {},
+        };
+
+    } catch (err) {
+        console.error("Delete Product Error:", err);
+
+        return {
+            success: false,
+            message: "خطایی هنگام حذف محصول رخ داد.",
+            errors: {},
+            values: {},
+        };
+    }
+};
