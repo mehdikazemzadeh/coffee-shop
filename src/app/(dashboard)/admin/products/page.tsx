@@ -17,7 +17,7 @@ const Page = async ({ searchParams }: { searchParams: Promise<SearchParams> }) =
 
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 bg-bg-surface border-border-strong shadow-normal mt-8 w-full rounded-2xl p-8 md:border">
             <DashboardHeaderSection
                 title="مدیریت محصولات"
                 desc="مشاهده، جست‌وجو و مدیریت محصولات فروشگاه"

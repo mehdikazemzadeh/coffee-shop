@@ -32,4 +32,4 @@ export const contactSchema = z.object({
         .max(800, "پیام نمی‌تواند بیشتر از ۸۰۰ کاراکتر باشد"),
 });
 
-export type ContactInput = z.infer<typeof contactSchema>;
+export type ContactFormValues = z.infer<typeof contactSchema>;

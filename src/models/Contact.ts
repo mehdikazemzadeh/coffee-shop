@@ -37,6 +37,10 @@ const ContactSchema = new mongoose.Schema(
             minlength: 8,
             maxlength: 800,
         },
+        isRead: {
+            type: Boolean,
+            default: false,
+        },
     },
     {
         timestamps: true,

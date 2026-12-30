@@ -11,7 +11,7 @@ const Page = async () => {
     const categories = await getActiveCategories();
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 bg-bg-surface border-border-strong shadow-normal mt-8 w-full rounded-2xl p-8 md:border">
             <DashboardHeaderSection
                 title="افزودن محصول جدید"
                 desc="ثبت محصول جدید و وارد کردن اطلاعات، قیمت و تصاویر آن"

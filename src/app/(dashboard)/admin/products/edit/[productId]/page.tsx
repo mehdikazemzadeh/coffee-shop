@@ -23,7 +23,7 @@ const Page = async ({params}: PageProps) => {
     const categories = await getActiveCategories();
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 bg-bg-surface border-border-strong shadow-normal mt-8 w-full rounded-2xl p-8 md:border">
             <DashboardHeaderSection
                 title="ویرایش محصول"
                 desc="به‌روزرسانی اطلاعات، قیمت، موجودی و تصاویر محصول"

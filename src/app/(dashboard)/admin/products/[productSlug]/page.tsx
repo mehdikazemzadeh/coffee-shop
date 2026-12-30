@@ -31,7 +31,8 @@ const Page = async ({ params }: PageProps) => {
     const status = product.status;
 
     return (
-        <>
+        <div className="bg-bg-surface border-border-strong shadow-normal mt-8 w-full rounded-2xl p-8 md:border">
+
             <DashboardHeaderSection
                 title="جزئیات محصول"
                 desc="مشاهده اطلاعات و جزئیات محصول"
@@ -162,7 +163,7 @@ const Page = async ({ params }: PageProps) => {
             </div>
 
 
-        </>
+        </div>
     );
 };
 

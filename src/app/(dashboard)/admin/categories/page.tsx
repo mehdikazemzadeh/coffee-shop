@@ -8,7 +8,7 @@ import CreateCategoryActionWrapper from "@/features/dashboard/admin/categories/c
 
 const Page = () => {
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 bg-bg-surface border-border-strong shadow-normal mt-8 w-full rounded-2xl p-8 md:border">
             <Suspense fallback={null}>
                 <CreateCategoryActionWrapper />
             </Suspense>

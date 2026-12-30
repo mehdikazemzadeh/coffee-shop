@@ -1,16 +1,19 @@
 "use server";
 
 import { contactSchema } from "@/features/contact/schemas/contact.schema";
-import type { ContactInput } from "../schemas/contact.schema";
+import type { ContactFormValues } from "../schemas/contact.schema";
 import { z } from "zod";
 import { connectToDb } from "@/lib/db/db";
 import Contact from "@/models/Contact";
+import { ContactsState } from "@/features/dashboard/admin/contacts/types/contacts.type";
+import { requireAdmin } from "@/lib/auth/auth-guard";
+import { revalidatePath } from "next/cache";
 
 type ContactState = {
     success: boolean;
     message: string;
-    errors?: Partial<Record<keyof ContactInput, string[]>>;
-    values?: Partial<ContactInput>;
+    errors?: Partial<Record<keyof ContactFormValues, string[]>>;
+    values?: Partial<ContactFormValues>;
 };
 
 export const submitContactUs = async (
@@ -32,7 +35,7 @@ export const submitContactUs = async (
             success: false,
             errors: z.flattenError(result.error).fieldErrors,
             message: "لطفا تمامی فیلد هارا پر کنید.",
-            values: values as Partial<ContactInput>,
+            values: values as Partial<ContactFormValues>,
         };
     }
 
@@ -60,3 +63,37 @@ export const submitContactUs = async (
         };
     }
 };
+
+
+export const markContactAsRead = async (contactId: string, state: ContactsState, formData: FormData): Promise<ContactsState> => {
+    await requireAdmin()
+
+    try {
+        await connectToDb();
+
+       const result =  await Contact.updateOne({_id: contactId}, {
+            $set: { isRead: true },
+        })
+
+        if (result.matchedCount === 0) {
+            return {
+                success: false,
+                message: "پیام موردنظر پیدا نشد",
+            };
+        }
+
+        revalidatePath("/admin/contacts")
+
+        return {
+            success: true,
+            message: "پیام با موفقیت خوانده شد",
+        };
+
+    } catch (err) {
+        console.error("Contact form error:", err);
+        return {
+            success: false,
+            message: "خطایی در علامت‌گذاری پیام رخ داد",
+        };
+    }
+}
