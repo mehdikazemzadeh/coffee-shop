@@ -7,6 +7,7 @@ import { Check, Clock, FileText, Mail, MessageSquareText, Phone, Trash, User2 } 
 import Button from "@/components/ui/Button";
 import { time } from "motion";
 import DeleteContactButton from "@/features/dashboard/admin/contacts/components/DeleteContactForm";
+import MarkContactAsReadForm from "@/features/dashboard/admin/contacts/components/MarkContactAsReadForm";
 
 type ContactsManagerProps = {
     contacts: ContactsType
@@ -37,7 +38,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                             <div className="flex-between mb-4 pb-4 border-b border-b-border-default">
                                 <div className="flex items-center gap-x-2">
                                     <div
-                                        className="size-12 rounded-full bg-violet-500 text-white flex-center font-medium">
+                                        className="size-12 rounded-full bg-violet-500 text-white flex-center font-medium select-none">
                                         {getInitials(selectedContact.name)}
                                     </div>
                                     <div className="flex flex-col gap-y-1">
@@ -46,7 +47,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                                         <span className="text-sm">2 ساعت پیش</span>
                                     </div>
                                 </div>
-                                <time className="text-sm font-medium px-2">
+                                <time className="text-sm font-medium px-2 select-none">
                                     {new Date(selectedContact.createdAt).toLocaleDateString("fa-IR", {
                                         year: "numeric",
                                         month: "long",
@@ -64,7 +65,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                             <div className="flex flex-col gap-y-3 text-sm pb-5 mb-5 border-b border-b-border-default">
                                 <div
                                     className="flex items-center gap-x-2 bg-border-subtle p-3 rounded-lg border border-border-default">
-                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1">
+                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1 select-none">
                                         <User2 size={20} />
                                         <span>نام و نام خانوادگی:</span>
                                     </div>
@@ -73,7 +74,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
                                 <div
                                     className="flex items-center gap-x-2 bg-border-subtle p-3 rounded-lg border border-border-default">
-                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1">
+                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1 select-none">
                                         <Phone size={20} />
                                         <span>شماره تماس:</span>
                                     </div>
@@ -82,7 +83,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
                                 <div
                                     className="flex items-center gap-x-2 bg-border-subtle p-3 rounded-lg border border-border-default">
-                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1">
+                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1 select-none">
                                         <Mail size={20} />
                                         <span>آدرس ایمیل:</span>
                                     </div>
@@ -91,7 +92,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
                                 <div
                                     className="flex items-center gap-x-2 bg-border-subtle p-3 rounded-lg border border-border-default">
-                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1">
+                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1 select-none">
                                         <MessageSquareText size={20} />
                                         <span>موضوع پیام:</span>
                                     </div>
@@ -100,7 +101,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
                                 <div
                                     className="flex flex-col gap-x-2 gap-y-2.5 bg-border-subtle p-3 rounded-lg border border-border-default">
-                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1">
+                                    <div className="flex items-center text-foreground/90 gap-x-2 leading-1 select-none">
                                         <FileText size={20} />
                                         <span>متن پیام:</span>
                                     </div>
@@ -113,7 +114,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                             <div className="flex flex-col gap-y-6">
                                 <div className="flex items-center gap-x-2 text-foreground/80">
                                     <Clock size={18} />
-                                    <span className="text-sm">
+                                    <span className="text-sm select-none">
                                         تاریخ ارسال:
                                         {" "}
                                         <time>
@@ -138,16 +139,13 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
                                    <DeleteContactButton contactId={selectedContact.id} />
 
-                                    <Button className=" flex items-center gap-x-2">
-                                        <Check size={18} />
-                                        <span className="text-sm">علامت زدن به عنوان خوانده شده</span>
-                                    </Button>
+                                   <MarkContactAsReadForm contactId={selectedContact.id} />
 
                                 </div>
                             </div>
                         </>
                     ) : (
-                        <div className="flex-center min-h-80 text-sm text-foreground/60">
+                        <div className="flex-center min-h-80 text-sm text-foreground/60 select-none">
                             برای مشاهده جزئیات، یک پیام را انتخاب کنید.
                         </div>
                     )
@@ -215,7 +213,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                                 );
                             })
                         ) : (
-                            <div className="border border-border-default rounded-lg flex-center py-8 text-sm">هیچ پیامی وجود ندارد.</div>
+                            <div className="border border-border-default rounded-lg flex-center py-8 text-sm select-none">هیچ پیامی وجود ندارد.</div>
                         )
 
 

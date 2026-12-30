@@ -51,7 +51,7 @@ const DashboardSidebarHeader = async () => {
             <div
                 className={`mr-auto rounded-full px-2 py-1.5 text-xs ${
                     session?.user.role === "admin"
-                        ? "bg-purple-500/10 text-purple-500"
+                        ? "bg-purple-500/10 text-purple-500 dark:text-purple-400"
                         : session?.user.role === "seller"
                           ? "bg-emerald-500/10 text-emerald-500"
                           : "bg-blue-500/10 text-blue-500"

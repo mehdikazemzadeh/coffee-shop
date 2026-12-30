@@ -47,7 +47,7 @@ export const submitContactUs = async (
         return {
             success: true,
             message:
-                "پیام شما با موفقیت ارسال شد. از اینکه با ما در ارتباط هستید سپاسگزاریم.",
+                "پیام شما با موفقیت ارسال شد.",
             errors: {},
             values: {},
         };
@@ -80,14 +80,17 @@ export const markContactAsRead = async (state: ContactsState, formData: FormData
     try {
         await connectToDb();
 
-        const result = await Contact.updateOne({ _id: id }, {
+        const result = await Contact.updateOne({ _id: id , isRead: { $ne: true }}, {
             $set: { isRead: true },
         });
-
         if (result.matchedCount === 0) {
+            const contactExists = await Contact.exists({ _id: id });
+
             return {
                 success: false,
-                message: "پیام موردنظر پیدا نشد",
+                message: contactExists
+                    ? "این پیام قبلاً خوانده شده است."
+                    : "پیام موردنظر پیدا نشد.",
             };
         }
 

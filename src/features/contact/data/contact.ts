@@ -7,7 +7,7 @@ export const getContacts = async ()  => {
     await requireAdmin()
     await connectToDb()
 
-    const contacts = await Contact.find().lean()
+    const contacts = await Contact.find().sort({createdAt: -1}).lean()
 
     return contacts.map((contact) => ({
         id: contact._id.toString(),
