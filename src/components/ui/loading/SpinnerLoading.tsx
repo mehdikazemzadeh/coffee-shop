@@ -1,3 +1,5 @@
+import { LoaderCircle } from "lucide-react";
+
 interface SpinnerLoadingProps {
     size?: 6 | 8 | 10 | 12;
 }
@@ -16,8 +18,8 @@ const SpinnerLoading = ({ size = 8 }: SpinnerLoadingProps) => {
             aria-label="در حال بارگذاری"
             className="flex items-center justify-center"
         >
-            <div
-                className={`${sizes[size]} animate-spin rounded-full border-3 border-neutral-200 border-t-neutral-900`}
+            <LoaderCircle
+                className={`${sizes[size]} animate-spin rounded-full`}
             />
             <span className="sr-only">در حال بارگذاری...</span>
         </div>
