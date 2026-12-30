@@ -55,7 +55,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     {
                         roast && (
                             <span
-                                className="bg-primary/10 text-primary  shrink-0  gap-x-2 rounded-full px-3 py-2 text-[11px]! min-w-30 flex-center  font-medium md:text-sm">
+                                className="bg-primary/10 text-primary shrink-0 gap-x-2 rounded-full px-3 py-1 md:py-2 text-[11px]! md:min-w-30 flex-center font-medium md:text-sm">
                                  <Coffee className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4" />
                                 {roast.value}
                              </span>
@@ -65,7 +65,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
                     {
                         bitterness && (
                             <span
-                                className="bg-foreground/10 text-foreground shrink-0  gap-x-2 rounded-full px-3 py-2 min-w-30 flex-center text-[11px]! font-medium md:text-sm">
+                                className="bg-foreground/10 text-foreground shrink-0  gap-x-2 rounded-full px-3 py-1 md:py-2 md:min-w-30 flex-center text-[11px]! font-medium md:text-sm">
                                 <Gauge
                                     className="xs:hidden size-3.5 lg:size-3.5 xl:block xl:size-4"
                                 />

@@ -167,7 +167,7 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
     try {
 
         await connectToDb();
-        const existingProduct = await Product.findById(id).select("publishedAt status");
+        const existingProduct = await Product.findById(id).select("title publishedAt status slug");
 
         if (!existingProduct) {
             return {
@@ -182,7 +182,10 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
             maxLength: 60,
         });
 
-        const slug = `${titleSlug || "product"}-${crypto.randomUUID().slice(0, 8)}`;
+        const slug =
+            existingProduct.title !== validatedFields.data.title
+                ? `${titleSlug || "product"}-${crypto.randomUUID().slice(0, 8)}`
+                : existingProduct.slug;
 
         const publishedAt =
             validatedFields.data.status === "published"
