@@ -6,6 +6,7 @@ import DashboardHeaderSection from "@/components/dashboard/common/DashboardHeade
 import { Check, Clock, FileText, Mail, MessageSquareText, Phone, Trash, User2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { time } from "motion";
+import DeleteContactButton from "@/features/dashboard/admin/contacts/components/DeleteContactForm";
 
 type ContactsManagerProps = {
     contacts: ContactsType
@@ -135,10 +136,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
                                 <div className="flex items-center justify-end gap-x-2.5">
 
-                                    <Button variant="danger" className="flex items-center gap-x-2">
-                                        <Trash size={18} />
-                                        <span className="text-sm">حذف</span>
-                                    </Button>
+                                   <DeleteContactButton contactId={selectedContact.id} />
 
                                     <Button className=" flex items-center gap-x-2">
                                         <Check size={18} />
@@ -217,8 +215,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                                 );
                             })
                         ) : (
-                            <div className="border border-border-default rounded-lg flex-center py-8 text-sm">هیچ پیامی
-                                وجود ندارد.</div>
+                            <div className="border border-border-default rounded-lg flex-center py-8 text-sm">هیچ پیامی وجود ندارد.</div>
                         )
 
 

@@ -65,15 +65,24 @@ export const submitContactUs = async (
 };
 
 
-export const markContactAsRead = async (contactId: string, state: ContactsState, formData: FormData): Promise<ContactsState> => {
-    await requireAdmin()
+export const markContactAsRead = async (state: ContactsState, formData: FormData): Promise<ContactsState> => {
+    await requireAdmin();
+
+    const id = formData.get("id");
+
+    if (typeof id !== "string" || !id) {
+        return {
+            success: false,
+            message: "شناسه پیام معتبر نیست."
+        }
+    }
 
     try {
         await connectToDb();
 
-       const result =  await Contact.updateOne({_id: contactId}, {
+        const result = await Contact.updateOne({ _id: id }, {
             $set: { isRead: true },
-        })
+        });
 
         if (result.matchedCount === 0) {
             return {
@@ -82,7 +91,7 @@ export const markContactAsRead = async (contactId: string, state: ContactsState,
             };
         }
 
-        revalidatePath("/admin/contacts")
+        revalidatePath("/admin/contacts");
 
         return {
             success: true,
@@ -96,4 +105,46 @@ export const markContactAsRead = async (contactId: string, state: ContactsState,
             message: "خطایی در علامت‌گذاری پیام رخ داد",
         };
     }
-}
+};
+
+export const deleteContact = async (state: ContactsState, formData: FormData): Promise<ContactsState> => {
+
+    await requireAdmin();
+
+    const id = formData.get("id");
+
+    if (typeof id !== "string" || !id) {
+        return {
+            success: false,
+            message: "شناسه پیام معتبر نیست.",
+        };
+    }
+
+    try {
+        await connectToDb();
+
+        const result = await Contact.deleteOne({ _id: id });
+
+        if (result.deletedCount === 0) {
+            return {
+                success: false,
+                message: "پیام موردنظر پیدا نشد یا قبلاً حذف شده است.",
+            };
+        }
+
+        revalidatePath("/admin/contacts");
+
+        return {
+            success: true,
+            message: "پیام با موفقیت حذف شد.",
+        };
+
+    } catch (err) {
+        console.error("Delete contact error:", err);
+
+        return {
+            success: false,
+            message: "خطایی هنگام حذف پیام رخ داد.",
+        };
+    }
+};
