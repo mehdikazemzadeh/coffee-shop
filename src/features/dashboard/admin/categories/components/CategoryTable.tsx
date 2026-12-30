@@ -10,11 +10,16 @@ import TableHeader from "@/components/common/table/TableHeader";
 import TableHead from "@/components/common/table/TableHead";
 import TableEmpty from "@/components/common/table/TableEmpty";
 import { CornerDownLeft, FolderOpen } from "lucide-react";
+import product from "@/models/Product";
 
-const CategoryTable = async () => {
+type CategoryTableProps = {
+    search?: string;
+}
+
+const CategoryTable = async ({search}: CategoryTableProps) => {
     await connection();
 
-    const categories = await getCategories();
+    const categories = await getCategories({ search });
 
     const parentCategories = categories.filter((category) => !category.parent);
     const subCategories = categories.filter((category) => category.parent);
@@ -23,6 +28,15 @@ const CategoryTable = async () => {
         label: category.title,
         value: category.id,
     }));
+
+    if (!product.length) {
+        return (
+            <TableEmpty
+                title="هیچ دسته بندی پیدا نشد."
+                icon={FolderOpen}
+            />
+        )
+    }
 
     return (
         <>

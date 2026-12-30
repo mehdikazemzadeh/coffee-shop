@@ -31,14 +31,15 @@ export const getAdminProducts = async ({search, category, status, sort= "newest"
     // Search filter
     if (search?.trim()) {
         const keyword = search.trim();
+        const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
         const searchConditions = [
-            { title: { $regex: keyword, $options: "i" } },
-            { sku: { $regex: keyword, $options: "i" } },
+            { title: { $regex: escapedKeyword, $options: "i" } },
+            { sku: { $regex: escapedKeyword, $options: "i" } },
         ];
 
-        if (/^[a-f\d]{24}$/i.test(keyword)) {
-            searchConditions.push({ _id: keyword } as never);
+        if (/^[a-f\d]{24}$/i.test(escapedKeyword)) {
+            searchConditions.push({ _id: escapedKeyword } as never);
         }
 
         filter.$or = searchConditions;

@@ -16,7 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             }
         >
             <main className="w-full">
-                <section className="">
+                <section>
                     <Suspense fallback={<DashboardSkeleton />}>
                         <DashboardGuardAdmin>{children}</DashboardGuardAdmin>
                     </Suspense>

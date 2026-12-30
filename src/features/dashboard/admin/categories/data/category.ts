@@ -1,5 +1,6 @@
 import { connectToDb } from "@/lib/db/db";
 import Category from "@/models/Category";
+import { QueryFilter } from "mongoose";
 
 const formatCategories = (categories: any[]) => {
     return categories.map((category) => ({
@@ -13,10 +14,31 @@ const formatCategories = (categories: any[]) => {
     }));
 };
 
-export const getCategories = async () => {
-    await connectToDb();
+type GetCategoriesParams = {
+    search?: string;
+}
 
-    const categories = await Category.find().sort({ createdAt: -1 }).lean();
+export const getCategories = async ({ search }: GetCategoriesParams = {}) => {
+    await connectToDb();
+        const query: QueryFilter<typeof Category> = {};
+
+    if (search?.trim()) {
+        const keyword = search.trim();
+
+        const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+        const searchConditions: QueryFilter<typeof Category>[] = [
+            { title: { $regex: escapedKeyword, $options: "i" } },
+            { slug: { $regex: escapedKeyword, $options: "i" } },
+        ];
+
+        if (/^[a-f\d]{24}$/i.test(escapedKeyword)) {
+            searchConditions.push({ _id: keyword } as never);
+        }
+        query.$or = searchConditions;
+    }
+
+    const categories = await Category.find(query).sort({ createdAt: -1 }).lean();
 
     return formatCategories(categories);
 };

@@ -2,7 +2,7 @@
 
 import Input from "@/components/ui/Input";
 import SelectBox from "@/components/ui/SelectBox";
-import ProductUploadImage from "@/features/dashboard/admin/categories/components/ui/ProductUploadImage";
+import ProductUploadImage from "@/components/ui/ProductUploadImage";
 import Button from "@/components/ui/Button";
 import ProductAttributes from "@/features/dashboard/admin/products/components/ProductAttributes";
 import { useActionState, useEffect, useState } from "react";

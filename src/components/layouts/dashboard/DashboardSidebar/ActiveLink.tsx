@@ -20,7 +20,7 @@ import {
     MapPin,
     MessageSquare,
     Wallet,
-    MessagesSquare,
+    MessagesSquare, Ticket, Bell,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { NavigationItem } from "@/components/layouts/dashboard/DashboardSidebar/DashboardSidebarContent";
@@ -37,6 +37,8 @@ const icons = {
     users: Users,
     store: Store,
     "ticket-percent": TicketPercent,
+    ticket: Ticket,
+    bell: Bell,
     star: Star,
     newspaper: Newspaper,
     settings: Settings,

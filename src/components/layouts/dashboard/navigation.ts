@@ -25,64 +25,77 @@ export const adminNavigation = [
     },
     {
         id: 5,
-        title: "مشتریان",
-        href: "/admin/customers",
+        title: "کاربران",
+        href: "/admin/users",
         icon: "users",
     },
     {
         id: 6,
+        title: "مشتریان",
+        href: "/admin/customers",
+        icon: "user-round",
+    },
+    {
+        id: 7,
         title: "فروشندگان",
         href: "/admin/sellers",
         icon: "store",
     },
     {
-        id: 7,
+        id: 8,
         title: "تخفیف‌ها",
         href: "/admin/discounts",
         icon: "ticket-percent",
     },
-
     {
-        id: 8,
+        id: 9,
         title: "مدیریت بلاگ",
         href: "/admin/blog",
         icon: "newspaper",
     },
-
     {
-        id: 9,
+        id: 10,
         title: "نظرات",
         href: "/admin/reviews",
         icon: "star",
     },
-
     {
-        id: 10,
+        id: 11,
+        title: "تیکت‌ها",
+        href: "/admin/tickets",
+        icon: "ticket",
+    },
+    {
+        id: 12,
+        title: "ارسال اعلان",
+        href: "/admin/notifications",
+        icon: "bell",
+    },
+    {
+        id: 13,
         title: "پیام‌های دریافتی",
         href: "/admin/contacts",
         icon: "messages-square",
     },
-
     {
-        id: 11,
+        id: 14,
         title: "تنظیمات",
         href: "/admin/settings",
         icon: "settings",
     },
     {
-        id: 13,
+        id: 15,
         title: "مشاهده پروفایل",
         href: "/account",
         icon: "user-round",
     },
     {
-        id: 14,
+        id: 16,
         title: "مشاهده فروشگاه",
         href: "/",
         icon: "house",
     },
 ];
-
 export const accountNavigation = [
     {
         id: 1,
