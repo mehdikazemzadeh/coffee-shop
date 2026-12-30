@@ -5,11 +5,12 @@ import { useActionState, useEffect } from "react";
 import { deleteProduct } from "@/features/dashboard/admin/products/actions/product";
 import { toast } from "sonner";
 import SpinnerLoading from "@/components/ui/loading/SpinnerLoading";
-
+import Button from "@/components/ui/Button";
 
 
 type DeleteProductFormProps = {
     productId: string;
+    closeDialog: () => void;
 }
 const initialState = {
     success: false,
@@ -19,7 +20,7 @@ const initialState = {
 };
 
 
-const DeleteProductForm = ({productId}: DeleteProductFormProps) => {
+const DeleteProductForm = ({ productId, closeDialog }: DeleteProductFormProps) => {
 
     const [state, formAction, isPending] = useActionState(deleteProduct, initialState);
 
@@ -32,19 +33,38 @@ const DeleteProductForm = ({productId}: DeleteProductFormProps) => {
         } else {
             toast.error(state.message);
         }
-    }, [state])
+    }, [state]);
 
     return (
-        <form action={formAction}
-              className="px-2 py-2.5 w-full cursor-pointer flex-center rounded-lg border border-border-default bg-black/5 hover:bg-red-500/10 hover:text-red-500 active:scale-96 transition-colors">
-            <input type="hidden" name="id" value={productId} />
-            <button
-                type="submit"
-                aria-label="Delete product"
+
+        <div className="flex items-center justify-end gap-3">
+
+            <Button
+                variant="outline"
+                type="button"
+                onClick={closeDialog}
+                disabled={isPending}
             >
-                {isPending ? <SpinnerLoading size={6} /> : <TrashIcon size={20} />}
-            </button>
-        </form>
+                انصراف
+            </Button>
+
+            <form action={formAction}>
+                <input type="hidden" name="id" value={productId} />
+                <Button
+                    variant="danger"
+                    type="submit"
+                    aria-label="Delete product"
+                >
+                    {isPending ? <SpinnerLoading size={6} /> : (
+                        <span className="flex items-center gap-x-2">
+                            حذف
+                            <TrashIcon size={16} />
+                        </span>
+                    )}
+                </Button>
+            </form>
+
+        </div>
     );
 };
 

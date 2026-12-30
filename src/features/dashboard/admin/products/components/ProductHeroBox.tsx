@@ -12,7 +12,7 @@ const ProductHeroBox = ({
                             icon: Icon,
                         }: ProductHeroBoxProps) => {
     return (
-        <div className="flex-between select-none rounded-xl border border-border-default bg-muted/70 p-5">
+        <div className="flex-between select-none rounded-xl border border-border-default bg-border-subtle/50 p-5">
             <div className="space-y-3.5">
                 <h3 className="text-sm text-muted-foreground">
                     {title}
@@ -24,7 +24,7 @@ const ProductHeroBox = ({
 
             </div>
 
-            <div className="rounded-lg bg-background p-3">
+            <div className="rounded-lg bg-background/70 p-3">
                 <Icon size={28} />
             </div>
         </div>

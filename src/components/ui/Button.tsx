@@ -31,16 +31,16 @@ const Button = ({
 
     const variants = {
         primary:
-            "bg-primary text-white hover:bg-primary/90 active:bg-primary/80",
+            "bg-primary text-white hover:bg-primary/90",
 
         secondary: "bg-zinc-800 text-white hover:bg-zinc-900",
 
         outline:
-            "border border-border-default bg-transparent text-foreground hover:bg-bg-surface active:bg-bg-surface/70",
+            "border border-border-default bg-transparent text-foreground hover:bg-border-subtle",
 
         ghost: "bg-transparent text-foreground hover:bg-bg-surface active:bg-bg-surface/70",
 
-        danger: "bg-red-500 text-white hover:bg-red-600 active:bg-red-700",
+        danger: "bg-red-500 text-white hover:bg-red-600",
     };
 
     const sizes = {

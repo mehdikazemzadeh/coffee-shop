@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Archive, Eye, FileEdit, Globe, PackageX, PencilIcon } from "lucide-react";
 import { Product } from "@/features/dashboard/admin/products/types/poroduct.type";
-import DeleteProductForm from "@/features/dashboard/admin/products/components/DeleteProductForm";
+import DeleteProductButton from "@/features/dashboard/admin/products/components/DeleteProductButton";
 
 type DashboardProductCardProps = {
     product: Product;
@@ -112,7 +112,7 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
                     </Link>
 
 
-                  <DeleteProductForm productId={product.id} />
+                  <DeleteProductButton productId={product.id} />
 
 
                 </div>
