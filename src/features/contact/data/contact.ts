@@ -2,12 +2,18 @@ import { connectToDb } from "@/lib/db/db";
 import Contact from "@/models/Contact";
 import { requireAdmin } from "@/lib/auth/auth-guard";
 
-export const getContacts = async ()  => {
 
-    await requireAdmin()
-    await connectToDb()
+type GetContacts = {
+    filter?: "all" | "read" | "unread";
+}
 
-    const contacts = await Contact.find().sort({createdAt: -1}).lean()
+export const getContacts = async ({ filter = "all" }: GetContacts) => {
+    await requireAdmin();
+    await connectToDb();
+
+    const query = filter === "read" ? {isRead: true} : filter === "unread" ? {isRead: false} : {};
+
+    const contacts = await Contact.find(query).sort({ createdAt: -1 }).lean();
 
     return contacts.map((contact) => ({
         id: contact._id.toString(),
@@ -17,7 +23,7 @@ export const getContacts = async ()  => {
         subject: contact.subject,
         content: contact.content,
         isRead: contact.isRead,
-        createdAt: contact.createdAt
-    }))
+        createdAt: contact.createdAt,
+    }));
 
-}
+};

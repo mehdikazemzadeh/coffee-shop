@@ -10,8 +10,11 @@ type SearchParams = {
     status?: string;
     sort?: string;
 };
+type PageProps = {
+    searchParams: Promise<SearchParams>;
+};
 
-const Page = async ({ searchParams }: { searchParams: Promise<SearchParams> }) => {
+const Page = async ({ searchParams }: PageProps) => {
 
     const params = await searchParams;
 

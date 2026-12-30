@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import { time } from "motion";
 import DeleteContactButton from "@/features/dashboard/admin/contacts/components/DeleteContactForm";
 import MarkContactAsReadForm from "@/features/dashboard/admin/contacts/components/MarkContactAsReadForm";
+import ContactsFilter from "@/features/dashboard/admin/contacts/components/ContactsFilter";
 
 type ContactsManagerProps = {
     contacts: ContactsType
@@ -160,18 +161,8 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                                         descClass="text-lg! block!" titleClass="text-lg!" title="تماس های دریافتی"
                                         desc="مدیریت پیام ها از فرم تماس سایت" />
 
-                <div className="flex items-center gap-x-3 text-sm">
-                    <button type="button"
-                            className="px-4.5 py-2 rounded-lg border border-primary bg-primary/10 text-primary transition-colors">همه
-                    </button>
-                    <button type="button"
-                            className="px-4.5 py-2 rounded-lg border border-border-default hover:bg-border-subtle transition-colors">خوانده
-                    </button>
-                    <button type="button"
-                            className="px-4.5 py-2 rounded-lg border border-border-default hover:bg-border-subtle transition-colors">خوانده
-                        نشده
-                    </button>
-                </div>
+
+                <ContactsFilter/>
 
 
                 <div className="flex flex-col gap-y-2">
