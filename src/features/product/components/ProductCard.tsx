@@ -23,7 +23,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
     const bitterness = product.attributes.find(
         (item) => item.name.trim().includes("تلخی"),
     );
-    console.log(product);
 
         return (
         <div

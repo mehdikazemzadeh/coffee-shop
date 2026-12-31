@@ -29,7 +29,7 @@ const CategoryTable = async ({search}: CategoryTableProps) => {
         value: category.id,
     }));
 
-    if (!product.length) {
+    if (!categories.length) {
         return (
             <TableEmpty
                 title="هیچ دسته بندی پیدا نشد."

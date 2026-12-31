@@ -112,7 +112,7 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
                     </Link>
 
 
-                  <DeleteProductButton productId={product.id} />
+                  <DeleteProductButton productId={product.id} productTitle={product.title} />
 
 
                 </div>

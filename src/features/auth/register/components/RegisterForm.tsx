@@ -84,7 +84,7 @@ const RegisterForm = () => {
 
     return (
         <div className="flex flex-col items-center gap-y-4">
-            <div className="mb-4 space-y-4">
+            <div className="mb-4 flex flex-col items-center gap-y-4">
                 <h3 className="text-lg font-bold">ساخت حساب کاربری جدید</h3>
 
                 <p className="text-foreground/80 text-center text-xs font-medium">

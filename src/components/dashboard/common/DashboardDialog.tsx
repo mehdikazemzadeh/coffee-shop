@@ -4,7 +4,7 @@ import { ReactNode, useEffect } from "react";
 import { X } from "lucide-react";
 
 type DashboardDialogProps = {
-    children: ReactNode;
+    children: (props: { closeDialog: () => void }) => ReactNode;
     className?: string;
     dialogTitle?: string;
     isOpen: boolean;
@@ -58,7 +58,7 @@ const DashboardDialog = ({
                     </button>
                 </div>
 
-                {children}
+                {children({ closeDialog })}
             </div>
         </div>
     );
