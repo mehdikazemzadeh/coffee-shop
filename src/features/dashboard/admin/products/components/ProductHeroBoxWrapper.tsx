@@ -1,4 +1,4 @@
-import ProductHeroBox from "@/features/dashboard/admin/products/components/ProductHeroBox";
+import ProductHeroBox from "@/components/dashboard/common/DashboardHeroBox";
 import {
     Package,
     PackageX,
@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { getProductStats } from "@/features/dashboard/admin/products/data/product";
 import { connection } from "next/server";
+import DashboardHeroBox from "@/components/dashboard/common/DashboardHeroBox";
 
 
 
@@ -48,7 +49,7 @@ await connection()
 
             {
                 cards.map((item) => (
-                    <ProductHeroBox key={item.id} title={item.title} value={item.value}
+                    <DashboardHeroBox key={item.id} title={item.title} value={item.value}
                                     icon={item.icon} />
                 ))
             }

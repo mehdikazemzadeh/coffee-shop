@@ -6,7 +6,7 @@ type ProductHeroBoxProps = {
     icon: LucideIcon;
 };
 
-const ProductHeroBox = ({
+const DashboardHeroBox = ({
                             title,
                             value,
                             icon: Icon,
@@ -31,4 +31,4 @@ const ProductHeroBox = ({
     );
 };
 
-export default ProductHeroBox;
+export default DashboardHeroBox;

@@ -26,8 +26,6 @@ const Page = async ({ params }: PageProps) => {
 
     const discountPrice = hasDiscount ? product.price * (1 - product.discountPercent /100) : product.price;
 
-    const isAvailable = product.stock > 0;
-
     const status = product.status;
 
     return (
@@ -43,7 +41,7 @@ const Page = async ({ params }: PageProps) => {
             />
 
 
-            <div className="grid gap-4 md:grid-cols-5 text-foreground">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-5 text-foreground">
 
                 <div className="border-border-strong top-3 space-y-4 rounded-xl border p-5 md:sticky md:col-span-3 h-fit">
 
@@ -157,8 +155,6 @@ const Page = async ({ params }: PageProps) => {
 
                     </div>
                 </div>
-
-
 
             </div>
 

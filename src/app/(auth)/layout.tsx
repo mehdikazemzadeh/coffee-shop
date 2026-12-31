@@ -18,7 +18,7 @@ export default function AuthLayout({
     children: React.ReactNode;
 }) {
     return (
-        <Suspense fallback={<AuthLoading />}>
+        <Suspense fallback={null}>
             <GuestGuard>
                 <div className="flex-center text-foreground min-h-screen flex-col">
                     <Link href="/">
