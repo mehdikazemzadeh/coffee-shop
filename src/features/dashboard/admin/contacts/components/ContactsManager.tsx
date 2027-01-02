@@ -3,15 +3,21 @@
 import { ContactsType } from "@/features/dashboard/admin/contacts/types/contacts.type";
 import { useState } from "react";
 import DashboardHeaderSection from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderSection";
-import { Check, Clock, FileText, Mail, MessageSquareText, Phone, Trash, User2 } from "lucide-react";
+import { Check, Clock, FileText, Mail, MessageSquareText, Phone, ShieldCheck, Trash, User2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { time } from "motion";
 import DeleteContactButton from "@/features/dashboard/admin/contacts/components/DeleteContactForm";
 import MarkContactAsReadForm from "@/features/dashboard/admin/contacts/components/MarkContactAsReadForm";
 import ContactsFilter from "@/features/dashboard/admin/contacts/components/ContactsFilter";
+import SpinnerLoading from "@/components/ui/loading/SpinnerLoading";
+import Dialog from "@/components/ui/Dialog";
+import DashboardHeaderAction from "@/components/dashboard/common/DashboardHeaderSection/DashboardHeaderAction";
+import ChangeUserRoleForm from "@/features/dashboard/admin/users/components/ChangeUserRoleForm";
+import contact from "@/models/Contact";
+import AutoRefresh from "@/components/ui/AutoRefresh";
 
 type ContactsManagerProps = {
-    contacts: ContactsType
+    contacts: ContactsType,
 }
 
 const ContactsManager = ({ contacts }: ContactsManagerProps) => {
@@ -30,7 +36,7 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
     return (
         <div className="flex flex-col md:flex-row gap-x-4 text-foreground mt-2">
-
+            <AutoRefresh/>
             <div className="bg-bg-surface border-border-strong shadow-normal mt-6 w-full rounded-2xl p-4 md:border">
 
                 {
@@ -138,9 +144,21 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
 
                                 <div className="flex items-center justify-end gap-x-2.5">
 
-                                   <DeleteContactButton contactId={selectedContact.id} />
 
-                                   <MarkContactAsReadForm contactId={selectedContact.id} />
+
+
+                                    <DashboardHeaderAction
+                                        buttonIcon={Trash}
+                                        buttonClassName="bg-red-500 text-white hover:bg-red-500/80 py-3.5 font-medium"
+                                        dialogTitle="حذف پیام"
+                                        buttonTitle="حذف پیام"
+                                    >
+                                        {({ closeDialog }) => (
+                                            <DeleteContactButton closeDialog={closeDialog} contactId={selectedContact.id} contactSubject={selectedContact.subject} />
+                                        )}
+                                    </DashboardHeaderAction>
+
+                                    <MarkContactAsReadForm contactId={selectedContact.id} />
 
                                 </div>
                             </div>
@@ -161,57 +179,60 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                                         descClass="text-lg! block!" titleClass="text-lg!" title="تماس های دریافتی"
                                         desc="مدیریت پیام ها از فرم تماس سایت" />
 
+                <ContactsFilter />
 
-                <ContactsFilter/>
+                {
+                    contacts.length > 0 ? (
 
+                            <div className="flex flex-col gap-y-2">
 
-                <div className="flex flex-col gap-y-2">
-
-                    {
-                        contacts.length > 0 ? (
-                            contacts.map((contact) => {
-                                const isActive = selectedContactId === contact.id;
-                                return (
-                                    <button key={contact.id} type="button"
-                                            onClick={() => setSelectedContactId(contact.id)}>
-                                        <div
-                                            className={`flex-between rounded-xl px-2.5 py-4 border ${isActive ? "border-primary" : " border-border-default"}`}>
-                                            <div className="flex items-center gap-x-2">
+                                {
+                                    contacts.map((contact) => {
+                                        const isActive = selectedContactId === contact.id;
+                                        return (
+                                            <button key={contact.id} type="button"
+                                                    onClick={() => setSelectedContactId(contact.id)}>
                                                 <div
-                                                    className="size-12 rounded-full bg-violet-500 text-white flex-center font-medium">
-                                                    {getInitials(contact.name)}
-                                                </div>
+                                                    className={`flex-between rounded-xl px-2.5 py-4 border ${isActive ? "border-primary" : " border-border-default"}`}>
+                                                    <div className="flex items-center gap-x-2">
+                                                        <div
+                                                            className="size-12 rounded-full bg-violet-500 text-white flex-center font-medium">
+                                                            {getInitials(contact.name)}
+                                                        </div>
 
-                                                <div className="flex flex-col items-start gap-y-1">
-                                                    <span className="text-sm font-medium">{contact.name}</span>
-                                                    <span
-                                                        className="text-xs md:text-sm line-clamp-1 tracking-wide text-foreground/80">{contact.subject}</span>
-                                                </div>
-                                            </div>
+                                                        <div className="flex flex-col items-start gap-y-1">
+                                                            <span className="text-sm font-medium">{contact.name}</span>
+                                                            <span
+                                                                className="text-xs md:text-sm line-clamp-1 tracking-wide text-foreground/80">{contact.subject}</span>
+                                                        </div>
+                                                    </div>
 
-                                            <div
-                                                className={`px-2 py-1 shrink-0 rounded-full  text-xs md:text-sm ${contact.isRead ? "bg-green-500/10 text-green-500" : "bg-slate-600/10 text-slate-500 dark:bg-slate-400/10 dark:text-slate-400"}`}>
-                                                {contact.isRead ? "خوانده شده" : "خوانده نشده"}
-                                            </div>
+                                                    <div
+                                                        className={`px-2 py-1 shrink-0 rounded-full  text-xs md:text-sm ${contact.isRead ? "bg-green-500/10 text-green-500" : "bg-slate-600/10 text-slate-500 dark:bg-slate-400/10 dark:text-slate-400"}`}>
+                                                        {contact.isRead ? "خوانده شده" : "خوانده نشده"}
+                                                    </div>
 
-                                            <div className="flex items-center gap-x-4">
-                                                <span className="text-[10px] font-medium md:text-sm shrink-0">2 ساعت پیش</span>
+                                                    <div className="flex items-center gap-x-4">
                                                 <span
-                                                    className={`rounded-full size-2.5 md:size-3 shrink-0 ${contact.isRead ? "bg-green-500" : "bg-primary animate-pulse"}`}></span>
-                                            </div>
-                                        </div>
-                                    </button>
-                                );
-                            })
-                        ) : (
-                            <div className="border border-border-default rounded-lg flex-center py-8 text-sm select-none">هیچ پیامی وجود ندارد.</div>
-                        )
+                                                    className="text-[10px] font-medium md:text-sm shrink-0">2 ساعت پیش</span>
+                                                        <span
+                                                            className={`rounded-full size-2.5 md:size-3 shrink-0 ${contact.isRead ? "bg-green-500" : "bg-primary animate-pulse"}`}></span>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                        );
+                                    })
+                                }
 
+                            </div>
+                    ) : (
+                        <div
+                            className="border border-border-default rounded-lg flex-center py-8 text-sm select-none">
+                            هیچ پیامی وجود ندارد.
+                        </div>
+                    )
+                }
 
-                    }
-
-
-                </div>
 
             </div>
 
