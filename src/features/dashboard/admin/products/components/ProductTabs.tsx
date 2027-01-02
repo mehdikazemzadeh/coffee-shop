@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { FileText, ListChecks, MessageSquare, History, Plus, Minus, Eye } from "lucide-react";
 import { Product } from "@/features/dashboard/admin/products/types/poroduct.type";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 
 type Tab = "details" | "features" | "reviews" | "history";
 
@@ -60,79 +61,173 @@ const ProductTabs = ({product}: ProductTabsProps) => {
 
             <div className={`relative border border-border-default rounded-lg px-4 py-3.5 text-sm`}>
 
-                <div ref={contentRef} className={`${isOpen ? "max-h-1000" : "max-h-100 overflow-hidden"}`}>
+                {/*<div ref={contentRef} className={`${isOpen ? "max-h-1000" : "max-h-100 overflow-hidden"}`}>*/}
 
-                    {
-                        activeTab === "details" && (
-                            <>
-                                <h3 className="font-bold mb-3">توضیحات محصول</h3>
+                {/*    {*/}
+                {/*        activeTab === "details" && (*/}
+                {/*            <>*/}
+                {/*                <h3 className="font-bold mb-3">توضیحات محصول</h3>*/}
 
-                                <p className="text-sm leading-6.5">
-                                    {product.description}
-                                </p>
-                            </>
-                        )
-                    }
+                {/*                <p className="text-sm leading-6.5">*/}
+                {/*                    {product.description}*/}
+                {/*                </p>*/}
+                {/*            </>*/}
+                {/*        )*/}
+                {/*    }*/}
 
-                    {activeTab === "features" && (
-                        <>
-                            <h3 className="font-bold mb-3">ویژگی‌های محصول</h3>
-                            {/* Product attributes */}
-                            <div className="grid grid-cols-1">
-                                {
-                                    product.attributes.map((attribute, index) => (
-                                        <div key={index} className="flex-between py-4 border-t border-border-subtle">
-                                            <span className="text-sm select-none">{attribute.name}</span>
-                                            <span className="font-medium">{attribute.value}</span>
-                                        </div>
-                                    ))
-                                }
-                            </div>
-                        </>
-                    )}
+                {/*    {activeTab === "features" && (*/}
+                {/*        <>*/}
+                {/*            <h3 className="font-bold mb-3">ویژگی‌های محصول</h3>*/}
+                {/*            /!* Product attributes *!/*/}
+                {/*            <div className="grid grid-cols-1">*/}
+                {/*                {*/}
+                {/*                    product.attributes.map((attribute, index) => (*/}
+                {/*                        <div key={index} className="flex-between py-4 border-t border-border-subtle">*/}
+                {/*                            <span className="text-sm select-none">{attribute.name}</span>*/}
+                {/*                            <span className="font-medium">{attribute.value}</span>*/}
+                {/*                        </div>*/}
+                {/*                    ))*/}
+                {/*                }*/}
+                {/*            </div>*/}
+                {/*        </>*/}
+                {/*    )}*/}
 
-                    {activeTab === "reviews" && (
-                        <>
-                            <h3 className="font-bold mb-3">نظرات کاربران</h3>
-                            {/* Product reviews */}
-                            <div className="flex flex-col gap-y-4">
+                {/*    {activeTab === "reviews" && (*/}
+                {/*        <>*/}
+                {/*            <h3 className="font-bold mb-3">نظرات کاربران</h3>*/}
+                {/*            /!* Product reviews *!/*/}
+                {/*            <div className="flex flex-col gap-y-4">*/}
 
-                                <div className="border border-border-default p-3 rounded-lg">
-                                    
-                                    <div className="mb-4 pb-4 border-b border-b-border-subtle flex-between">
-                                        <div className="flex items-center gap-x-2.5">
-                                            <div className="size-10 bg-primary rounded-full flex-center select-none">م ک</div>
-                                            <div className="flex flex-col gap-y-1.5 text-xs">
-                                                <span className="truncate font-medium">مهدی کاظم زاده</span>
-                                                <time className="">{product.createdAt?.toLocaleDateString("fa-IR")}</time>
+                {/*                <div className="border border-border-default p-3 rounded-lg">*/}
+                {/*                    */}
+                {/*                    <div className="mb-4 pb-4 border-b border-b-border-subtle flex-between">*/}
+                {/*                        <div className="flex items-center gap-x-2.5">*/}
+                {/*                            <div className="size-10 bg-primary rounded-full flex-center select-none">م ک</div>*/}
+                {/*                            <div className="flex flex-col gap-y-1.5 text-xs">*/}
+                {/*                                <span className="truncate font-medium">مهدی کاظم زاده</span>*/}
+                {/*                                <time className="">{product.createdAt?.toLocaleDateString("fa-IR")}</time>*/}
+                {/*                            </div>*/}
+                {/*                        </div>*/}
+                {/*                        */}
+                {/*                        <Link aria-label="view-product" href={`/products/${product.slug}`} className="size-9 rounded-lg flex-center border border-border-default hover:bg-border-subtle transition-colors active:scale-95">*/}
+
+                {/*                            <Eye size={18}/>*/}
+
+                {/*                        </Link>*/}
+                {/*                    </div>*/}
+
+                {/*                    <div className="">*/}
+                {/*                        <p className="text-sm">{product.description}</p>*/}
+                {/*                    </div>*/}
+
+
+                {/*                </div>*/}
+
+                {/*            </div>*/}
+                {/*        </>*/}
+                {/*    )}*/}
+
+                {/*    {activeTab === "history" && (*/}
+                {/*        <>*/}
+                {/*            <h3 className="font-bold mb-3">تاریخچه تغییرات</h3>*/}
+                {/*            /!* Product history *!/*/}
+                {/*        </>*/}
+                {/*    )}*/}
+                {/*</div>*/}
+
+                <div ref={contentRef} className={`relative overflow-hidden ${isOpen ? "max-h-1000" : "max-h-100 overflow-hidden"}`}>
+
+                    <AnimatePresence mode="popLayout" initial={false}>
+
+                        <motion.div
+                            key={activeTab}
+                            initial={{ x: "100%" }}
+                            animate={{ x: 0 }}
+                            exit={{ x: "-100%" }}
+                            transition={{
+                                duration: 0.35,
+                                ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="w-full"
+                        >
+
+                            {
+                                activeTab === "details" && (
+                                    <>
+                                        <h3 className="font-bold mb-3">توضیحات محصول</h3>
+
+                                        <p className="text-sm leading-6.5">
+                                            {product.description}
+                                        </p>
+                                    </>
+                                )
+                            }
+
+                            {activeTab === "features" && (
+                                <>
+                                    <h3 className="font-bold mb-3">ویژگی‌های محصول</h3>
+                                    {/* Product attributes */}
+                                    <div className="grid grid-cols-1">
+                                        {
+                                            product.attributes.map((attribute, index) => (
+                                                <div key={index} className="flex-between py-4 border-t border-border-subtle">
+                                                    <span className="text-sm select-none">{attribute.name}</span>
+                                                    <span className="font-medium">{attribute.value}</span>
+                                                </div>
+                                            ))
+                                        }
+                                    </div>
+                                </>
+                            )}
+
+                            {activeTab === "reviews" && (
+                                <>
+                                    <h3 className="font-bold mb-3">نظرات کاربران</h3>
+                                    {/* Product reviews */}
+                                    <div className="flex flex-col gap-y-4">
+
+                                        <div className="border border-border-default p-3 rounded-lg">
+
+                                            <div className="mb-4 pb-4 border-b border-b-border-subtle flex-between">
+                                                <div className="flex items-center gap-x-2.5">
+                                                    <div className="size-10 bg-primary rounded-full flex-center select-none">م ک</div>
+                                                    <div className="flex flex-col gap-y-1.5 text-xs">
+                                                        <span className="truncate font-medium">مهدی کاظم زاده</span>
+                                                        <time className="">{product.createdAt?.toLocaleDateString("fa-IR")}</time>
+                                                    </div>
+                                                </div>
+
+                                                <Link aria-label="view-product" href={`/products/${product.slug}`} className="size-9 rounded-lg flex-center border border-border-default hover:bg-border-subtle transition-colors active:scale-95">
+
+                                                    <Eye size={18}/>
+
+                                                </Link>
                                             </div>
+
+                                            <div className="">
+                                                <p className="text-sm">{product.description}</p>
+                                            </div>
+
+
                                         </div>
-                                        
-                                        <Link aria-label="view-product" href={`/products/${product.slug}`} className="size-9 rounded-lg flex-center border border-border-default hover:bg-border-subtle transition-colors active:scale-95">
 
-                                            <Eye size={18}/>
-
-                                        </Link>
                                     </div>
+                                </>
+                            )}
 
-                                    <div className="">
-                                        <p className="text-sm">{product.description}</p>
-                                    </div>
+                            {activeTab === "history" && (
+                                <>
+                                    <h3 className="font-bold mb-3">تاریخچه تغییرات</h3>
+                                    {/* Product history */}
+                                </>
+                            )}
 
+                        </motion.div>
 
-                                </div>
+                    </AnimatePresence>
 
-                            </div>
-                        </>
-                    )}
-
-                    {activeTab === "history" && (
-                        <>
-                            <h3 className="font-bold mb-3">تاریخچه تغییرات</h3>
-                            {/* Product history */}
-                        </>
-                    )}
                 </div>
+
 
                 {
                     showButton && !isOpen && (
