@@ -6,12 +6,12 @@ import Button from "@/components/ui/Button";
 import ProductAttributes from "@/features/dashboard/admin/products/components/ProductAttributes";
 import { useActionState, useEffect, useRef, useState } from "react";
 import {  updateProduct } from "@/features/dashboard/admin/products/actions/product";
-import { Product, ProductDetails, ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
+import { ProductDetails, ProductState } from "@/features/dashboard/admin/products/types/poroduct.type";
 import { toast } from "sonner";
 import { ProductFormStateValues, ProductFormValues } from "@/features/dashboard/admin/products/schema/product.schema";
 import BouncingDots from "@/components/ui/loading/BouncingDots";
 import ImageUploader from "@/components/ui/ImageUploader";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 const initialState: ProductState = {
     success: false,
@@ -37,42 +37,50 @@ type Props = {
     product: ProductDetails;
 };
 
+const getInitialValues = (product: ProductDetails): ProductFormStateValues => ({
+    title: product.title ?? "",
+    category: product.category?.id ?? "",
+    subcategory: product.subcategory?.id ?? null,
+    brand: product.brand ?? "",
+    shortDescription: product.shortDescription ?? "",
+    description: product.description ?? "",
+    images: product.images ?? [],
+    price: product.price ?? 0,
+    discountPercent: product.discountPercent ?? 0,
+    stock: product.stock ?? 0,
+    sku: product.sku ?? "",
+    attributes: (product.attributes ?? []).map((attribute, index) => ({
+        ...attribute,
+        id: `attribute-${index}`,
+    })),
+    status: product.status ?? "draft",
+    publishedAt: product.publishedAt ?? null,
+});
 
 const UpdateProductForm = ({ categories , productId, product}: Props) => {
     const [state, formAction, isPending] = useActionState(updateProduct, initialState);
     const hasSubmitted = useRef(false);
-    const [values, setValues] = useState<ProductFormStateValues>({
-        title: product.title ?? "",
-        category: product.category?.id ?? "",
-        subcategory: product.subcategory?.id ?? null,
-        brand: product.brand ?? "",
-        shortDescription: product.shortDescription ?? "",
-        description: product.description ?? "",
-        images: product.images ?? [],
-        price: product.price ?? 0,
-        discountPercent: product.discountPercent ?? 0,
-        stock: product.stock ?? 0,
-        sku: product.sku ?? "",
-
-        attributes: (product.attributes ?? []).map((attribute, index) => ({
-            ...attribute,
-            id: `attribute-${index}`,
-        })),
-
-        status: product.status ?? "draft",
-        publishedAt: product.publishedAt ?? null,
-    });
+    const [values, setValues] = useState<ProductFormStateValues>(
+        () => getInitialValues(product)
+    );
 
     const router = useRouter();
 
+
     useEffect(() => {
+        setValues(getInitialValues(product));
+    }, [product]);
+
+    useEffect(() => {
+        if (state.success || !state.message) return;
+
         const serverValues = state.values;
 
         if (!serverValues) return;
 
         setValues((prev) => ({
             ...prev,
-            ...state.values,
+            ...serverValues,
             attributes: (serverValues.attributes ?? prev.attributes).map(
                 (attribute, index) => ({
                     ...attribute,
@@ -80,7 +88,17 @@ const UpdateProductForm = ({ categories , productId, product}: Props) => {
                 }),
             ),
         }));
-    }, [state.values]);
+    }, [state]);
+    useEffect(() => {
+        console.log("STATUS DEBUG:", {
+            productStatus: product.status,
+            formStatus: values.status,
+            serverValuesStatus: state.values?.status,
+            stateSuccess: state.success,
+            stateMessage: state.message,
+        });
+    }, [product.status, values.status, state]);
+
 
     useEffect(() => {
         if (!hasSubmitted.current || !state.message) return;
@@ -282,7 +300,7 @@ const UpdateProductForm = ({ categories , productId, product}: Props) => {
                                 }
                             />
 
-                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-24 md:h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>پیش‌نویس</span>
                                 <span className="hidden text-center text-xs leading-5.5 md:inline">
                                     محصول هنوز در فروشگاه نمایش داده نمی‌شود.
@@ -310,7 +328,7 @@ const UpdateProductForm = ({ categories , productId, product}: Props) => {
                                 }
                             />
 
-                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-24 md:h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>انتشار</span>
                                 <span className="hidden text-center text-xs leading-5.5 md:inline">
                                     محصول در فروشگاه برای کاربران نمایش داده
@@ -338,7 +356,7 @@ const UpdateProductForm = ({ categories , productId, product}: Props) => {
                                 }
                             />
 
-                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-24 md:h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>آرشیو</span>
                                 <span className="hidden text-center text-xs leading-5.5 md:inline">
                                     محصول از نمایش در فروشگاه مخفی می‌شود

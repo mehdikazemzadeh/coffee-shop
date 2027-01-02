@@ -97,7 +97,7 @@ const DashboardProductCard = ({ product }: DashboardProductCardProps) => {
 
                 </div>
 
-                <div className="flex items-center justify-between w-full gap-x-2.5 mt-2">
+                <div className="flex items-center justify-between w-full gap-x-1.5 md:gap-x-2.5 mt-2">
 
                     <Link
                         className="px-2 py-2.5 w-full flex-center rounded-lg border border-border-default bg-black/5 hover:bg-blue-500/10 hover:text-blue-500 active:scale-96 transition-colors"

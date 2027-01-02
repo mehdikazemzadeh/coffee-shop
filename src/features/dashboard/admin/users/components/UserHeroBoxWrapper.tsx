@@ -1,7 +1,7 @@
 import {
     Ban,
     Package, PackageX,
-    Percent, Users,
+    Percent, ShieldCheck, Store, UserCheck, Users,
     Wallet,
 } from "lucide-react";
 import { getProductStats } from "@/features/dashboard/admin/products/data/product";
@@ -18,32 +18,38 @@ const ProductHeroBoxWrapper = async () => {
         {
             id: 1,
             title: "کل کاربران",
-            value: stats.totalProducts,
+            // value: stats.totalUsers,
             icon: Users,
         },
         {
             id: 2,
-            title: "ادمین ها",
-            value: stats.outOfStock,
-            icon: PackageX,
+            title: "کاربران عادی",
+            // value: stats.activeUsers,
+            icon: UserCheck,
         },
         {
             id: 3,
             title: "فروشندگان",
-            value: `${stats.averageDiscount}٪`,
-            icon: Percent,
-        },
-        {
+            // value: stats.totalSellers,
+            icon: Store,
+        },  {
             id: 4,
-            title: "کاربران بن شده",
-            value: "۱۲,۵۰۰,۰۰۰",
+            title: "ادمین‌ها",
+            // value: stats.totalAdmins,
+            icon: ShieldCheck,
+        },
+
+        {
+            id: 5,
+            title: "کاربران مسدود شده",
+            // value: stats.bannedUsers,
             icon: Ban,
         },
 
     ];
 
     return (
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 md:gap-x-2">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-5 md:gap-x-2">
 
 
             {

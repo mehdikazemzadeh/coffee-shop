@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
             },
         ],
     },
+    allowedDevOrigins: ["192.168.45.33"],
     cacheComponents: true,
     partialPrefetching: true,
     reactCompiler: true,

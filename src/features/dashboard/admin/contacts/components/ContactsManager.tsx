@@ -190,12 +190,12 @@ const ContactsManager = ({ contacts }: ContactsManagerProps) => {
                                             </div>
 
                                             <div
-                                                className={`px-2 py-1 rounded-full  text-xs md:text-sm ${contact.isRead ? "bg-green-500/10 text-green-500" : "bg-slate-600/10 text-slate-500 dark:bg-slate-400/10 dark:text-slate-400"}`}>
+                                                className={`px-2 py-1 shrink-0 rounded-full  text-xs md:text-sm ${contact.isRead ? "bg-green-500/10 text-green-500" : "bg-slate-600/10 text-slate-500 dark:bg-slate-400/10 dark:text-slate-400"}`}>
                                                 {contact.isRead ? "خوانده شده" : "خوانده نشده"}
                                             </div>
 
                                             <div className="flex items-center gap-x-4">
-                                                <span className="text-xs md:text-sm">2 ساعت پیش</span>
+                                                <span className="text-[10px] font-medium md:text-sm shrink-0">2 ساعت پیش</span>
                                                 <span
                                                     className={`rounded-full size-2.5 md:size-3 shrink-0 ${contact.isRead ? "bg-green-500" : "bg-primary animate-pulse"}`}></span>
                                             </div>

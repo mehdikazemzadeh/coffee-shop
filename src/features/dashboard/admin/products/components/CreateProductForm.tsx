@@ -271,7 +271,7 @@ const CreateProductForm = ({ categories }: Props) => {
                                 }
                             />
 
-                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-24 md:h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>پیش‌نویس</span>
                                 <span className="hidden text-center text-xs leading-5.5 md:inline">
                                     محصول هنوز در فروشگاه نمایش داده نمی‌شود.
@@ -299,7 +299,7 @@ const CreateProductForm = ({ categories }: Props) => {
                                 }
                             />
 
-                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-24 md:h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>انتشار</span>
                                 <span className="hidden text-center text-xs leading-5.5 md:inline">
                                     محصول در فروشگاه برای کاربران نمایش داده
@@ -327,7 +327,7 @@ const CreateProductForm = ({ categories }: Props) => {
                                 }
                             />
 
-                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
+                            <div className="flex-center border-border-strong peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary h-24 md:h-40 flex-col gap-2 rounded-xl border px-4 transition-colors select-none peer-checked:border-3">
                                 <span>آرشیو</span>
                                 <span className="hidden text-center text-xs leading-5.5 md:inline">
                                     محصول از نمایش در فروشگاه مخفی می‌شود

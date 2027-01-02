@@ -163,7 +163,7 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
         };
     }
 
-
+    console.log("Submitted status:", rawData.status);
     try {
 
         await connectToDb();
@@ -205,7 +205,7 @@ export const updateProduct = async (state: ProductState, formData: FormData): Pr
             };
         }
 
-        revalidatePath(`/admin/products/edit/${id}`);
+        revalidatePath(`/admin/products/edit/${id}`, "page");
         revalidatePath("/admin/products");
         return {
             success: true,

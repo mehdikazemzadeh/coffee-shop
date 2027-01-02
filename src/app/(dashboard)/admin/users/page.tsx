@@ -1,7 +1,8 @@
 import { Suspense } from "react";
-import FilterProductsWrapper from "@/features/dashboard/admin/products/components/FilterProductsWrapper";
 import UserHeroBoxWrapper from "@/features/dashboard/admin/users/components/UserHeroBoxWrapper";
 import CreateCategoryActionWrapper from "@/features/dashboard/admin/categories/components/CreateCategoryActionWrapper";
+import FilterUsers from "@/features/dashboard/admin/users/components/FilterUsers";
+import UsersTable from "@/features/dashboard/admin/users/components/UsersTable";
 
 const Page = () => {
     return (
@@ -14,9 +15,12 @@ const Page = () => {
             </Suspense>
 
             <Suspense fallback={null}>
-                <FilterProductsWrapper />
+                <FilterUsers />
             </Suspense>
 
+            <div className="border-border-strong overflow-hidden rounded-xl border">
+                <UsersTable />
+            </div>
 
         </div>
     );

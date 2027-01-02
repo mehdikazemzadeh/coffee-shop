@@ -26,7 +26,7 @@ const DashboardSidebarContent = async ({
                 <DashboardSidebarHeader />
             </Suspense>
 
-            <div className="border-b-border-default mb-6 flex flex-col gap-y-7 border-b pb-6 lg:px-2 lg:text-sm xl:px-4 xl:text-base">
+            <div className="border-b-border-default mb-6 flex flex-col gap-y-7 border-b pb-6 lg:px-2 text-sm xl:px-4 xl:text-base">
                 {navigation.map((link) => (
                     <ActiveLink basePath={basePath} link={link} key={link.id} />
                 ))}

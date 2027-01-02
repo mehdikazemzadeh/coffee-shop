@@ -25,7 +25,7 @@ const CurrentDate = ({ className = "" }: { className?: string }) => {
                         {date}
                     </span>
                 ) : (
-                    <span className="bg-border-default/60 block h-7.5 w-25 animate-pulse rounded-lg" />
+                    <span className="hidden bg-border-default/60 md:block h-7.5 w-25 animate-pulse rounded-lg" />
                 )
             }
 

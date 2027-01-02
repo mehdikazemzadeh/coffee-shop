@@ -47,8 +47,12 @@ export const auth = betterAuth({
     baseUrl: process.env.BETTER_AUTH_URL,
     secret: BETTER_AUTH_SECRET,
 
-    trustedOrigins: [BETTER_AUTH_URL],
+    // trustedOrigins: [BETTER_AUTH_URL],
 
+    trustedOrigins: [
+        "http://localhost:3000",
+        "http://192.168.45.33:3000",
+    ],
     database,
 
     emailAndPassword: {
@@ -91,4 +95,5 @@ export const auth = betterAuth({
     account: {
         encryptOAuthTokens: true,
     },
+
 });
